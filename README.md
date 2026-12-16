@@ -2,7 +2,9 @@
 
 A one-page mechanical keyboard build guide. Pick a budget to get a 65% parts list with a photo of the board it uses, see the recommended boards, compare switches by sound, and follow the assembly steps.
 
-Live version (private Claude artifact): https://claude.ai/artifact/YBXFoZHoned7fGHnikEjgM
+Live site: https://andrew112358.github.io/keyboard-build-guide/
+
+Deployed with GitHub Pages from the root of `main`; every push to `main` updates the site.
 
 ## What's in it
 
@@ -39,4 +41,4 @@ python -m http.server 8765
 - Meetup photos: Patrick Breen, CC BY 2.0, via Wikimedia Commons
 - Disassembled tactile switch: Multicherry, CC BY-SA 4.0; switch sample board: Adam Reece, CC BY-SA 4.0; keycaps: Mercury, CC0 (all via Wikimedia Commons)
 - Cherry MX Red and Blue recordings: Xaqaii, CC BY-SA 4.0; Keychron V1 Ultra typing: C40115, CC BY 4.0 (via Wikimedia Commons)
-- Board product photos belong to Epomaker, Keychron and Meletrix; they are used here for a private project and would need rethinking before making this repo public.
+- Board product photos belong to Epomaker, Keychron and Meletrix and are used without explicit permission, credited and linked to each store page. They will be removed on request.
