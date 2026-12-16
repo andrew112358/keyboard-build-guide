@@ -1,0 +1,486 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Build a keyboard without the homework</title>
+<meta name="claude:search" content="A mechanical keyboard build guide. Pick a budget to get a 65% parts list, recolour and type on a live on-screen keyboard, see product photos of each recommended board with store and build-video links, compare six switches with recordings and sound-test links, then follow step-by-step assembly for a switch swap or a full kit. Soft white product-site look with a bright blue hero, plum assembly section and community keyboard photos.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Urbanist:wght@600;700;800&family=Figtree:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#f4f3f0,#121118);--card:light-dark(#fff,#1d1c25);--line:light-dark(#e4e2dd,#2e2c38);
+--ink:light-dark(#18171f,#f2f1f6);--soft:light-dark(#5a5866,#aeacbb);
+--blue:light-dark(#2563d9,#1d4fb4);--sky:#cfe2fb;--plum:light-dark(#3a2a3a,#241a25);--salmon:#f2876a;--cap:#9cc3ef;
+--r:22px;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:80px;scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Figtree,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Urbanist,Figtree,sans-serif;line-height:1.05;margin:0}
+h1{font-size:clamp(2.3rem,5.4vw,3.6rem);font-weight:800;letter-spacing:-.02em}
+h2{font-size:clamp(1.9rem,3.8vw,2.7rem);font-weight:800;letter-spacing:-.015em}
+h3{font-size:1.25rem;font-weight:700}
+p{margin:0}a{color:inherit}img{display:block;max-width:100%}
+.wrap{max-width:1240px;margin:auto;padding:0 clamp(16px,4vw,40px)}
+.soft{color:var(--soft)}
+.note{font-size:13px;color:var(--soft)}
+button{font:inherit;cursor:pointer;color:inherit;touch-action:manipulation}
+:focus-visible{outline:3px solid var(--salmon);outline-offset:3px;border-radius:8px}
+.pill{display:inline-flex;align-items:center;gap:8px;min-height:48px;padding:0 22px;border-radius:999px;border:0;font-weight:600;text-decoration:none;transition:transform .15s,background .2s}
+.pill:active{transform:scale(.97)}
+.pill.dark{background:var(--ink);color:var(--bg)}
+.pill.white{background:#fff;color:#18171f}
+.pill.ghost{background:transparent;color:#fff;box-shadow:inset 0 0 0 1.5px #ffffff88}
+.pill svg{width:18px;height:18px}
+
+/* nav */
+nav{position:sticky;top:0;z-index:40;background:var(--blue);color:#fff}
+nav .wrap{display:flex;align-items:center;gap:16px;height:68px}
+.brand{white-space:nowrap;display:flex;align-items:center;gap:10px;font:800 1.15rem Urbanist,sans-serif;text-decoration:none;margin-right:auto}
+.brand i{display:grid;place-items:center;width:34px;height:34px;border-radius:9px;background:#fff;color:var(--blue);font-style:normal;box-shadow:0 3px 0 #0003}
+.links{display:flex;gap:4px;background:#ffffff1f;border-radius:999px;padding:4px}
+.links a{padding:8px 16px;border-radius:999px;text-decoration:none;font-weight:500;font-size:15px}
+.links a:hover{background:#ffffff26}
+@media(max-width:940px){.links{display:none}}
+@media(max-width:480px){nav .pill{display:none}}
+
+/* hero */
+.hero{background:var(--blue);color:#fff;padding:clamp(32px,6vw,72px) 0 clamp(48px,7vw,96px);position:relative;overflow:hidden}
+.hero::before{content:"";position:absolute;inset:auto -10% -40% 30%;height:80%;background:radial-gradient(closest-side,#ffffff30,transparent);pointer-events:none}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:clamp(24px,4vw,56px);align-items:center;position:relative}
+.hero p.lede{font-size:1.15rem;max-width:30em;margin:18px 0 28px;color:#e6eefc}
+.cta{display:flex;flex-wrap:wrap;gap:12px}
+.facts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:36px;max-width:520px}
+.facts div{background:#ffffff1a;border:1px solid #ffffff30;border-radius:16px;padding:12px 14px;font-size:14px;color:#e6eefc}
+.facts b{display:block;font:800 1.4rem Urbanist,sans-serif;color:#fff}
+.shot{position:relative}
+.shot img{width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:28px;box-shadow:0 30px 60px -20px #06205a99}
+.float{position:absolute;left:-18px;bottom:-22px;background:#ffffffe6;color:#18171f;backdrop-filter:blur(10px);border-radius:18px;padding:12px 16px;font-size:14px;box-shadow:0 12px 30px -10px #0005;max-width:260px}
+.float b{display:block;font-family:Urbanist,sans-serif;font-size:16px}
+@media(max-width:860px){.hero .wrap{grid-template-columns:1fr}.float{left:12px}}
+
+section{padding:clamp(56px,8vw,104px) 0}
+.head{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:16px 40px;margin-bottom:32px}
+.head p{max-width:30em}
+
+/* builder */
+.builder{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:20px}
+@media(max-width:940px){.builder{grid-template-columns:1fr}}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:clamp(16px,2.4vw,28px)}
+.label{font-size:14px;font-weight:600;color:var(--soft);margin:0 0 8px}
+.seg{display:flex;flex-wrap:wrap;gap:6px;background:var(--bg);border-radius:16px;padding:6px;margin-bottom:20px}
+.seg button{flex:1 1 auto;min-height:44px;padding:0 14px;border-radius:11px;border:0;background:transparent;font-weight:600;color:var(--soft);transition:background .2s,color .2s}
+.seg button[aria-pressed=true]{background:var(--card);color:var(--ink);box-shadow:0 2px 0 var(--line),0 4px 12px -6px #0003}
+.seg button:disabled{cursor:not-allowed;opacity:.5}
+.stage{border-radius:18px;background:light-dark(#eceae5,#17161d);padding:clamp(14px,3vw,36px) clamp(10px,2.5vw,30px);margin-bottom:16px}
+.board{container-type:inline-size;border-radius:2.4cqi;padding:1.8cqi;background:var(--case);box-shadow:0 1.6cqi 0 var(--case2),0 4cqi 6cqi -2cqi #0004;transition:background .3s}
+.row{display:flex;gap:.6cqi;margin-bottom:.6cqi}.row:last-child{margin:0}
+.key{flex:var(--w) 0 0;height:5.6cqi;border-radius:1cqi;display:flex;align-items:flex-start;padding:.6cqi .9cqi;font:600 1.5cqi Figtree,sans-serif;background:var(--k);color:var(--l);box-shadow:inset 0 -.55cqi 0 #0000002b;transition:transform .08s,box-shadow .08s,background .3s;user-select:none;cursor:pointer;border:0}
+.key.a{--k:var(--ka);--l:var(--la)}.key.m{--k:var(--km);--l:var(--lm)}.key.x{--k:var(--kx);--l:var(--lx)}
+.key.down{transform:translateY(.4cqi);box-shadow:inset 0 -.15cqi 0 #0000002b}
+.swatches{display:flex;flex-wrap:wrap;gap:10px}
+.sw{display:flex;align-items:center;gap:10px;min-height:52px;padding:6px 14px 6px 8px;border-radius:14px;border:1.5px solid var(--line);background:var(--card);font-weight:600;font-size:15px}
+.sw[aria-pressed=true]{border-color:var(--ink)}
+.sw span{display:flex;gap:3px}.sw span i{width:14px;height:22px;border-radius:4px;box-shadow:inset 0 -3px 0 #0002}
+.sum h3{font-size:1.6rem}
+.items{list-style:none;padding:0;margin:18px 0;display:grid;gap:10px}
+.items li{display:grid;grid-template-columns:40px minmax(0,1fr);gap:12px;align-items:center;background:var(--bg);border-radius:16px;padding:12px}
+.items .dot{width:40px;height:40px;border-radius:12px;display:grid;place-items:center;background:var(--card)}
+.items .dot svg{width:22px;height:22px}
+.items small{display:block;color:var(--soft);font-size:13px}
+.items b{font-weight:600}
+.total{display:flex;justify-content:space-between;gap:12px;align-items:baseline;border-top:1px solid var(--line);padding-top:14px;margin-top:4px}
+.total b{font:800 1.3rem Urbanist,sans-serif;text-align:right}
+.ship{display:flex;gap:12px;align-items:center;margin-top:14px;padding:12px 14px;border-radius:16px;background:light-dark(#fff3ee,#2a1f1d);font-size:14px}
+.ship svg{flex:none;width:22px;height:22px;color:var(--salmon)}
+
+/* boards */
+.boards{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
+@media(max-width:1060px){.boards{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:560px){.boards{grid-template-columns:1fr}}
+.bc{display:flex;flex-direction:column;gap:8px;padding:14px}
+.bc figure{margin:0 0 6px;border-radius:14px;overflow:hidden;aspect-ratio:4/3;background:#fff;display:grid;place-items:center}
+.bc figure img{width:100%;height:100%;object-fit:cover}
+.bc .none{padding:20px;text-align:center;color:#5a5866;font-size:14px}
+.bc h3{font-size:1.15rem}
+.tag{display:inline-block;font-size:13px;font-weight:600;padding:2px 10px;border-radius:999px;background:var(--bg);color:var(--soft)}
+.go{list-style:none;padding:0;margin:4px 0 0;display:grid;gap:6px}
+.go a{display:flex;align-items:center;justify-content:space-between;gap:10px;min-height:44px;padding:0 14px;border-radius:12px;background:var(--bg);text-decoration:none;font-weight:600;font-size:15px}
+.go a:hover{background:var(--line)}
+.go svg{flex:none;width:16px;height:16px}
+.sum figure{margin:14px 0 0;border-radius:16px;overflow:hidden;background:#fff;aspect-ratio:16/10}
+.sum figure img{width:100%;height:100%;object-fit:cover}
+
+/* switches */
+.filters{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:20px}
+.filters button{min-height:44px;padding:0 18px;border-radius:999px;border:1.5px solid var(--line);background:var(--card);font-weight:600}
+.filters button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.switches{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
+@media(max-width:1000px){.switches{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:640px){.switches{grid-template-columns:1fr}}
+.sc{display:flex;flex-direction:column;gap:10px}
+.sc[hidden]{display:none}
+.top{display:flex;gap:14px;align-items:center}
+.stem{flex:none;width:64px;height:64px;border-radius:14px;background:light-dark(#2b2a33,#0d0c12);display:grid;place-items:center;position:relative;box-shadow:inset 0 -5px 0 #0006}
+.stem::before,.stem::after{content:"";position:absolute;background:var(--c);border-radius:3px;box-shadow:inset 0 -3px 0 #0003,0 0 0 1.5px #ffffff38}
+.stem::before{width:30px;height:9px}.stem::after{width:9px;height:30px}
+.sc .photo{margin:0;border-radius:14px;overflow:hidden;aspect-ratio:16/9}
+.sc .photo img{width:100%;height:100%;object-fit:cover}
+.sc audio{width:100%;height:44px}
+.rec{background:var(--bg);border-radius:14px;padding:10px 12px;font-size:14px}
+.rec p{margin-bottom:6px}
+.mine{background:light-dark(#dfeafc,#1c2b49);color:light-dark(#1d4fb4,#a9c6ff)}
+.graph{height:44px;display:flex;align-items:flex-end;gap:3px}
+.graph i{flex:1;background:var(--cap);border-radius:3px 3px 0 0}
+.sc .pill{align-self:flex-start;min-height:44px}
+.sc[aria-current=true]{outline:2px solid var(--ink);outline-offset:-2px}
+
+/* assembly band */
+.band{background:var(--plum);color:#f6eef3}
+.band .soft{color:#cdb9c6}
+.band .seg{background:#ffffff14}
+.band .seg button{color:#cdb9c6}
+.band .seg button[aria-pressed=true]{background:#f6eef3;color:#2a1f2a;box-shadow:none}
+.asm{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:clamp(24px,4vw,56px);align-items:start}
+@media(max-width:860px){.asm{grid-template-columns:1fr}}
+.warn{display:flex;gap:14px;background:var(--salmon);color:#2a1414;border-radius:18px;padding:16px 18px;margin-bottom:20px}
+.warn svg{flex:none;width:26px;height:26px}
+.steps{list-style:none;margin:0;padding:0;counter-reset:s}
+.steps li{counter-increment:s;display:grid;grid-template-columns:44px minmax(0,1fr);gap:14px;padding:14px 0;border-bottom:1px solid #ffffff1f}
+.steps li::before{content:counter(s);display:grid;place-items:center;width:40px;height:40px;border-radius:10px;background:#f6eef3;color:#2a1f2a;font:800 1.05rem Urbanist,sans-serif;box-shadow:inset 0 -4px 0 #0002}
+.steps b{display:block}
+.vis{border-radius:var(--r);overflow:hidden;background:#ffffff0d;min-height:320px}
+.vis figure{margin:0}.vis img{width:100%;aspect-ratio:4/3;object-fit:cover}
+.vis figcaption{padding:14px 18px;font-size:14px;color:#cdb9c6}
+.layers{padding:36px 24px 20px;display:grid;gap:12px;perspective:900px}
+.layer{display:flex;align-items:center;justify-content:space-between;gap:12px;height:54px;border-radius:12px;padding:0 18px;transform:rotateX(38deg);font-weight:600;color:#2a1f2a;box-shadow:0 10px 0 #0003}
+.layer small{font-weight:500;opacity:.75}
+
+/* faq */
+.faq{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:clamp(24px,4vw,64px)}
+@media(max-width:860px){.faq{grid-template-columns:1fr}}
+details{background:var(--card);border:1px solid var(--line);border-radius:18px;margin-bottom:10px}
+summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:16px;min-height:60px;padding:0 20px;font-weight:600;font-size:17px}
+summary::-webkit-details-marker{display:none}
+summary svg{flex:none;width:20px;height:20px;transition:transform .2s}
+details[open] summary svg{transform:rotate(45deg)}
+details p{padding:0 20px 18px;color:var(--soft)}
+.verdict{display:inline-block;font-weight:700;font-size:13px;padding:2px 10px;border-radius:999px;margin-left:8px;vertical-align:middle}
+
+/* gallery */
+.rail{display:flex;gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:8px;scrollbar-width:thin}
+.rail figure{flex:0 0 min(78%,380px);scroll-snap-align:start;margin:0}
+.rail img{width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:var(--r)}
+.rail figcaption{font-size:13px;color:var(--soft);margin-top:8px}
+.arrows{display:flex;gap:8px}
+.arrows button{width:48px;height:48px;border-radius:50%;border:1px solid var(--line);background:var(--card);display:grid;place-items:center}
+.arrows svg{width:20px;height:20px}
+
+footer{background:var(--plum);color:#cdb9c6;padding:48px 0 56px;font-size:14px}
+footer .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.4fr);gap:32px}
+@media(max-width:760px){footer .wrap{grid-template-columns:1fr}}
+footer h3{color:#f6eef3;margin-bottom:10px}
+footer ul{margin:0;padding-left:18px}footer li{margin:4px 0}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+
+<nav aria-label="Main">
+<div class="wrap">
+<a class="brand" href="#top"><i aria-hidden="true">K</i>Keyboard, minus homework</a>
+<div class="links"><a href="#plan">Plan</a><a href="#boards">Boards</a><a href="#switches">Switches</a><a href="#build">Build</a><a href="#extras">Extras</a></div>
+<a class="pill white" href="#plan">Start a build</a>
+</div>
+</nav>
+
+<header class="hero" id="top">
+<div class="wrap">
+<div>
+<h1>Build a keyboard without the homework</h1>
+<p class="lede">Pick a budget, see the parts, and put it together in an afternoon. Every board here is hot-swap, so there’s no soldering.</p>
+<div class="cta">
+<a class="pill white" href="#plan">Plan my build <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+<a class="pill ghost" href="#build">How to put it together</a>
+</div>
+<div class="facts">
+<div><b>0</b>solder joints</div>
+<div><b>4</b>budgets</div>
+<div><b>65%</b>size to start</div>
+</div>
+</div>
+<div class="shot">
+<img src="img/hero.jpg" width="1600" height="1200" alt="A custom tenkeyless keyboard with blue, yellow, pink and purple keycaps on a grey textured case, next to a white and blue board">
+<div class="float"><b>Seen at a keyboard meetup</b>A community build, shown for inspiration. Photo: Patrick Breen.</div>
+</div>
+</div>
+</header>
+
+<main>
+<section id="plan">
+<div class="wrap">
+<div class="head">
+<h2>Plan your build</h2>
+<p class="soft">Choose a budget and the parts list updates. Try a colourway, then tap the keys, or type on your own keyboard to hear the switch you picked.</p>
+</div>
+<div class="builder">
+<div class="card">
+<p class="label" id="bl">Budget</p>
+<div class="seg" id="budgets" role="group" aria-labelledby="bl"></div>
+<div class="stage"><div class="board" id="board" role="img" aria-label="Preview of a 65% keyboard in the chosen colourway"></div></div>
+<p class="label" id="cl">Colourway</p>
+<div class="swatches" id="ways" role="group" aria-labelledby="cl"></div>
+<p class="label" id="sl" style="margin-top:20px">Size</p>
+<div class="seg" id="sizes" role="group" aria-labelledby="sl" style="margin:0"></div>
+</div>
+<div class="card sum" id="result" aria-live="polite"></div>
+</div>
+</div>
+</section>
+
+<section id="boards" style="padding-top:0">
+<div class="wrap">
+<div class="head">
+<h2>The boards up close</h2>
+<p class="soft">One board per budget. Open the store page to check the price, or watch other people’s builds and typing tests before you buy.</p>
+</div>
+<div class="boards" id="bds"></div>
+<div class="card rec" style="margin-top:16px;display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:12px 24px;align-items:center">
+<div><h3>Hear a finished board</h3><p class="soft" style="margin-top:6px">Typing on a Keychron V1 Ultra with red linear switches: a ready-built board from the same maker as the Q2, about what a stock build sounds like.</p></div>
+<audio controls preload="none" src="audio/keychron-red.wav" aria-label="Recording: typing on a Keychron V1 Ultra with red linear switches"></audio>
+</div>
+<p class="note" style="margin-top:14px">Product photos from each maker’s store page. Video links open a YouTube search, so you always get current results.</p>
+</div>
+</section>
+
+<section id="switches" style="padding-top:0">
+<div class="wrap">
+<div class="head">
+<h2>How switches sound and feel</h2>
+<p class="soft">The three switches from your parts list, plus three classics so every type is covered. Play the recordings where there are some, or follow the links to sound tests.</p>
+</div>
+<div class="filters" id="filt" role="group" aria-label="Filter switches by type"></div>
+<div class="switches" id="swc"></div>
+<p class="note" style="margin-top:14px">Recordings are from Wikimedia Commons (credits at the bottom). No free recording was found for the other switches, so they link to reviews and sound tests. The on-screen keyboard above uses a rough synthesized click, not a recording.</p>
+</div>
+</section>
+
+<section class="band" id="build">
+<div class="wrap">
+<div class="head">
+<h2>Put it together</h2>
+<p class="soft">Two routes. Swapping parts takes about twenty minutes; a barebones kit is an afternoon.</p>
+</div>
+<div class="seg" id="routes" role="group" aria-label="Build route" style="max-width:560px"></div>
+<div class="asm">
+<div>
+<div class="warn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 3 2 21h20L12 3z"/><path d="M12 10v5M12 18v.01"/></svg><p><b>Don’t bend the pins.</b> Check they’re straight before pressing a switch in. A bent pin can damage the switch.</p></div>
+<ol class="steps" id="steps"></ol>
+<p class="soft" id="stepnote" style="margin-top:14px"></p>
+</div>
+<div class="vis" id="vis"></div>
+</div>
+</div>
+</section>
+
+<section id="extras">
+<div class="wrap faq">
+<div>
+<h2>Which extras are worth it?</h2>
+<p class="soft" style="margin-top:14px">Mods people swear by. Here’s where your first build should spend its time.</p>
+</div>
+<div>
+<details open><summary>Stabilizers <span><span class="verdict" style="background:#d6f0dc;color:#174d24">Yes</span></span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></summary><p>Lubing them cuts rattle on long keys like Space, Shift and Enter.</p></details>
+<details><summary>Lubing switches <span><span class="verdict" style="background:#fde7c8;color:#6a3d06">Maybe</span></span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></summary><p>Only if you enjoy slow work.</p></details>
+<details><summary>Filming <span><span class="verdict" style="background:#f6d9d2;color:#6b1f10">Skip</span></span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></summary><p>Skip it on your first build.</p></details>
+</div>
+</div>
+</section>
+
+<section id="gallery" style="padding-top:0">
+<div class="wrap">
+<div class="head">
+<h2>Builds for inspiration</h2>
+<div class="arrows"><button id="prev" aria-label="Previous photo"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg></button><button id="next" aria-label="Next photo"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></button></div>
+</div>
+<div class="rail" id="rail" tabindex="0" aria-label="Community keyboard photos">
+<figure><img src="img/pink.jpg" loading="lazy" width="1000" height="750" alt="A hot pink case with blue and purple keycaps beside grey, teal and red boards"><figcaption>Bold cases, deep blue caps</figcaption></figure>
+<figure><img src="img/sixty.jpg" loading="lazy" width="1000" height="750" alt="A small 60% board with a gold case and burgundy keycaps"><figcaption>A compact 60% in gold and burgundy</figcaption></figure>
+<figure><img src="img/teal.jpg" loading="lazy" width="1000" height="750" alt="A glossy teal tenkeyless case with grey keycaps"><figcaption>Glossy teal with classic grey caps</figcaption></figure>
+<figure><img src="img/arrows.jpg" loading="lazy" width="1000" height="750" alt="Close-up of navy keycaps with red-orange arrow keys on a lilac case"><figcaption>Accent arrows, like the salmon keys above</figcaption></figure>
+<figure><img src="img/retro.jpg" loading="lazy" width="1000" height="750" alt="Cream keycaps with a red Escape key and illustrated function keys"><figcaption>Retro cream with novelty caps</figcaption></figure>
+<figure><img src="img/table.jpg" loading="lazy" width="1000" height="750" alt="A table of colourful custom keyboards at a meetup"><figcaption>A whole table of colour</figcaption></figure>
+</div>
+<p class="note" style="margin-top:10px">Community builds photographed at the 2018 Bay Area Mechanical Keyboard Meetup by Patrick Breen. They aren’t the boards in the parts list.</p>
+</div>
+</section>
+</main>
+
+<footer>
+<div class="wrap">
+<div>
+<h3>Keyboard, minus homework</h3>
+<p>Draft. Prices were seen in search results on December 16, 2026, may be sale prices and need checking. AI helped draft the text and build this page.</p>
+</div>
+<div>
+<h3>Photo credits</h3>
+<ul>
+<li>Meetup photos (hero and gallery): Patrick Breen, <a href="https://creativecommons.org/licenses/by/2.0/">CC BY 2.0</a>, via <a href="https://commons.wikimedia.org/wiki/File:2018_Bay_Area_Mechanical_Keyboard_Meetup_(45033367445).jpg">Wikimedia Commons</a></li>
+<li>Disassembled tactile switch: Multicherry, <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>, via <a href="https://commons.wikimedia.org/wiki/File:Cherry_MX_Brown_switch_(disassembled).jpg">Wikimedia Commons</a></li>
+<li>Switch sample board: Adam Reece, <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>, via <a href="https://commons.wikimedia.org/wiki/File:Akwox_Cherry_MX_9_switch_sample_board.jpg">Wikimedia Commons</a></li>
+<li>Keycaps with stem: Mercury, CC0, via <a href="https://commons.wikimedia.org/wiki/File:Double-shot_keycaps.jpg">Wikimedia Commons</a></li>
+<li>Board product photos: <a href="https://epomaker.com/products/epomaker-th65">Epomaker</a>, <a href="https://www.keychron.com/products/keychron-q2-qmk-custom-mechanical-keyboard">Keychron</a> and <a href="https://meletrix.com/products/zoom65-v3-custom-keyboard">Meletrix</a> store pages</li>
+</ul>
+<h3 style="margin-top:20px">Sound credits</h3>
+<ul>
+<li>Cherry MX Red and Cherry MX Blue recordings: Xaqaii, <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>, via Wikimedia Commons (<a href="https://commons.wikimedia.org/wiki/File:Cherry_Mx_reds_sound_for_cherry_gmbh_wikipedia_page.wav">red</a>, <a href="https://commons.wikimedia.org/wiki/File:Cherry_mx_blue_sound_for_ncherry_company_gmbh.wav">blue</a>). Shortened and converted to mono.</li>
+<li>Keychron V1 Ultra typing: C40115, <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>, via <a href="https://commons.wikimedia.org/wiki/File:Typing_on_Keychron_V1_Ultra_(Red_Linear_Switch).wav">Wikimedia Commons</a>. Shortened and converted to mono.</li>
+</ul>
+</div>
+</div>
+</footer>
+
+<script>
+{
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const ic={board:'<path d="M3 7h18v10H3z"/><path d="M6 10h1M9 10h1M12 10h1M15 10h1M18 10h0M7 14h10"/>',sw:'<rect x="6" y="6" width="12" height="12" rx="2"/><path d="M12 9v6M9 12h6"/>',cap:'<path d="M5 8l2-3h10l2 3v10H5z"/><path d="M8 8h8v6H8z"/>',truck:'<path d="M3 6h11v9H3zM14 9h4l3 3v3h-7"/><circle cx="7" cy="17" r="1.6"/><circle cx="17" cy="17" r="1.6"/>'};
+const svg=p=>`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">${p}</svg>`;
+
+const B=[
+["Under $50","Epomaker x Aula F65","From $41.99 on sale","https://epomaker.com/collections/all/hot-swap","Use the included switches","Use the included keycaps","A swap would likely push you past $50."],
+["Under $100","Epomaker TH65","From $55.24","https://epomaker.com/collections/keyboards/keyboard","Optional: Gateron Milky Yellow (price to check)","Optional: budget Amazon set (to be picked)","Total still to be checked."],
+["$100 to $200","Keychron Q2 barebones","Price to check: listings range from about $60 to $165","https://www.kbdlab.io/components/keychron-q2-qmk-65-keyboard","Needed: Gateron Oil King (price to check)","Needed: budget Amazon set (to be picked)","Total still to be checked."],
+["Over $200","Meletrix Zoom65 V3","From $159 on sale","https://meletrix.com/collections/zoom65v3","Holy Panda or Oil King (price to check)","Cerakey (about $112 to $255) or GMK (often $124 to $175)","Check what the kit includes."]];
+
+// colourways: case, case shadow, alpha, alpha legend, mod, mod legend, accent, accent legend
+const W=[
+["Ivory blue","#f3f2ee","#d4d2cc","#fbfbf9","#3b4252","#9cc3ef","#1e3a66","#f2876a","#4a1b0e"],
+["Plum salmon","#4a3647","#2e202c","#efe6ea","#3a2a3a","#7f5f7b","#fbeef4","#f2876a","#4a1b0e"],
+["Midnight","#2a2933","#1a1920","#3a3946","#e2e1ea","#22212b","#a6a4b5","#8ea2ff","#14183a"],
+["Sky","#cfe2fb","#a7c3e8","#ffffff","#24406e","#2563d9","#ffffff","#f6d35e","#4a3a06"]];
+
+// switch types: 0 linear, 1 tactile, 2 clicky
+const T=[["Linear","Smooth all the way down.",[2,3,4,5,6,7,8,9,10,11,12,13]],["Tactile","A bump you can feel.",[3,6,9,12,8,6,7,9,11,12,13,14]],["Clicky","A bump with a click.",[3,7,11,14,4,5,7,9,11,12,13,14]]];
+const yt=q=>'https://www.youtube.com/results?search_query='+encodeURIComponent(q);
+// [name, type, from your list?, stem colour, description, recording, photo, links]
+const S=[
+["Gateron Milky Yellow",0,1,"#f3d35b","Budget linear and a common first upgrade. Reviewers call the sound creamy and fairly deep for the price.",null,null,[["Review and notes (Lume Keebs)","https://lumekeebs.com/blogs/blog/gateron-milky-yellow-linear-switch-review"],["Sound test videos",yt("Gateron Milky Yellow sound test")]]],
+["Gateron Oil King",0,1,"#2b2a2a","A heavier, very smooth linear with a deep bottom-out. Usually needed in the $100 to $200 build.",null,null,[["Review with sound clip (RTINGS)","https://www.rtings.com/keyboard-switch/reviews/gateron/oil-king"],["Sound test videos",yt("Gateron Oil King sound test")]]],
+["Cherry MX Red",0,0,"#d93a3a","The classic light linear. Many stock boards ship with red-stem switches like it.",["audio/cherry-red.wav","Recording: Cherry MX Red switches"],null,[["Sound test videos",yt("Cherry MX Red sound test")]]],
+["Holy Panda",1,1,"#f1ece2","A big, rounded bump right at the top of the press, with a deep sound. The premium pick for the over-$200 build.",null,null,[["Review with sound clip (RTINGS)","https://www.rtings.com/keyboard-switch/reviews/drop/invyr-holy-panda"],["Sound test videos",yt("Holy Panda switch sound test")]]],
+["Cherry MX Brown",1,0,"#7a4a2a","A light, gentle bump and quiet enough for an office. Cheaper than Holy Panda if you want to try tactile first.",null,["img/switch.jpg","A Cherry MX Brown switch taken apart: housing halves, brown stem and spring"],[["Sound test videos",yt("Cherry MX Brown sound test")]]],
+["Cherry MX Blue",2,0,"#2f7ae5","A bump with a sharp click on every press. Fun alone, loud for the people near you.",["audio/cherry-blue.wav","Recording: Cherry MX Blue switches"],null,[["Sound test videos",yt("Cherry MX Blue sound test")]]]];
+
+// boards, in budget order: [photo or null, alt, extra links]
+const P=[
+[null,"","Epomaker’s product page for the F65 now shows “not found”, so it may be sold out for good. The F65 Pro is its successor; check both before buying.",[["Build and sound videos",yt("Epomaker Aula F65 sound test")]]],
+["img/th65.png","Epomaker TH65 with white and grey keycaps, mint Enter and space bar, and a volume knob","",[["Store page (Epomaker)","https://epomaker.com/products/epomaker-th65"],["Build and sound videos",yt("Epomaker TH65 sound test")]]],
+["img/q2.jpg","Keychron Q2 in black with grey and red keycaps, next to a red switch","",[["Store page (Keychron)","https://www.keychron.com/products/keychron-q2-qmk-custom-mechanical-keyboard"],["Build and sound videos",yt("Keychron Q2 build sound test")]]],
+["img/zoom65.jpg","Meletrix Zoom65 V3 in white with white keycaps on a white desk","",[["Real shots gallery (Meletrix)","https://meletrix.com/pages/zoom65-v3-real-shots"],["Build and sound videos",yt("Zoom65 V3 build sound test")]]]];
+
+const R=[
+["Swap switches and keycaps",["Unplug the keyboard.","Pull off the keycaps with a keycap puller.","Squeeze each switch’s clips with a switch puller and pull straight up.","Line up the new switch’s pins and press gently. If it resists, stop and check.","Put the keycaps back, plug in and test every key."],"Optional, for style.","photo"],
+["Full build from a kit",["Test the circuit board first.","Tune and install the stabilizers.","Add the included foam.","Install the switches.","Test every key, close the case and add keycaps."],"Kits differ, so follow your kit’s instructions where they disagree.","layers"]];
+
+const D=Object.assign({b:0,w:0,s:0,r:0,f:-1},window.claude?.hot?.data||{});
+window.claude?.hot?.snapshot?.(()=>({b:D.b,w:D.w,s:D.s,r:D.r,f:D.f}));
+
+// keyboard layout: [label,width,code,role] role: a alpha, m mod, x accent
+const k=s=>[...s].map(c=>[c,1,(/\d/.test(c)?'Digit':'Key')+c,'a']);
+const L=[
+[["Esc",1,"Escape","x"],...k("1234567890"),["-",1,"Minus","a"],["=",1,"Equal","a"],["Back",2,"Backspace","m"],["Del",1,"Delete","m"]],
+[["Tab",1.5,"Tab","m"],...k("QWERTYUIOP"),["[",1,"BracketLeft","a"],["]",1,"BracketRight","a"],["\\",1.5,"Backslash","m"],["PgUp",1,"PageUp","m"]],
+[["Caps",1.75,"CapsLock","m"],...k("ASDFGHJKL"),[";",1,"Semicolon","a"],["'",1,"Quote","a"],["Enter",2.25,"Enter","x"],["PgDn",1,"PageDown","m"]],
+[["Shift",2.25,"ShiftLeft","m"],...k("ZXCVBNM"),[",",1,"Comma","a"],[".",1,"Period","a"],["/",1,"Slash","a"],["Shift",1.75,"ShiftRight","m"],["↑",1,"ArrowUp","x"],["End",1,"End","m"]],
+[["Ctrl",1.25,"ControlLeft","m"],["Win",1.25,"MetaLeft","m"],["Alt",1.25,"AltLeft","m"],["",6.25,"Space","a"],["Alt",1,"AltRight","m"],["Fn",1,"","m"],["Ctrl",1,"ControlRight","m"],["←",1,"ArrowLeft","x"],["↓",1,"ArrowDown","x"],["→",1,"ArrowRight","x"]]];
+$("board").innerHTML=L.map(r=>`<div class="row">${r.map(([t,w,c,role])=>`<span class="key ${role}" style="--w:${w}" data-code="${c}">${esc(t)}</span>`).join('')}</div>`).join('');
+
+// sound
+let ac;
+function snd(){
+ try{
+  ac=ac||new (window.AudioContext||window.webkitAudioContext)();
+  const t=ac.currentTime,type=S[D.s][1];
+  const burst=(at,dur,freq,q,gain,kind)=>{
+   const n=ac.createBuffer(1,ac.sampleRate*dur,ac.sampleRate),d=n.getChannelData(0);
+   for(let i=0;i<d.length;i++)d[i]=(Math.random()*2-1)*Math.exp(-i/(d.length/5));
+   const s=ac.createBufferSource(),f=ac.createBiquadFilter(),g=ac.createGain();
+   s.buffer=n;f.type=kind;f.frequency.value=freq;f.Q.value=q;g.gain.value=gain;
+   s.connect(f).connect(g).connect(ac.destination);s.start(t+at);
+  };
+  burst(0,.07,type==2?1400:700,1.2,.9,'bandpass');
+  if(type==1)burst(.012,.03,1100,2,.35,'bandpass');
+  if(type==2)burst(.006,.025,4200,3,1,'bandpass');
+  burst(.05,.06,520,1,.45,'bandpass');
+ }catch(e){}
+}
+const press=el=>{if(!el)return;el.classList.add('down');setTimeout(()=>el.classList.remove('down'),110);snd()};
+$("board").addEventListener('pointerdown',e=>press(e.target.closest('.key')));
+addEventListener('keydown',e=>{
+ if(e.repeat||!ac||/INPUT|TEXTAREA/.test(document.activeElement?.tagName))return;
+ const el=document.querySelector(`.key[data-code="${e.code}"]`);
+ if(el){el.classList.add('down');snd();setTimeout(()=>el.classList.remove('down'),110)}
+});
+
+function paint(){
+ const [n,c1,c2,ka,la,km,lm,kx,lx]=W[D.w],st=$("board").style;
+ Object.entries({case:c1,case2:c2,ka,la,km,lm,kx,lx}).forEach(([a,v])=>st.setProperty('--'+a,v));
+ [...$("ways").children].forEach((b,i)=>b.setAttribute('aria-pressed',i==D.w));
+ [...$("budgets").children].forEach((b,i)=>b.setAttribute('aria-pressed',i==D.b));
+ [...$("swc").children].forEach((c,i)=>{c.setAttribute('aria-current',i==D.s);c.querySelector('button').setAttribute('aria-pressed',i==D.s);c.hidden=D.f>=0&&S[i][1]!=D.f});
+ [...$("filt").children].forEach((b,i)=>b.setAttribute('aria-pressed',i-1==D.f));
+ [...$("routes").children].forEach((b,i)=>b.setAttribute('aria-pressed',i==D.r));
+ const [t,bn,p,u,s,cap,note]=B[D.b];
+ $("result").innerHTML=`<p class="label">Your build</p><h3>${esc(t)}, 65%</h3><p class="soft" style="margin-top:6px">${esc(W[D.w][0])} colourway · keyboard sound: ${esc(T[S[D.s][1]][0].toLowerCase())}</p>
+ ${P[D.b][0]?`<figure><img src="${P[D.b][0]}" alt="${esc(P[D.b][1])}"></figure>`:`<p class="soft" style="margin-top:12px">${esc(P[D.b][2])}</p>`}
+ <ul class="items">
+ <li><span class="dot">${svg(ic.board)}</span><span><small>Board</small><b><a href="${esc(u)}" target="_blank" rel="noopener">${esc(bn)}</a></b><small>${esc(p)}</small></span></li>
+ <li><span class="dot">${svg(ic.sw)}</span><span><small>Switches</small><b>${esc(s)}</b></span></li>
+ <li><span class="dot">${svg(ic.cap)}</span><span><small>Keycaps</small><b>${esc(cap)}</b></span></li>
+ </ul>
+ <div class="total"><span class="soft">Total</span><b>${esc(note)}</b></div>
+ <div class="ship">${svg(ic.truck)}<span>Check that keycaps fit a 65% layout, including the short right Shift.</span></div>`;
+ const [rn,steps,rnote,vis]=R[D.r];
+ $("steps").innerHTML=steps.map(x=>`<li><span>${esc(x)}</span></li>`).join('');
+ $("stepnote").textContent=rnote;
+ $("vis").innerHTML=vis=='photo'
+  ?`<figure><img src="img/keycap.jpg" width="900" height="600" alt="Three keycaps, one flipped to show the cross-shaped stem mount"><figcaption>Keycaps pull straight up off the switch stem. Use a puller, not your fingers, so you don’t tilt them.</figcaption></figure>`
+  :`<div class="layers">${[["Keycaps","last","#f6eef3"],["Switches","step 4","#9cc3ef"],["Plate and stabilizers","step 2","#c9b8c6"],["Foam","step 3","#f2c8b9"],["Circuit board","test first","#f2876a"],["Case","close up","#7f5f7b"]].map(([a,b,c])=>`<div class="layer" style="background:${c}">${a}<small>${b}</small></div>`).join('')}</div><figcaption>The layers of a keyboard, top to bottom, with the step where each goes in.</figcaption>`;
+}
+
+$("budgets").innerHTML=B.map(x=>`<button type="button">${esc(x[0])}</button>`).join('');
+$("budgets").addEventListener('click',e=>{const b=e.target.closest('button');if(b){D.b=[...b.parentNode.children].indexOf(b);paint()}});
+$("ways").innerHTML=W.map(w=>`<button type="button" class="sw"><span aria-hidden="true"><i style="background:${w[3]}"></i><i style="background:${w[5]}"></i><i style="background:${w[7]}"></i></span>${esc(w[0])}</button>`).join('');
+$("ways").addEventListener('click',e=>{const b=e.target.closest('button');if(b){D.w=[...b.parentNode.children].indexOf(b);paint()}});
+$("sizes").innerHTML=["60%","65%","75%","80%","100%"].map(s=>s=="65%"?`<button type="button" aria-pressed="true">65%</button>`:`<button type="button" disabled aria-pressed="false">${s} soon</button>`).join('');
+const out=svg('<path d="M7 17 17 7M9 7h8v8"/>');
+const links=l=>`<ul class="go">${l.map(([t,u])=>`<li><a href="${esc(u)}" target="_blank" rel="noopener">${esc(t)}${out}</a></li>`).join('')}</ul>`;
+$("filt").innerHTML=["All",...T.map(t=>t[0])].map(t=>`<button type="button">${t}</button>`).join('');
+$("filt").addEventListener('click',e=>{const b=e.target.closest('button');if(b){D.f=[...b.parentNode.children].indexOf(b)-1;paint()}});
+$("swc").innerHTML=S.map(([n,t,mine,c,body,rec,ph,l])=>`<article class="card sc">
+<div class="top"><span class="stem" style="--c:${c}" aria-hidden="true"></span><div><h3>${esc(n)}</h3><span class="tag">${T[t][0]}</span> ${mine?'<span class="tag mine">From your list</span>':'<span class="tag">Added</span>'}</div></div>
+${ph?`<figure class="photo"><img src="${ph[0]}" loading="lazy" alt="${esc(ph[1])}"></figure>`:''}
+<p><b>${T[t][1]}</b> ${esc(body)}</p>
+<div class="graph" aria-hidden="true">${T[t][2].map(h=>`<i style="height:${h*7}%"></i>`).join('')}</div>
+${rec?`<div class="rec"><p><b>Built-in recording</b></p><audio controls preload="none" src="${rec[0]}" aria-label="${esc(rec[1])}"></audio></div>`:''}
+${links(l)}
+<button type="button" class="pill dark">${svg('<path d="M4 9v6h4l5 4V5L8 9H4z"/><path d="M16 9a4 4 0 0 1 0 6"/>')}Use on the keyboard above</button></article>`).join('');
+$("swc").addEventListener('click',e=>{const b=e.target.closest('button');if(b){D.s=[...$("swc").children].indexOf(b.closest('.sc'));paint();snd()}});
+$("bds").innerHTML=B.map(([t,n,p,u],i)=>{const [ph,alt,note,l]=P[i];return `<article class="card bc">
+<figure>${ph?`<img src="${ph}" loading="lazy" width="1100" height="1100" alt="${esc(alt)}">`:`<p class="none">No product photo: the store listing is gone.</p>`}</figure>
+<span class="tag">${esc(t)}</span><h3>${esc(n)}</h3><p class="soft" style="font-size:15px">${esc(p)}</p>
+${note?`<p class="note">${esc(note)}</p>`:''}${links(l)}</article>`}).join('');
+$("routes").innerHTML=R.map(r=>`<button type="button">${esc(r[0])}</button>`).join('');
+$("routes").addEventListener('click',e=>{const b=e.target.closest('button');if(b){D.r=[...b.parentNode.children].indexOf(b);paint()}});
+
+const rail=$("rail"),go=d=>rail.scrollBy({left:d*rail.firstElementChild.offsetWidth+d*16,behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'});
+$("prev").onclick=()=>go(-1);$("next").onclick=()=>go(1);
+rail.addEventListener('keydown',e=>{if(e.key=='ArrowLeft'){e.preventDefault();go(-1)}if(e.key=='ArrowRight'){e.preventDefault();go(1)}});
+
+paint();
+}
+</script>
+</body>
+</html>
