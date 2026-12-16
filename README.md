@@ -1,6 +1,6 @@
 # Build a keyboard without the homework
 
-A one-page mechanical keyboard build guide. Pick a budget to get a 65% parts list, recolour and type on a live on-screen keyboard, see the recommended boards, compare switches by sound, and follow the assembly steps.
+A one-page mechanical keyboard build guide. Pick a budget to get a 65% parts list with a photo of the board it uses, see the recommended boards, compare switches by sound, and follow the assembly steps.
 
 Live version (private Claude artifact): https://claude.ai/artifact/YBXFoZHoned7fGHnikEjgM
 
@@ -8,7 +8,7 @@ Live version (private Claude artifact): https://claude.ai/artifact/YBXFoZHoned7f
 
 | Section | What it does |
 | --- | --- |
-| Plan your build | Budget picker (Under $50 to Over $200), live 65% keyboard with four colourways, parts list with board photo |
+| Plan your build | Budget picker (Under $50 to Over $200), product photo of that budget's board, parts list with store link |
 | The boards up close | Epomaker x Aula F65, Epomaker TH65, Keychron Q2, Meletrix Zoom65 V3, with store and build-video links |
 | How switches sound and feel | Gateron Milky Yellow, Gateron Oil King, Holy Panda (from the original list) plus Cherry MX Red, Brown and Blue; built-in recordings where free ones exist |
 | Put it together | Switch swap and full kit build steps, with a layer diagram |
@@ -30,7 +30,7 @@ python -m http.server 8765
 
 ## Open items
 
-- The Epomaker x Aula F65 store listing is gone (checked 2026-12-16); its card has no photo. Kept as the Under $50 pick for now.
+- The Epomaker x Aula F65 store listing is gone (checked 2026-12-16); it has no photo in the planner or its card. Kept as the Under $50 pick for now.
 - Prices were seen in search results on 2026-12-16 and need checking.
 - No free tactile switch recording was found; tactile cards link to reviews and sound tests.
 
