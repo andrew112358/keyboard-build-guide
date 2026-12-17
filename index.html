@@ -112,10 +112,12 @@ section{padding:clamp(56px,8vw,104px) 0}
 .ship svg{flex:none;width:22px;height:22px;color:var(--salmon)}
 
 /* boards */
-.boards{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
-@media(max-width:1060px){.boards{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.boards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+@media(max-width:960px){.boards{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:560px){.boards{grid-template-columns:1fr}}
 .bc{display:flex;flex-direction:column;gap:8px;padding:14px}
+.tierh{grid-column:1/-1;font:800 1.3rem Urbanist,sans-serif;margin:18px 0 -4px}
+.tierh:first-child{margin-top:0}
 .bc figure{margin:0 0 6px;border-radius:14px;overflow:hidden;aspect-ratio:4/3;background:#fff;display:grid;place-items:center}
 .bc figure img{width:100%;height:100%;object-fit:cover}
 .bc .none{padding:20px;text-align:center;color:#5a5866;font-size:14px}
@@ -293,7 +295,7 @@ footer ul{margin:0;padding-left:18px}footer li{margin:4px 0}
 <div class="wrap">
 <div class="head">
 <h2>The boards up close</h2>
-<p class="soft">One board per budget. Open the store page to check the price, or watch other people’s builds and typing tests before you buy.</p>
+<p class="soft">Every board here is a hot-swap 65%, grouped by budget. Prices update live from each store; open the store page or watch builds and typing tests before you buy.</p>
 </div>
 <div class="boards" id="bds"></div>
 <div class="card rec" style="margin-top:16px;display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:12px 24px;align-items:center">
@@ -394,7 +396,7 @@ footer ul{margin:0;padding-left:18px}footer li{margin:4px 0}
 <li>Switch photos: Divinikey (Milky Yellow, Oil King) and Keychron (Cherry MX Red, Brown, Blue) store pages; Holy Panda: KazlMatas, <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>, via <a href="https://commons.wikimedia.org/wiki/File:An_Invyr_Holy_Panda_switch_inside_an_Idobao_ID80_keyboard.jpg">Wikimedia Commons</a></li>
 <li>Switch sample board: Adam Reece, <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>, via <a href="https://commons.wikimedia.org/wiki/File:Akwox_Cherry_MX_9_switch_sample_board.jpg">Wikimedia Commons</a></li>
 <li>Keycaps with stem: Mercury, CC0, via <a href="https://commons.wikimedia.org/wiki/File:Double-shot_keycaps.jpg">Wikimedia Commons</a></li>
-<li>Board product photos: <a href="https://epomaker.com/products/epomaker-th65">Epomaker</a>, <a href="https://www.keychron.com/products/keychron-q2-qmk-custom-mechanical-keyboard">Keychron</a> and <a href="https://meletrix.com/products/zoom65-v3-custom-keyboard">Meletrix</a> store pages</li>
+<li>Board product photos: <a href="https://rkgamingstore.com/products/rk68-68-wireless-gaming-keyboard">Royal Kludge</a>, <a href="https://epomaker.com/products/epomaker-th65">Epomaker</a>, <a href="https://www.keychron.com/products/keychron-q2-qmk-custom-mechanical-keyboard">Keychron</a>, <a href="https://cannonkeys.com/products/bakeneko65">CannonKeys</a>, <a href="https://modedesigns.com/products/encore">Mode Designs</a> and <a href="https://meletrix.com/products/zoom65-v3-custom-keyboard">Meletrix</a> store pages</li>
 <li>Keycap photos: HyperX, Keychron, Osume, KBDfans, Cerakey and Oblotzky Industries store pages, and a Newegg listing for the XVX set, linked from each set</li>
 </ul>
 <h3 style="margin-top:20px">Sound credits</h3>
@@ -415,7 +417,7 @@ const ic={board:'<path d="M3 7h18v10H3z"/><path d="M6 10h1M9 10h1M12 10h1M15 10h
 const svg=p=>`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">${p}</svg>`;
 
 const B=[
-["Under $50","Epomaker x Aula F65","Built. Was $41.99 on sale; listing now gone","https://epomaker.com/collections/all/hot-swap","Use the included switches","Use the included keycaps","A swap would likely push you past $50."],
+["Around $50","Royal Kludge RK68","Built, $52.99 (wireless)","https://rkgamingstore.com/products/rk68-68-wireless-gaming-keyboard","Use the included switches","Use the included keycaps","A swap would push you past $50."],
 ["Under $100","Epomaker TH65","Built, from $64.99","https://epomaker.com/collections/keyboards/keyboard","Optional: Gateron Milky Yellow (price to check)","Optional: budget Amazon set (to be picked)","Total still to be checked."],
 ["$100 to $200","Keychron Q2 barebones","Barebones $59.99, fully built $79.99","https://www.kbdlab.io/components/keychron-q2-qmk-65-keyboard","Needed: Gateron Oil King (price to check)","Needed: budget Amazon set (to be picked)","Total still to be checked."],
 ["Over $200","Meletrix Zoom65 V3","Barebones kit, from $189","https://meletrix.com/collections/zoom65v3","Holy Panda or Oil King (price to check)","Cerakey (about $112 to $255) or GMK (often $124 to $175)","Check what the kit includes."]];
@@ -434,11 +436,36 @@ const S=[
 
 // planner boards: [name, photo index into P, comes built, included switch options or null, included keycaps, saved price, live key, store url, note]
 const PB=[
-["Epomaker x Aula F65",0,1,null,"Keycaps included",41.99,null,"https://epomaker.com/collections/all/hot-swap","Sale price seen Dec 16; the store listing is gone"],
+["Royal Kludge RK68",0,1,["RK Red (linear)","RK Brown (tactile)","RK Blue (clicky)"],"Shine-through ABS keycaps, Cherry profile",52.99,"rk68","https://rkgamingstore.com/products/rk68-68-wireless-gaming-keyboard","Wireless (Bluetooth) or wired; blue backlight only"],
 ["Epomaker TH65",1,1,["Creamy Jade (linear)","Crystal Silent Tactile (quiet tactile)","Clear (linear, pink board only)"],"PBT keycaps included",64.99,"th65","https://epomaker.com/products/epomaker-th65",""],
 ["Keychron Q2, fully assembled",2,1,["Gateron G Pro Red (linear)","Gateron G Pro Brown (tactile)","Gateron G Pro Blue (clicky)"],"Double-shot PBT keycaps (OSA profile) with Mac and Windows keys",79.99,"q2a","https://www.keychron.com/products/keychron-q2-qmk-custom-mechanical-keyboard",""],
 ["Keychron Q2, barebones",2,0,null,"",59.99,"q2b","https://www.keychron.com/products/keychron-q2-qmk-custom-mechanical-keyboard",""],
-["Meletrix Zoom65 V3 kit",3,0,null,"",189,"zoom","https://meletrix.com/products/zoom65-v3-custom-keyboard","Meletrix will assemble it if you buy switches and keycaps with it"]];
+["Meletrix Zoom65 V3 kit",3,0,null,"",189,"zoom","https://meletrix.com/products/zoom65-v3-custom-keyboard","Meletrix will assemble it if you buy switches and keycaps with it"],
+["Keychron V2, fully assembled",4,1,["Keychron K Pro Red (linear)","Keychron K Pro Brown (tactile)","Keychron K Pro Blue (clicky)"],"Double-shot PBT keycaps (OSA profile) with Mac and Windows keys",59.99,"v2a","https://www.keychron.com/products/keychron-v2-qmk-custom-mechanical-keyboard","Wired only"],
+["Keychron V2, barebones",4,0,null,"",44.99,"v2b","https://www.keychron.com/products/keychron-v2-qmk-custom-mechanical-keyboard",""],
+["Keychron K6 Pro, fully assembled",5,1,["Keychron K Pro Red (linear)","Keychron K Pro Brown (tactile)","Keychron K Pro Blue (clicky)"],"Double-shot PBT keycaps with Mac and Windows keys",74.99,"k6a","https://www.keychron.com/products/keychron-k6-pro-qmk-via-wireless-custom-mechanical-keyboard","Wireless (Bluetooth) or wired"],
+["Keychron K6 Pro, barebones",5,0,null,"",67.99,"k6b","https://www.keychron.com/products/keychron-k6-pro-qmk-via-wireless-custom-mechanical-keyboard","Wireless (Bluetooth) or wired"],
+["Keychron Q2 Pro, fully assembled",6,1,["Keychron K Pro Red (linear)","Keychron K Pro Brown (tactile)","Keychron K Pro Banana (tactile)"],"Double-shot PBT keycaps (KSA profile) with Mac and Windows keys",167.99,"q2pa","https://www.keychron.com/products/keychron-q2-pro-qmk-via-wireless-custom-mechanical-keyboard","Wireless (Bluetooth) or wired"],
+["Keychron Q2 Pro, barebones",6,0,null,"",149.99,"q2pb","https://www.keychron.com/products/keychron-q2-pro-qmk-via-wireless-custom-mechanical-keyboard","Wireless (Bluetooth) or wired"],
+["CannonKeys Bakeneko65 kit",7,0,null,"",149.99,"bake","https://cannonkeys.com/products/bakeneko65","The kit includes the case, plate, hot-swap PCB, stabilizers and a carrying case"],
+["Keychron Q2 Max, fully assembled",8,1,["Gateron Jupiter Red (linear)","Gateron Jupiter Brown (tactile)","Gateron Jupiter Banana (tactile)"],"Double-shot PBT keycaps (KSA profile) with Mac and Windows keys",229.99,"q2ma","https://www.keychron.com/products/keychron-q2-max-qmk-via-wireless-custom-mechanical-keyboard","Wireless (2.4 GHz or Bluetooth) or wired"],
+["Keychron Q2 Max, barebones",8,0,null,"",209.99,"q2mb","https://www.keychron.com/products/keychron-q2-max-qmk-via-wireless-custom-mechanical-keyboard","Wireless (2.4 GHz or Bluetooth) or wired"],
+["Mode Encore kit (hot-swap)",9,0,null,"",299,"encore","https://modedesigns.com/products/encore","The kit is the case, plate and hot-swap PCB; switches, keycaps and stabilizers are extra"]];
+// price tier of each planner board, same order as PB
+const PBT=[0,1,2,2,3,1,1,1,1,2,2,2,3,3,3];
+const KV2="https://www.keychron.com/products/keychron-v2-qmk-custom-mechanical-keyboard",KK6="https://www.keychron.com/products/keychron-k6-pro-qmk-via-wireless-custom-mechanical-keyboard",KQP="https://www.keychron.com/products/keychron-q2-pro-qmk-via-wireless-custom-mechanical-keyboard",KQM="https://www.keychron.com/products/keychron-q2-max-qmk-via-wireless-custom-mechanical-keyboard",BK="https://cannonkeys.com/products/bakeneko65",EN="https://modedesigns.com/products/encore";
+// board cards, grouped by tier: [tier, name, price text, store url, photo index into P, live key]
+const CB=[
+[0,"Royal Kludge RK68","Built, $52.99 (wireless)","https://rkgamingstore.com/products/rk68-68-wireless-gaming-keyboard",0,"rk68"],
+[1,"Epomaker TH65","Built, from $64.99","https://epomaker.com/products/epomaker-th65",1,"th65"],
+[1,"Keychron V2","Built from $59.99, barebones $44.99. Wired",KV2,4,"v2a"],
+[1,"Keychron K6 Pro","Built from $74.99, barebones $67.99. Wireless",KK6,5,"k6a"],
+[2,"Keychron Q2","Barebones $59.99, fully built $79.99","https://www.keychron.com/products/keychron-q2-qmk-custom-mechanical-keyboard",2,"q2b"],
+[2,"Keychron Q2 Pro","Barebones $149.99, built from $167.99. Wireless",KQP,6,"q2pb"],
+[2,"CannonKeys Bakeneko65","Kit, $149.99",BK,7,"bake"],
+[3,"Meletrix Zoom65 V3","Barebones kit, from $189","https://meletrix.com/products/zoom65-v3-custom-keyboard",3,"zoom"],
+[3,"Keychron Q2 Max","Barebones $209.99, built from $229.99. Wireless",KQM,8,"q2ma"],
+[3,"Mode Encore","Hot-swap kit, from $299",EN,9,"encore"]];
 // budget presets: [board, switches (-1 = included), keycaps (-1 = included)]
 const BP=[[0,-1,-1],[1,-1,-1],[3,1,1],[4,1,5]];
 // switch prices, same order as S: [live key, saved price per pack, packs for a 65%, pack size, store]
@@ -446,7 +473,7 @@ const SWP=[["milky",4.14,4,18,"Divinikey","https://divinikey.com/products/gatero
 // keycap prices, same order as K: [live key, saved price]
 const KP=[["pudding",27.16],["kccap",39.99],["matcha",85],[null,null],["thermal",99],["cerakey",112],[null,null],["masterpiece",142]];
 // live sources: Shopify product data, filtered to the variants that match
-const LS={th65:["https://epomaker.com/products/epomaker-th65",/./],q2a:["https://www.keychron.com/products/keychron-q2-qmk-custom-mechanical-keyboard",/^Fully Assembled \//],q2b:["https://www.keychron.com/products/keychron-q2-qmk-custom-mechanical-keyboard",/^Barebone \//],zoom:["https://meletrix.com/products/zoom65-v3-custom-keyboard",/No Tail Light/],milky:["https://divinikey.com/products/gateron-ks-3-milky-yellow-pro-linear-switches",/./],oil:["https://divinikey.com/products/gateron-oil-king-linear-switches",/./],red:["https://www.keychron.com/products/cherry-switch-set",/^Red \/ 35/],brown:["https://www.keychron.com/products/cherry-switch-set",/^Brown \/ 35/],blue:["https://www.keychron.com/products/cherry-switch-set",/^Blue \/ 35/],pudding:["https://hyperx.com/products/hyperx-pudding-keycaps-2-full-key-set",/./],kccap:["https://www.keychron.com/products/double-shot-pbt-cherry-full-set-keycap-set-grey-white-and-blue",/./],matcha:["https://osume.com/products/matcha-keycaps",/./],thermal:["https://kbdfans.com/products/pbtfans-thermal",/^Base$/],cerakey:["https://www.cerakey.com/products/ceramic-keycap-full-set-v3-matte-white",/./],masterpiece:["https://kbdfans.com/products/gmk-cyl-masterpiece-r2",/^Roman Base$/]};
+const LS={v2a:[KV2,/^Fully Assembled \//],v2b:[KV2,/^Barebone \//],k6a:[KK6,/^Fully Assembled/],k6b:[KK6,/^Barebone/],q2pa:[KQP,/^Fully Assembled/],q2pb:[KQP,/^Barebone/],q2ma:[KQM,/^Fully Assembled/],q2mb:[KQM,/^Barebone/],bake:[BK,/./],encore:[EN,/Hotswap/],rk68:["https://rkgamingstore.com/products/rk68-68-wireless-gaming-keyboard",/./],th65:["https://epomaker.com/products/epomaker-th65",/./],q2a:["https://www.keychron.com/products/keychron-q2-qmk-custom-mechanical-keyboard",/^Fully Assembled \//],q2b:["https://www.keychron.com/products/keychron-q2-qmk-custom-mechanical-keyboard",/^Barebone \//],zoom:["https://meletrix.com/products/zoom65-v3-custom-keyboard",/No Tail Light/],milky:["https://divinikey.com/products/gateron-ks-3-milky-yellow-pro-linear-switches",/./],oil:["https://divinikey.com/products/gateron-oil-king-linear-switches",/./],red:["https://www.keychron.com/products/cherry-switch-set",/^Red \/ 35/],brown:["https://www.keychron.com/products/cherry-switch-set",/^Brown \/ 35/],blue:["https://www.keychron.com/products/cherry-switch-set",/^Blue \/ 35/],pudding:["https://hyperx.com/products/hyperx-pudding-keycaps-2-full-key-set",/./],kccap:["https://www.keychron.com/products/double-shot-pbt-cherry-full-set-keycap-set-grey-white-and-blue",/./],matcha:["https://osume.com/products/matcha-keycaps",/./],thermal:["https://kbdfans.com/products/pbtfans-thermal",/^Base$/],cerakey:["https://www.cerakey.com/products/ceramic-keycap-full-set-v3-matte-white",/./],masterpiece:["https://kbdfans.com/products/gmk-cyl-masterpiece-r2",/^Roman Base$/]};
 const LV={};let liveState='loading';
 
 // real sound tests on YouTube, same order as S: [video id, channel, title]
@@ -464,10 +491,16 @@ const VID=[
 [["7L2F7YC8e_A","Rocket Jump Ninja","Cherry MX Blue vs Razer Green typing test",[["Board","Fnatic Gear Rush, stock prebuilt (Cherry MX Blue)"],["Compared with","Razer BlackWidow Chroma (Razer Green)"],["Keycaps","Stock on both boards"]]]]];
 // boards, in budget order: [photo or null, alt, extra links]
 const P=[
-[null,"","Epomaker’s product page for the F65 now shows “not found”, so it may be sold out for good. The F65 Pro is its successor; check both before buying.",[["Build and sound videos",yt("Epomaker Aula F65 sound test")]]],
+["img/rk68.png","Royal Kludge RK68 in white with white keycaps and a blue backlight","Hot-swap 65% with 68 keys. Connects over Bluetooth to up to 3 devices, or by USB-C cable.",[["Store page (Royal Kludge)","https://rkgamingstore.com/products/rk68-68-wireless-gaming-keyboard"],["Build and sound videos",yt("Royal Kludge RK68 sound test")]]],
 ["img/th65.png","Epomaker TH65 with white and grey keycaps, mint Enter and space bar, and a volume knob","",[["Store page (Epomaker)","https://epomaker.com/products/epomaker-th65"],["Build and sound videos",yt("Epomaker TH65 sound test")]]],
 ["img/q2.jpg","Keychron Q2 in black with grey and red keycaps, next to a red switch","",[["Store page (Keychron)","https://www.keychron.com/products/keychron-q2-qmk-custom-mechanical-keyboard"],["Build and sound videos",yt("Keychron Q2 build sound test")]]],
-["img/zoom65.jpg","Meletrix Zoom65 V3 in white with white keycaps on a white desk","",[["Real shots gallery (Meletrix)","https://meletrix.com/pages/zoom65-v3-real-shots"],["Build and sound videos",yt("Zoom65 V3 build sound test")]]]];
+["img/zoom65.jpg","Meletrix Zoom65 V3 in white with white keycaps on a white desk","",[["Real shots gallery (Meletrix)","https://meletrix.com/pages/zoom65-v3-real-shots"],["Build and sound videos",yt("Zoom65 V3 build sound test")]]],
+["img/boards/keychron-v2.jpg","Keychron V2 in frosted black with grey, blue and red keycaps, next to a red switch","Hot-swap 65% in a plastic case. A popular first Keychron, with VIA remapping.",[["Store page (Keychron)",KV2],["Build and sound videos",yt("Keychron V2 sound test")]]],
+["img/boards/keychron-k6-pro.jpg","Keychron K6 Pro in black with grey, blue and red keycaps, next to a red switch","Hot-swap wireless 65% that pairs with up to 3 devices over Bluetooth.",[["Store page (Keychron)",KK6],["Build and sound videos",yt("Keychron K6 Pro sound test")]]],
+["img/boards/keychron-q2-pro.jpg","Keychron Q2 Pro in black aluminium with a volume knob and dark blue keycaps","Aluminium, gasket-mounted 65% with a knob; the wireless version of the Q2.",[["Store page (Keychron)",KQP],["Build and sound videos",yt("Keychron Q2 Pro sound test")]]],
+["img/boards/bakeneko65.jpg","CannonKeys Bakeneko65 in white with white, grey and coloured accent keycaps","A one-piece aluminium case with an o-ring gasket mount, known for a soft, bouncy feel. Kit only: bring switches and keycaps.",[["Store page (CannonKeys)",BK],["Build and sound videos",yt("Bakeneko65 build sound test")]]],
+["img/boards/keychron-q2-max.jpg","Keychron Q2 Max in white aluminium with a knob and green and cream keycaps","Aluminium 65% with 2.4 GHz wireless and Gateron Jupiter switches.",[["Store page (Keychron)",KQM],["Build and sound videos",yt("Keychron Q2 Max sound test")]]],
+["img/boards/mode-encore.jpg","Render of the Mode Encore with a walnut-finish frame and dark keycaps","A premium 65% kit with a choice of plates (POM, aluminium, carbon fibre or copper), each changing the sound. Kit only.",[["Store page (Mode Designs)",EN],["Build and sound videos",yt("Mode Encore build sound test")]]]]
 
 // keycap materials: [key, name, swatch, feel, sound, wear, typical price, examples]
 const M=[
@@ -552,7 +585,7 @@ function plan(){
  <p class="note" style="margin-top:8px">${liveState=='done'?'Live prices come straight from each store and can change. Tax and shipping are extra.':liveState=='loading'?'Checking live prices…':'Live prices couldn’t load here, so these are the prices saved on December 16, 2026. Tax and shipping are extra.'}</p>
  <div class="ship">${svg(ic.truck)}<span>Check that keycaps fit a 65% layout, including the short right Shift.</span></div>`;
 }
-$("pb").innerHTML=PB.map((b,i)=>`<option value="${i}">${esc(b[0])}${b[2]?'':' (barebones)'}</option>`).join('');
+$("pb").innerHTML=B.map((t,ti)=>`<optgroup label="${esc(t[0])}">${PB.map((b,i)=>PBT[i]==ti?`<option value="${i}">${esc(b[0])}${b[2]||/barebones/.test(b[0])?'':' (barebones)'}</option>`:'').join('')}</optgroup>`).join('');
 $("ps").innerHTML=`<option value="-1">Keep the included switches</option>`+T.map((t,ti)=>`<optgroup label="${t[0]}">${S.map((x,i)=>x[1]==ti?`<option value="${i}">${esc(x[0])}</option>`:'').join('')}</optgroup>`).join('');
 $("pk").innerHTML=`<option value="-1">Keep the included keycaps</option>`+KT.map((t,ti)=>`<optgroup label="${t}">${K.map((x,i)=>x[2]==ti?`<option value="${i}">${esc(x[0])}${x[8]?' (you’ve tested)':''}</option>`:'').join('')}</optgroup>`).join('');
 $("pb").onchange=e=>{D.pb=+e.target.value;paint()};
@@ -589,10 +622,10 @@ ${VID[i].map(([v,ch,title,parts])=>`<div class="build"><div class="vid"><button 
 <dl class="parts">${parts.map(([a,b])=>`<dt>${esc(a)}</dt><dd>${esc(b)}</dd>`).join('')}</dl></div>`).join('')}
 ${rec?`<div class="rec"><p><b>Built-in recording</b> (parts not listed)</p><audio controls preload="none" src="${rec[0]}" aria-label="${esc(rec[1])}"></audio></div>`:''}
 ${links(l)}</article>`).join('');
-$("bds").innerHTML=B.map(([t,n,p,u],i)=>{const [ph,alt,note,l]=P[i];return `<article class="card bc">
-<figure>${ph?`<img src="${ph}" loading="lazy" width="1100" height="1100" alt="${esc(alt)}">`:`<p class="none">No product photo: the store listing is gone.</p>`}</figure>
-<span class="tag">${esc(t)}</span><h3>${esc(n)}</h3><p class="soft" style="font-size:15px">${esc(p)}</p>${[null,"th65","q2b","zoom"][i]?`<p class="pr" data-lk="${[null,"th65","q2b","zoom"][i]}"></p>`:''}
-${note?`<p class="note">${esc(note)}</p>`:''}${links(l)}</article>`}).join('');
+$("bds").innerHTML=B.map((bt,ti)=>`<h3 class="tierh">${esc(bt[0])}</h3>`+CB.filter(c=>c[0]==ti).map(([t,n,p,u,pi,lk])=>{const [ph,alt,note,l]=P[pi];return `<article class="card bc">
+<figure>${ph?`<img src="${ph}" loading="lazy" width="1100" height="1100" alt="${esc(alt)}">`:`<p class="none">No product photo.</p>`}</figure>
+<span class="tag">${esc(bt[0])}</span><h3>${esc(n)}</h3><p class="soft" style="font-size:15px">${esc(p)}</p>${lk?`<p class="pr" data-lk="${lk}"></p>`:''}
+${note?`<p class="note">${esc(note)}</p>`:''}${links(l)}</article>`}).join('')).join('');
 $("mats").innerHTML=M.map(([k,n,c,feel,snd,wear,pr,ex])=>`<article class="card mat"><span class="cap" style="--c:${c}" aria-hidden="true"></span><h3>${esc(n)}</h3><p class="soft">${esc(feel)}.</p><dl><dt>Sound</dt><dd>${esc(snd)}</dd><dt>Wear</dt><dd>${esc(wear)}</dd><dt>Price</dt><dd>${esc(pr)}</dd><dt>Here</dt><dd>${esc(ex)}</dd></dl></article>`).join('');
 $("kfilt").innerHTML=["All",...KT].map(t=>`<button type="button">${t}</button>`).join('');
 $("kfilt").addEventListener('click',e=>{const b=e.target.closest('button');if(b){D.k=[...b.parentNode.children].indexOf(b)-1;paint()}});
