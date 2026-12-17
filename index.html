@@ -164,6 +164,15 @@ section{padding:clamp(56px,8vw,104px) 0}
 .parts{display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 12px;margin:8px 2px 2px;font-size:14px}
 .parts dt{color:var(--soft)}.parts dd{margin:0}
 
+/* mods */
+.mods{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:16px}
+.mod{display:flex;flex-direction:column;gap:10px}
+.mod .top{display:flex;justify-content:space-between;gap:10px;align-items:flex-start}
+.mod h3{font-size:1.2rem}
+.mod .eff{font-weight:600}
+.mod ol{margin:0;padding-left:20px;font-size:15px;display:grid;gap:4px}
+.mod .warn2{font-size:14px;background:light-dark(#fff3ee,#2a1f1d);border-radius:12px;padding:10px 12px}
+
 /* keycaps */
 .mats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;margin-bottom:36px}
 @media(max-width:1000px){.mats{grid-template-columns:repeat(2,minmax(0,1fr))}}
@@ -217,13 +226,6 @@ details p{padding:0 20px 18px;color:var(--soft)}
 .verdict{display:inline-block;font-weight:700;font-size:13px;padding:2px 10px;border-radius:999px;margin-left:8px;vertical-align:middle}
 
 /* gallery */
-.rail{display:flex;gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:8px;scrollbar-width:thin}
-.rail figure{flex:0 0 min(78%,380px);scroll-snap-align:start;margin:0}
-.rail img{width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:var(--r)}
-.rail figcaption{font-size:13px;color:var(--soft);margin-top:8px}
-.arrows{display:flex;gap:8px}
-.arrows button{width:48px;height:48px;border-radius:50%;border:1px solid var(--line);background:var(--card);display:grid;place-items:center}
-.arrows svg{width:20px;height:20px}
 
 footer{background:var(--plum);color:#cdb9c6;padding:48px 0 56px;font-size:14px}
 footer .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.4fr);gap:32px}
@@ -238,7 +240,7 @@ footer ul{margin:0;padding-left:18px}footer li{margin:4px 0}
 <nav aria-label="Main">
 <div class="wrap">
 <a class="brand" href="#top"><i aria-hidden="true">K</i>Keyboard, minus homework</a>
-<div class="links"><a href="#plan">Plan</a><a href="#boards">Boards</a><a href="#switches">Switches</a><a href="#keycaps">Keycaps</a><a href="#build">Build</a><a href="#extras">Extras</a></div>
+<div class="links"><a href="#plan">Plan</a><a href="#boards">Boards</a><a href="#switches">Switches</a><a href="#keycaps">Keycaps</a><a href="#build">Build</a><a href="#mods">Mods</a></div>
 <a class="pill white" href="#plan">Start a build</a>
 </div>
 </nav>
@@ -256,7 +258,7 @@ footer ul{margin:0;padding-left:18px}footer li{margin:4px 0}
 <div class="facts">
 <div><b>0</b>solder joints</div>
 <div><b>4</b>budgets</div>
-<div><b>3</b>sizes: 60, 65 and 75%</div>
+<div><b>5</b>sizes, 60% to full</div>
 </div>
 </div>
 <div class="shot">
@@ -295,7 +297,7 @@ footer ul{margin:0;padding-left:18px}footer li{margin:4px 0}
 <div class="wrap">
 <div class="head">
 <h2>The boards up close</h2>
-<p class="soft">Hot-swap 60%, 65% and 75% boards, grouped by budget. Filter by size; prices update live from each store, and every card links to builds and typing tests.</p>
+<p class="soft">Hot-swap boards from 60% to full size, grouped by budget. The size you pick in the planner filters this list too; prices update live from each store.</p>
 </div>
 <div class="filters" id="bsz" role="group" aria-label="Filter boards by size"></div>
 <div class="boards" id="bds"></div>
@@ -350,35 +352,14 @@ footer ul{margin:0;padding-left:18px}footer li{margin:4px 0}
 </div>
 </section>
 
-<section id="extras">
-<div class="wrap faq">
-<div>
-<h2>Which extras are worth it?</h2>
-<p class="soft" style="margin-top:14px">Mods people swear by. Here’s where your first build should spend its time.</p>
-</div>
-<div>
-<details open><summary>Stabilizers <span><span class="verdict" style="background:#d6f0dc;color:#174d24">Yes</span></span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></summary><p>Lubing them cuts rattle on long keys like Space, Shift and Enter.</p></details>
-<details><summary>Lubing switches <span><span class="verdict" style="background:#fde7c8;color:#6a3d06">Maybe</span></span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></summary><p>Only if you enjoy slow work.</p></details>
-<details><summary>Filming <span><span class="verdict" style="background:#f6d9d2;color:#6b1f10">Skip</span></span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></summary><p>Skip it on your first build.</p></details>
-</div>
-</div>
-</section>
-
-<section id="gallery" style="padding-top:0">
+<section id="mods">
 <div class="wrap">
 <div class="head">
-<h2>Builds for inspiration</h2>
-<div class="arrows"><button id="prev" aria-label="Previous photo"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg></button><button id="next" aria-label="Next photo"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></button></div>
+<h2>Mods that change the sound</h2>
+<p class="soft">Small, cheap changes inside the board or keycaps. Each one changes the sound a little, so try one at a time and listen before adding the next.</p>
 </div>
-<div class="rail" id="rail" tabindex="0" aria-label="Community keyboard photos">
-<figure><img src="img/pink.jpg" loading="lazy" width="1000" height="750" alt="A hot pink case with blue and purple keycaps beside grey, teal and red boards"><figcaption>Bold cases, deep blue caps</figcaption></figure>
-<figure><img src="img/sixty.jpg" loading="lazy" width="1000" height="750" alt="A small 60% board with a gold case and burgundy keycaps"><figcaption>A compact 60% in gold and burgundy</figcaption></figure>
-<figure><img src="img/teal.jpg" loading="lazy" width="1000" height="750" alt="A glossy teal tenkeyless case with grey keycaps"><figcaption>Glossy teal with classic grey caps</figcaption></figure>
-<figure><img src="img/arrows.jpg" loading="lazy" width="1000" height="750" alt="Close-up of navy keycaps with red-orange arrow keys on a lilac case"><figcaption>Accent arrows in a contrasting colour</figcaption></figure>
-<figure><img src="img/retro.jpg" loading="lazy" width="1000" height="750" alt="Cream keycaps with a red Escape key and illustrated function keys"><figcaption>Retro cream with novelty caps</figcaption></figure>
-<figure><img src="img/table.jpg" loading="lazy" width="1000" height="750" alt="A table of colourful custom keyboards at a meetup"><figcaption>A whole table of colour</figcaption></figure>
-</div>
-<p class="note" style="margin-top:10px">Community builds photographed at the 2018 Bay Area Mechanical Keyboard Meetup by Patrick Breen. They aren’t the boards in the parts list.</p>
+<div class="mods" id="modc"></div>
+<p class="note" style="margin-top:14px">Sources: <a href="https://switchandclick.com/how-to-tempest-tape-mod-your-keyboard/">Switch and Click (tape mod)</a>, <a href="https://switchandclick.com/pe-foam-mod/">Switch and Click (PE foam)</a>, <a href="https://www.tomshardware.com/features/mechanical-keyboard-tuning-guide">Tom’s Hardware tuning guide</a>, <a href="https://kineticlabs.com/blog/overview-mechanical-keyboard-mods">Kinetic Labs</a> and <a href="https://www.keebtalk.com/t/keycap-modding/4901">KeebTalk</a>.</p>
 </div>
 </section>
 </main>
@@ -393,11 +374,10 @@ footer ul{margin:0;padding-left:18px}footer li{margin:4px 0}
 <h3>Photo credits</h3>
 <ul>
 <li>Main photo: the site owner’s own builds.</li>
-<li>Meetup photos (gallery): Patrick Breen, <a href="https://creativecommons.org/licenses/by/2.0/">CC BY 2.0</a>, via <a href="https://commons.wikimedia.org/wiki/File:2018_Bay_Area_Mechanical_Keyboard_Meetup_(45033367445).jpg">Wikimedia Commons</a></li>
 <li>Switch photos: Divinikey (Milky Yellow, Oil King) and Keychron (Cherry MX Red, Brown, Blue) store pages; Holy Panda: KazlMatas, <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>, via <a href="https://commons.wikimedia.org/wiki/File:An_Invyr_Holy_Panda_switch_inside_an_Idobao_ID80_keyboard.jpg">Wikimedia Commons</a></li>
 <li>Switch sample board: Adam Reece, <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>, via <a href="https://commons.wikimedia.org/wiki/File:Akwox_Cherry_MX_9_switch_sample_board.jpg">Wikimedia Commons</a></li>
 <li>Keycaps with stem: Mercury, CC0, via <a href="https://commons.wikimedia.org/wiki/File:Double-shot_keycaps.jpg">Wikimedia Commons</a></li>
-<li>Board product photos: <a href="https://rkgamingstore.com/products/rk68-68-wireless-gaming-keyboard">Royal Kludge</a>, <a href="https://epomaker.com/products/epomaker-th65">Epomaker</a>, <a href="https://www.keychron.com/products/keychron-q2-qmk-custom-mechanical-keyboard">Keychron</a>, <a href="https://cannonkeys.com/products/bakeneko65">CannonKeys</a>, <a href="https://modedesigns.com/products/encore">Mode Designs</a>, <a href="https://mechanicalkeyboards.com/products/ducky-one-3-mini-cosmic">Ducky (MechanicalKeyboards.com)</a>, <a href="https://www.gravastar.com/products/mercury-k1-stealth-black">GravaStar</a>, <a href="https://nuphy.com/products/nuphy-air75-v3">NuPhy</a> and <a href="https://meletrix.com/products/zoom65-v3-custom-keyboard">Meletrix</a> store pages</li>
+<li>Board product photos: <a href="https://rkgamingstore.com/products/rk68-68-wireless-gaming-keyboard">Royal Kludge</a>, <a href="https://epomaker.com/products/epomaker-th65">Epomaker</a>, <a href="https://www.keychron.com/products/keychron-q2-qmk-custom-mechanical-keyboard">Keychron</a>, <a href="https://cannonkeys.com/products/bakeneko65">CannonKeys</a>, <a href="https://kbdfans.com/">KBDfans</a>, <a href="https://wobkey.com/products/rainy75">Wobkey</a>, <a href="https://wooting.io/">Wooting</a>, <a href="https://modedesigns.com/products/encore">Mode Designs</a>, <a href="https://mechanicalkeyboards.com/products/ducky-one-3-mini-cosmic">Ducky (MechanicalKeyboards.com)</a>, <a href="https://www.gravastar.com/products/mercury-k1-stealth-black">GravaStar</a>, <a href="https://nuphy.com/products/nuphy-air75-v3">NuPhy</a> and <a href="https://meletrix.com/products/zoom65-v3-custom-keyboard">Meletrix</a> store pages</li>
 <li>Keycap photos: HyperX, Keychron, Osume, KBDfans, Cerakey and Oblotzky Industries store pages, and a Newegg listing for the XVX set, linked from each set</li>
 </ul>
 <h3 style="margin-top:20px">Sound credits</h3>
@@ -436,6 +416,7 @@ const S=[
 ["Cherry MX Blue",2,0,"#2f7ae5","A bump with a sharp click on every press. Fun alone, loud for the people near you.",["audio/cherry-blue.wav","Recording: Cherry MX Blue switches"],["img/switches/mx-blue.jpg", "A tray of Cherry MX Blue switches: black housings with blue stems"],[["Sound test videos",yt("Cherry MX Blue sound test")]]]];
 
 // planner boards: [name, photo index into P, comes built, included switch options or null, included keycaps, saved price, live key, store url, note]
+const TOFU60="https://kbdfans.com/products/tofu60-3-0-fully-assembled-configurator",W60="https://wooting.io/wooting-60he-v2",TOFU65="https://kbdfans.com/products/tofu65-3-0-fully-assembled",TH80="https://epomaker.com/products/epomaker-th80-v2",GAL75="https://epomaker.com/products/epomaker-galaxy75",RAINY="https://wobkey.com/products/rainy75",TIGA="https://meletrix.com/products/zoom75-tiga-gunmetal-gray",TH87="https://epomaker.com/products/epomaker-th87",V3M="https://www.keychron.com/products/keychron-v3-max-qmk-via-wireless-custom-mechanical-keyboard",D3TKL="https://mechanicalkeyboards.com/products/ducky-one-3-tkl-classic",GT80="https://kbdfans.com/products/ready-to-use-gt-80-hotswap-version-with-pbtfans-target",W80="https://wooting.io/wooting-80he-plus",Q3M="https://www.keychron.com/products/keychron-q3-max-qmk-via-wireless-custom-mechanical-keyboard",DYNA="https://meletrix.com/products/zoomtkl-dyna-gt-silver",HOLY80="https://kbdfans.com/products/ready-to-use-holy80-hotswap-version-with-pbdfans-crosshair",TH108="https://epomaker.com/products/epomaker-th108",TH99="https://epomaker.com/products/epomaker-th99",GAL100="https://epomaker.com/products/epomaker-galaxy100-qmk-via",V6M="https://www.keychron.com/products/keychron-v6-max-qmk-via-wireless-custom-mechanical-keyboard",W2="https://wooting.io/wooting-two-he",Q6M="https://www.keychron.com/products/keychron-q6-max-qmk-via-wireless-custom-mechanical-keyboard",Z98="https://meletrix.com/products/zoom98-se-ice-blue";
 const RK61="https://rkgamingstore.com/products/rk61-60-percent-keyboard",V4="https://www.keychron.com/products/keychron-v4-qmk-custom-mechanical-keyboard",D3M="https://mechanicalkeyboards.com/products/ducky-one-3-mini-cosmic",OKM="https://mechanicalkeyboards.com/products/ducky-ok-m-75-75-hotswap-wireless-rgb-keyboard",V1M="https://www.keychron.com/products/keychron-v1-max-qmk-via-wireless-custom-mechanical-keyboard",K2U="https://www.keychron.com/products/keychron-k2-ultra-8k-wireless-custom-mechanical-keyboard",GK1="https://www.gravastar.com/products/mercury-k1-stealth-black",AIR="https://nuphy.com/products/nuphy-air75-v3",Q1M="https://www.keychron.com/products/keychron-q1-max-qmk-via-wireless-custom-mechanical-keyboard",SON="https://modedesigns.com/products/sonnet";
 const PB=[
 ["Royal Kludge RK68",0,1,["RK Red (linear)","RK Brown (tactile)","RK Blue (clicky)"],"Shine-through ABS keycaps, Cherry profile",52.99,"rk68","https://rkgamingstore.com/products/rk68-68-wireless-gaming-keyboard","Wireless (Bluetooth) or wired; blue backlight only"],
@@ -465,12 +446,40 @@ const PB=[
 ["NuPhy Air75 V3 (low-profile)",17,1,["Blush nano (low-profile)","Red nano (low-profile linear)","Brown nano (low-profile tactile)"],"Low-profile keycaps",139.95,null,AIR,"Low-profile: only low-profile switches and keycaps fit"],
 ["Keychron Q1 Max, fully assembled",18,1,["Gateron Jupiter Red (linear)","Gateron Jupiter Brown (tactile)","Gateron Jupiter Banana (tactile)"],"Double-shot PBT keycaps (KSA profile) with Mac and Windows keys",229.99,"q1ma",Q1M,"Wireless (2.4 GHz or Bluetooth) or wired"],
 ["Keychron Q1 Max, barebones",18,0,null,"",209.99,"q1mb",Q1M,"Wireless (2.4 GHz or Bluetooth) or wired"],
-["Mode Sonnet kit (hot-swap)",19,0,null,"",299,"sonnet",SON,"The kit is the case, plate and hot-swap PCB; switches, keycaps and stabilizers are extra"]];
+["Mode Sonnet kit (hot-swap)",19,0,null,"",299,"sonnet",SON,"The kit is the case, plate and hot-swap PCB; switches, keycaps and stabilizers are extra"],
+["KBDfans Tofu60 3.0 kit",20,0,null,"",53.3,"tofu60",TOFU60,"Price is the starting configuration. Add switches and KBDfans assembles and tests it; without switches it ships as a kit"],
+["Wooting 60HE v2",21,1,["Lekker Tikken (magnetic)"],"PBT keycaps",179.99,null,W60,"Magnetic (Hall effect) switches with adjustable actuation, made for gaming"],
+["KBDfans Tofu65 3.0 kit",22,0,null,"",59.4,"tofu65",TOFU65,"Price is the starting configuration. Add switches and KBDfans assembles and tests it; without switches it ships as a kit"],
+["Epomaker TH80 V2",23,1,["Creamy Jade (linear)","Sea Salt Silent V2 (quiet linear)"],"Keycaps included",68.99,"th80",TH80,"Wireless (2.4 GHz or Bluetooth) or wired"],
+["Epomaker Galaxy75",24,1,["Creamy Jade (linear)"],"Keycaps included",109,"gal75",GAL75,"Aluminium case; wireless (2.4 GHz or Bluetooth) or wired"],
+["Wobkey Rainy75",25,1,["WOB Violet","WOB Cocoa"],"Double-shot PBT keycaps",129.99,"rainy",RAINY,"Aluminium case; wireless (2.4 GHz) or wired"],
+["Meletrix Zoom75 TIGA kit",26,0,null,"",215,"tiga",TIGA,"Kit: pick the plate and foam; switches and keycaps are extra"],
+["Epomaker TH87",27,1,["Creamy Jade (linear)","Sea Salt Silent (quiet linear)"],"Keycaps included",54.59,"th87",TH87,"Wireless (2.4 GHz or Bluetooth) or wired"],
+["Keychron V3 Max, fully assembled",28,1,["Gateron Jupiter Red (linear)","Gateron Jupiter Brown (tactile)","Gateron Jupiter Banana (tactile)"],"Double-shot PBT keycaps with Mac and Windows keys",114.99,"v3ma",V3M,"Wireless (2.4 GHz or Bluetooth) or wired"],
+["Keychron V3 Max, barebones",28,0,null,"",94.99,"v3mb",V3M,"Wireless (2.4 GHz or Bluetooth) or wired"],
+["Ducky One 3 TKL",29,1,["Cherry MX Red (linear)","Cherry MX Brown (tactile)","Cherry MX Blue (clicky)","Cherry MX Black (heavy linear)","Cherry MX Clear (heavy tactile)","Cherry MX Speed Silver (light linear)"],"Double-shot PBT keycaps, Cherry profile",99,"d3tkl",D3TKL,"Wired only"],
+["KBDfans GT-80 with PBTfans Target",30,0,null,"PBTfans Target keycaps",169,"gt80",GT80,"Comes with keycaps. Add switches and KBDfans assembles it; without switches it ships unassembled"],
+["Wooting 80HE+",31,1,["Lekker (magnetic)"],"Keycaps included",199.99,null,W80,"Magnetic (Hall effect) switches with adjustable actuation, made for gaming"],
+["Keychron Q3 Max, fully assembled",32,1,["Gateron Jupiter Red (linear)","Gateron Jupiter Brown (tactile)","Gateron Jupiter Banana (tactile)"],"Double-shot PBT keycaps (KSA profile) with Mac and Windows keys",229.99,"q3ma",Q3M,"Wireless (2.4 GHz or Bluetooth) or wired"],
+["Keychron Q3 Max, barebones",32,0,null,"",209.99,"q3mb",Q3M,"Wireless (2.4 GHz or Bluetooth) or wired"],
+["Meletrix Zoom TKL Dyna kit",33,0,null,"",230,"dyna",DYNA,"Kit: pick the plate and foam; switches and keycaps are extra"],
+["KBDfans Holy80 with PBTfans Crosshair",34,0,null,"PBTfans Crosshair keycaps",281,"holy80",HOLY80,"Comes with keycaps and stabilizers. Add switches to finish it"],
+["Epomaker TH108",35,1,["Creamy Jade (linear)","Sea Salt Silent (quiet linear)"],"Keycaps included",88.99,"th108",TH108,"Wireless (2.4 GHz or Bluetooth) or wired"],
+["Epomaker TH99 (96%)",36,1,["Creamy Jade (linear)","Sea Salt Silent (quiet linear)"],"Keycaps included",82.99,"th99",TH99,"Wireless (2.4 GHz or Bluetooth) or wired"],
+["Epomaker Galaxy100 (96%)",37,1,["Feker Marble White (linear)","Epomaker Wisteria (linear)"],"Keycaps included",98.99,"gal100",GAL100,"Aluminium case; wireless (2.4 GHz or Bluetooth) or wired"],
+["Keychron V6 Max, fully assembled",38,1,["Gateron Jupiter Red (linear)","Gateron Jupiter Brown (tactile)","Gateron Jupiter Banana (tactile)"],"Double-shot PBT keycaps with Mac and Windows keys",119.99,"v6ma",V6M,"Wireless (2.4 GHz or Bluetooth) or wired"],
+["Keychron V6 Max, barebones",38,0,null,"",99.99,"v6mb",V6M,"Wireless (2.4 GHz or Bluetooth) or wired"],
+["Wooting Two HE",39,1,["Lekker (magnetic)"],"Keycaps included",194.99,null,W2,"Magnetic (Hall effect) switches with adjustable actuation, made for gaming"],
+["Keychron Q6 Max, fully assembled",40,1,["Gateron Jupiter Red (linear)","Gateron Jupiter Brown (tactile)","Gateron Jupiter Banana (tactile)"],"Double-shot PBT keycaps (KSA profile) with Mac and Windows keys",239.99,"q6ma",Q6M,"Wireless (2.4 GHz or Bluetooth) or wired"],
+["Keychron Q6 Max, barebones",40,0,null,"",211.99,"q6mb",Q6M,"Wireless (2.4 GHz or Bluetooth) or wired"],
+["Meletrix Zoom98 SE kit (98%)",41,0,null,"",245,"z98",Z98,"Kit: pick the plate and foam; switches and keycaps are extra"]];
 // price tier of each planner board, same order as PB
-const PBT=[0,1,2,2,3,1,1,1,1,2,2,2,3,3,3,0,1,0,1,1,2,1,2,2,2,3,3,3];
+const PBT=[0,1,2,2,3,1,1,1,1,2,2,2,3,3,3,0,1,0,1,1,2,1,2,2,2,3,3,3,0,2,1,1,2,2,3,0,2,1,1,2,2,3,3,3,3,1,1,1,2,1,2,3,3,3];
 // size of each planner board (60, 65 or 75), same order as PB; LP = low-profile boards
-const PBZ=[...Array(15).fill(65),60,60,60,60,...Array(9).fill(75)];
+const PBZ=[...Array(15).fill(65),60,60,60,60,...Array(9).fill(75),60,60,65,75,75,75,75,...Array(10).fill(80),...Array(9).fill(100)];
 const LP=new Set([24]);
+// magnetic (Hall effect) boards: standard switches do not fit
+const MAG=new Set([29,40,50]);
 const KV2="https://www.keychron.com/products/keychron-v2-qmk-custom-mechanical-keyboard",KK6="https://www.keychron.com/products/keychron-k6-pro-qmk-via-wireless-custom-mechanical-keyboard",KQP="https://www.keychron.com/products/keychron-q2-pro-qmk-via-wireless-custom-mechanical-keyboard",KQM="https://www.keychron.com/products/keychron-q2-max-qmk-via-wireless-custom-mechanical-keyboard",BK="https://cannonkeys.com/products/bakeneko65",EN="https://modedesigns.com/products/encore";
 // board cards, grouped by tier: [tier, name, price text, store url, photo index into P, live key]
 const CB=[
@@ -493,18 +502,40 @@ const CB=[
 [2,"GravaStar Mercury K1","Built, from $123.95. Wireless",GK1,16,"gk1",75],
 [2,"NuPhy Air75 V3","Built, $139.95. Low-profile, wireless",AIR,17,null,75],
 [3,"Keychron Q1 Max","Barebones $209.99, built $229.99. Wireless",Q1M,18,"q1ma",75],
-[3,"Mode Sonnet","Hot-swap kit, from $299",SON,19,"sonnet",75]];
+[3,"Mode Sonnet","Hot-swap kit, from $299",SON,19,"sonnet",75],
+[0,"KBDfans Tofu60 3.0","Kit from $53.30; add switches and KBDfans builds it",TOFU60,20,"tofu60",60],
+[2,"Wooting 60HE v2","Built, from $179.99. Magnetic switches",W60,21,null,60],
+[1,"KBDfans Tofu65 3.0","Kit from $59.40; add switches and KBDfans builds it",TOFU65,22,"tofu65",65],
+[1,"Epomaker TH80 V2","Built, from $68.99. Wireless",TH80,23,"th80",75],
+[2,"Epomaker Galaxy75","Built, $109. Aluminium, wireless",GAL75,24,"gal75",75],
+[2,"Wobkey Rainy75","Built, from $129.99. Aluminium, wireless",RAINY,25,"rainy",75],
+[3,"Meletrix Zoom75 TIGA","Kit, from $215",TIGA,26,"tiga",75],
+[0,"Epomaker TH87","Built, from $54.59. Wireless",TH87,27,"th87",80],
+[1,"Keychron V3 Max","Barebones $94.99, built $114.99. Wireless",V3M,28,"v3mb",80],
+[1,"Ducky One 3 TKL","Built, from $99. Wired",D3TKL,29,"d3tkl",80],
+[2,"KBDfans GT-80","$169 with PBTfans Target keycaps; switches extra",GT80,30,"gt80",80],
+[2,"Wooting 80HE+","Built, from $199.99. Magnetic switches",W80,31,null,80],
+[3,"Keychron Q3 Max","Barebones $209.99, built $229.99. Wireless",Q3M,32,"q3ma",80],
+[3,"Meletrix Zoom TKL Dyna","Kit, from $230",DYNA,33,"dyna",80],
+[3,"KBDfans Holy80","$281 with PBTfans Crosshair keycaps; switches extra",HOLY80,34,"holy80",80],
+[1,"Epomaker TH108","Built, from $88.99. Wireless",TH108,35,"th108",100],
+[1,"Epomaker TH99","Built, from $82.99. 96% layout, wireless",TH99,36,"th99",100],
+[1,"Epomaker Galaxy100","Built, from $98.99. 96% layout, aluminium",GAL100,37,"gal100",100],
+[1,"Keychron V6 Max","Barebones $99.99, built $119.99. Wireless",V6M,38,"v6mb",100],
+[2,"Wooting Two HE","Built, $194.99. Magnetic switches",W2,39,null,100],
+[3,"Keychron Q6 Max","Barebones $211.99, built $239.99. Wireless",Q6M,40,"q6ma",100],
+[3,"Meletrix Zoom98 SE","Kit, from $245. 98% layout",Z98,41,"z98",100]];
 // budget presets: [board, switches (-1 = included), keycaps (-1 = included)]
 const BP=[[0,-1,-1],[1,-1,-1],[3,1,1],[4,1,5]];
-const BPS={60:[[15,-1,-1],[18,-1,-1],[17,1,2],[18,1,7]],65:BP,75:[[19,-1,-1],[19,0,-1],[21,1,1],[26,1,5]]};
+const BPS={60:[[15,-1,-1],[18,-1,-1],[17,1,2],[18,1,7]],65:BP,75:[[19,-1,-1],[19,0,-1],[21,1,1],[26,1,5]],80:[[35,-1,-1],[38,-1,-1],[37,1,1],[42,1,5]],100:[[46,-1,-1],[45,-1,-1],[49,0,1],[52,1,5]]};
 // keys to fill at each size, for switch pack counts
-const KEYN={60:61,65:68,75:84};
+const KEYN={60:61,65:68,75:84,80:87,100:104};
 // switch prices, same order as S: [live key, saved price per pack, packs for a 65%, pack size, store]
 const SWP=[["milky",4.14,4,18,"Divinikey","https://divinikey.com/products/gateron-ks-3-milky-yellow-pro-linear-switches"],["oil",11.70,4,18,"Divinikey","https://divinikey.com/products/gateron-oil-king-linear-switches"],["red",19.99,2,35,"Keychron","https://www.keychron.com/products/cherry-switch-set"],[null,null,0,0,"","https://www.rtings.com/keyboard-switch/reviews/drop/invyr-holy-panda"],["brown",19.99,2,35,"Keychron","https://www.keychron.com/products/cherry-switch-set"],["blue",19.99,2,35,"Keychron","https://www.keychron.com/products/cherry-switch-set"]];
 // keycap prices, same order as K: [live key, saved price]
 const KP=[["pudding",27.16],["kccap",39.99],["matcha",85],[null,null],["thermal",99],["cerakey",112],[null,null],["masterpiece",142]];
 // live sources: Shopify product data, filtered to the variants that match
-const LS={rk61:[RK61,/./],v4a:[V4,/^Fully Assembled \//],v4b:[V4,/^Barebone \//],d3m:[D3M,/./],okm:[OKM,/./],v1a:[V1M,/^Fully Assembled/],v1b:[V1M,/^Barebone/],k2u:[K2U,/./],gk1:[GK1,/./],q1ma:[Q1M,/^Fully Assembled/],q1mb:[Q1M,/^Barebone/],sonnet:[SON,/Hotswap/],v2a:[KV2,/^Fully Assembled \//],v2b:[KV2,/^Barebone \//],k6a:[KK6,/^Fully Assembled/],k6b:[KK6,/^Barebone/],q2pa:[KQP,/^Fully Assembled/],q2pb:[KQP,/^Barebone/],q2ma:[KQM,/^Fully Assembled/],q2mb:[KQM,/^Barebone/],bake:[BK,/./],encore:[EN,/Hotswap/],rk68:["https://rkgamingstore.com/products/rk68-68-wireless-gaming-keyboard",/./],th65:["https://epomaker.com/products/epomaker-th65",/./],q2a:["https://www.keychron.com/products/keychron-q2-qmk-custom-mechanical-keyboard",/^Fully Assembled \//],q2b:["https://www.keychron.com/products/keychron-q2-qmk-custom-mechanical-keyboard",/^Barebone \//],zoom:["https://meletrix.com/products/zoom65-v3-custom-keyboard",/No Tail Light/],milky:["https://divinikey.com/products/gateron-ks-3-milky-yellow-pro-linear-switches",/./],oil:["https://divinikey.com/products/gateron-oil-king-linear-switches",/./],red:["https://www.keychron.com/products/cherry-switch-set",/^Red \/ 35/],brown:["https://www.keychron.com/products/cherry-switch-set",/^Brown \/ 35/],blue:["https://www.keychron.com/products/cherry-switch-set",/^Blue \/ 35/],pudding:["https://hyperx.com/products/hyperx-pudding-keycaps-2-full-key-set",/./],kccap:["https://www.keychron.com/products/double-shot-pbt-cherry-full-set-keycap-set-grey-white-and-blue",/./],matcha:["https://osume.com/products/matcha-keycaps",/./],thermal:["https://kbdfans.com/products/pbtfans-thermal",/^Base$/],cerakey:["https://www.cerakey.com/products/ceramic-keycap-full-set-v3-matte-white",/./],masterpiece:["https://kbdfans.com/products/gmk-cyl-masterpiece-r2",/^Roman Base$/]};
+const LS={tofu60:[TOFU60,/./],tofu65:[TOFU65,/./],th80:[TH80,/./],gal75:[GAL75,/./],rainy:[RAINY,/./],tiga:[TIGA,/./],th87:[TH87,/./],v3ma:[V3M,/^Fully Assembled/],v3mb:[V3M,/^Barebone/],d3tkl:[D3TKL,/./],gt80:[GT80,/./],q3ma:[Q3M,/^Fully Assembled/],q3mb:[Q3M,/^Barebone/],dyna:[DYNA,/./],holy80:[HOLY80,/./],th108:[TH108,/./],th99:[TH99,/./],gal100:[GAL100,/./],v6ma:[V6M,/^Fully Assembled/],v6mb:[V6M,/^Barebone/],q6ma:[Q6M,/^Fully Assembled/],q6mb:[Q6M,/^Barebone/],z98:[Z98,/./],rk61:[RK61,/./],v4a:[V4,/^Fully Assembled \//],v4b:[V4,/^Barebone \//],d3m:[D3M,/./],okm:[OKM,/./],v1a:[V1M,/^Fully Assembled/],v1b:[V1M,/^Barebone/],k2u:[K2U,/./],gk1:[GK1,/./],q1ma:[Q1M,/^Fully Assembled/],q1mb:[Q1M,/^Barebone/],sonnet:[SON,/Hotswap/],v2a:[KV2,/^Fully Assembled \//],v2b:[KV2,/^Barebone \//],k6a:[KK6,/^Fully Assembled/],k6b:[KK6,/^Barebone/],q2pa:[KQP,/^Fully Assembled/],q2pb:[KQP,/^Barebone/],q2ma:[KQM,/^Fully Assembled/],q2mb:[KQM,/^Barebone/],bake:[BK,/./],encore:[EN,/Hotswap/],rk68:["https://rkgamingstore.com/products/rk68-68-wireless-gaming-keyboard",/./],th65:["https://epomaker.com/products/epomaker-th65",/./],q2a:["https://www.keychron.com/products/keychron-q2-qmk-custom-mechanical-keyboard",/^Fully Assembled \//],q2b:["https://www.keychron.com/products/keychron-q2-qmk-custom-mechanical-keyboard",/^Barebone \//],zoom:["https://meletrix.com/products/zoom65-v3-custom-keyboard",/No Tail Light/],milky:["https://divinikey.com/products/gateron-ks-3-milky-yellow-pro-linear-switches",/./],oil:["https://divinikey.com/products/gateron-oil-king-linear-switches",/./],red:["https://www.keychron.com/products/cherry-switch-set",/^Red \/ 35/],brown:["https://www.keychron.com/products/cherry-switch-set",/^Brown \/ 35/],blue:["https://www.keychron.com/products/cherry-switch-set",/^Blue \/ 35/],pudding:["https://hyperx.com/products/hyperx-pudding-keycaps-2-full-key-set",/./],kccap:["https://www.keychron.com/products/double-shot-pbt-cherry-full-set-keycap-set-grey-white-and-blue",/./],matcha:["https://osume.com/products/matcha-keycaps",/./],thermal:["https://kbdfans.com/products/pbtfans-thermal",/^Base$/],cerakey:["https://www.cerakey.com/products/ceramic-keycap-full-set-v3-matte-white",/./],masterpiece:["https://kbdfans.com/products/gmk-cyl-masterpiece-r2",/^Roman Base$/]};
 const LV={};let liveState='loading';
 
 // real sound tests on YouTube, same order as S: [video id, channel, title]
@@ -541,7 +572,29 @@ const P=[
 ["img/boards/gravastar-k1.jpg","GravaStar Mercury K1 with clear keycaps lit blue, on a dark gaming desk","RTINGS’ pick for typing feel, with an aluminium frame and very light 40 g linear switches.",[["Store page (GravaStar)",GK1],["Build and sound videos",yt("GravaStar Mercury K1 sound test")]]],
 ["img/boards/nuphy-air75-v3.jpg","NuPhy Air75 V3, a thin white low-profile keyboard with an orange knob","RTINGS’ best low-profile 75%. Low-profile only: the standard switches and keycaps on this page don’t fit.",[["Store page (NuPhy)",AIR],["Build and sound videos",yt("NuPhy Air75 V3 sound test")]]],
 ["img/boards/keychron-q1-max.jpg","Keychron Q1 Max in black aluminium with white and navy keycaps and a knob","Aluminium, gasket-mounted 75% with 2.4 GHz wireless.",[["Store page (Keychron)",Q1M],["Build and sound videos",yt("Keychron Q1 Max sound test")]]],
-["img/boards/mode-sonnet.jpg","Render of the Mode Sonnet in black with a walnut strip and black keycaps","A premium 75% kit with a choice of plates, each changing the sound. Kit only.",[["Store page (Mode Designs)",SON],["Build and sound videos",yt("Mode Sonnet build sound test")]]]];
+["img/boards/mode-sonnet.jpg","Render of the Mode Sonnet in black with a walnut strip and black keycaps","A premium 75% kit with a choice of plates, each changing the sound. Kit only.",[["Store page (Mode Designs)",SON],["Build and sound videos",yt("Mode Sonnet build sound test")]]],
+["img/boards/kbdfans-tofu60.jpg","KBDfans Tofu60 3.0 in black with black keycaps and an artisan Esc key","A classic aluminium 60% from KBDfans, the store behind PBTfans. Choose the plate and PCB; add switches to get it built.",[["Store page (KBDfans)",TOFU60],["Build and sound videos",yt("Tofu60 build sound test")]]],
+["img/boards/wooting-60he.webp","Two Wooting 60HE v2 boards with RGB lighting and a woven Wooting strap","RTINGS’ best 60%. Magnetic (Hall effect) switches with adjustable actuation, made for gaming. Standard MX switches don’t fit.",[["Store page (Wooting)",W60],["Build and sound videos",yt("Wooting 60HE v2 sound test")]]],
+["img/boards/kbdfans-tofu65.jpg","KBDfans Tofu65 3.0 in red with black keycaps","Aluminium 65% with gasket mounting. Add switches to get it built.",[["Store page (KBDfans)",TOFU65],["Build and sound videos",yt("Tofu65 build sound test")]]],
+["img/boards/epomaker-th80-v2.jpg","Epomaker TH80 V2 75% keyboard with a knob","Budget 75% with a knob, gasket mount and 8,000 mAh battery. 4.7 stars from 18 store reviews.",[["Store page (Epomaker)",TH80],["Build and sound videos",yt("Epomaker TH80 V2 sound test")]]],
+["img/boards/epomaker-galaxy75.jpg","Epomaker Galaxy75 in black aluminium with a knob","Powder-coated aluminium 75% with gasket mount and five layers of dampening.",[["Store page (Epomaker)",GAL75],["Build and sound videos",yt("Epomaker Galaxy75 sound test")]]],
+["img/boards/rainy75.jpg","Wobkey Rainy75 in black with black, grey and cream keycaps, beside its case bottom","Aluminium 75% known for its sound at the price. WIRED rated it 8/10; 562 verified store reviews.",[["Store page (Wobkey)",RAINY],["Build and sound videos",yt("Rainy75 sound test")]]],
+["img/boards/zoom75-tiga.jpg","Meletrix Zoom75 TIGA in black with grey keycaps and a small screen","Aluminium 75% kit with a screen module. Pick the plate and foam; switches and keycaps are extra.",[["Store page (Meletrix)",TIGA],["Build and sound videos",yt("Zoom75 TIGA build sound test")]]],
+["img/boards/epomaker-th87.jpg","Epomaker TH87 in white with grey and pink keycaps and RGB lighting","Budget TKL with gasket mount and a 10,000 mAh battery. 4.7 stars from 17 store reviews.",[["Store page (Epomaker)",TH87],["Build and sound videos",yt("Epomaker TH87 sound test")]]],
+["img/boards/keychron-v3-max.jpg","Keychron V3 Max TKL with a knob, next to a red switch","Gasket-mounted TKL with a knob and 2.4 GHz wireless.",[["Store page (Keychron)",V3M],["Build and sound videos",yt("Keychron V3 Max sound test")]]],
+["img/boards/ducky-one3-tkl.jpg","Ducky One 3 TKL in black with black keycaps","Classic wired TKL with real Cherry MX switches and double-shot PBT keycaps.",[["Store page (MechanicalKeyboards.com)",D3TKL],["Build and sound videos",yt("Ducky One 3 TKL sound test")]]],
+["img/boards/kbdfans-gt80.jpg","KBDfans GT-80 in red aluminium with red and white PBTfans keycaps","Aluminium TKL that ships with a PBTfans keycap set. Add switches and KBDfans assembles it.",[["Store page (KBDfans)",GT80],["Build and sound videos",yt("KBDfans GT-80 build sound test")]]],
+["img/boards/wooting-80he.webp","Two Wooting 80HE boards with dark keycaps, one with a knob","Magnetic-switch TKL made for gaming, with adjustable actuation. Standard MX switches don’t fit.",[["Store page (Wooting)",W80],["Build and sound videos",yt("Wooting 80HE sound test")]]],
+["img/boards/keychron-q3-max.jpg","Keychron Q3 Max TKL in black aluminium with a knob, next to a red switch","Aluminium, gasket-mounted TKL with 2.4 GHz wireless.",[["Store page (Keychron)",Q3M],["Build and sound videos",yt("Keychron Q3 Max sound test")]]],
+["img/boards/zoom-tkl-dyna.jpg","Meletrix Zoom TKL Dyna in silver with navy and white keycaps and a small screen","Premium aluminium TKL kit with a screen. Kit only: switches and keycaps are extra.",[["Store page (Meletrix)",DYNA],["Build and sound videos",yt("Zoom TKL Dyna build sound test")]]],
+["img/boards/kbdfans-holy80.jpg","KBDfans Holy80 in silver with black keycaps with red Japanese legends","Premium aluminium TKL with a choice of plates, shipped with a PBTfans Crosshair set. Add switches.",[["Store page (KBDfans)",HOLY80],["Build and sound videos",yt("KBDfans Holy80 build sound test")]]],
+["img/boards/epomaker-th108.jpg","Epomaker TH108 full-size keyboard with a numpad","Budget full-size with gasket mount and a 10,000 mAh battery. 4.6 stars from 55 store reviews.",[["Store page (Epomaker)",TH108],["Build and sound videos",yt("Epomaker TH108 sound test")]]],
+["img/boards/epomaker-th99.jpg","Epomaker TH99 in black with white accent keys and a numpad","96% layout: a full numpad in a tighter footprint.",[["Store page (Epomaker)",TH99],["Build and sound videos",yt("Epomaker TH99 sound test")]]],
+["img/boards/epomaker-galaxy100.jpg","Epomaker Galaxy100 in black with RGB lighting and a knob","Aluminium 96% with a knob and QMK/VIA remapping. 4.7 stars from 71 store reviews.",[["Store page (Epomaker)",GAL100],["Build and sound videos",yt("Epomaker Galaxy100 sound test")]]],
+["img/boards/keychron-v6-max.jpg","Keychron V6 Max full-size keyboard with a knob, next to a red switch","Gasket-mounted full-size with a knob and 2.4 GHz wireless.",[["Store page (Keychron)",V6M],["Build and sound videos",yt("Keychron V6 Max sound test")]]],
+["img/boards/wooting-two-he.webp","Wooting Two HE full-size keyboard with RGB lighting","Full-size magnetic-switch board made for gaming. Standard MX switches don’t fit.",[["Store page (Wooting)",W2],["Build and sound videos",yt("Wooting Two HE sound test")]]],
+["img/boards/keychron-q6-max.jpg","Keychron Q6 Max full-size in black aluminium with a knob, next to a brown switch","Aluminium, gasket-mounted full-size with 2.4 GHz wireless.",[["Store page (Keychron)",Q6M],["Build and sound videos",yt("Keychron Q6 Max sound test")]]],
+["img/boards/zoom98.jpg","Close-up of a Meletrix Zoom98 in light blue with blue and white keycaps","Premium aluminium 98% kit. Kit only: switches and keycaps are extra.",[["Store page (Meletrix)",Z98],["Build and sound videos",yt("Zoom98 build sound test")]]]];
 
 // keycap materials: [key, name, swatch, feel, sound, wear, typical price, examples]
 const M=[
@@ -566,7 +619,7 @@ const R=[
 ["Swap switches and keycaps",["Unplug the keyboard.","Pull off the keycaps with a keycap puller.","Squeeze each switch’s clips with a switch puller and pull straight up.","Line up the new switch’s pins and press gently. If it resists, stop and check.","Put the keycaps back, plug in and test every key."],"Optional, for style.","photo"],
 ["Full build from a kit",["Test the circuit board first.","Tune and install the stabilizers.","Add the included foam.","Install the switches.","Test every key, close the case and add keycaps."],"Kits differ, so follow your kit’s instructions where they disagree.","layers"]];
 
-const D=Object.assign({b:0,r:0,f:-1,k:-1,pb:0,ps:-1,pk:-1,sz:65,bz:0},window.claude?.hot?.data||{});
+const D=Object.assign({b:0,r:0,f:-1,k:-1,pb:0,ps:-1,pk:-1,sz:65,bz:2},window.claude?.hot?.data||{});
 window.claude?.hot?.snapshot?.(()=>({b:D.b,r:D.r,f:D.f,k:D.k,pb:D.pb,ps:D.ps,pk:D.pk,sz:D.sz,bz:D.bz}));
 
 function paint(){
@@ -598,17 +651,18 @@ const icOk='<path d="M20 6 9 17l-5-5"/>',icWarn='<path d="M12 3 2 21h20L12 3z"/>
 function plan(){
  if(PBZ[D.pb]!=D.sz)[D.pb,D.ps,D.pk]=BPS[D.sz][D.b];
  fillPB();
- const bd=PB[D.pb],[bn,,built,inc,caps,bsaved,bk,bu,bnote]=bd,lp=LP.has(D.pb);
+ const bd=PB[D.pb],[bn,,built,inc,caps,bsaved,bk,bu,bnote]=bd,lp=LP.has(D.pb),mag=MAG.has(D.pb),hasCaps=built||!!caps;
  $("pb").value=D.pb;
- if(lp){D.ps=-1;D.pk=-1}
- [...$("ps").options].forEach((o,i)=>o.disabled=i?lp:!built);[...$("pk").options].forEach((o,i)=>o.disabled=i?lp:!built);
+ if(lp){D.ps=-1;D.pk=-1}if(mag)D.ps=-1;
+ [...$("ps").options].forEach((o,i)=>o.disabled=i?(lp||mag):!built);[...$("pk").options].forEach((o,i)=>o.disabled=i?lp:!hasCaps);
  const keep=$("ps").options[0],keepK=$("pk").options[0];
  keep.textContent=built?'Keep the included switches':'Included switches (this board has none)';
- keepK.textContent=built?'Keep the included keycaps':'Included keycaps (this board has none)';
- if(!built&&D.ps<0)D.ps=0;if(!built&&D.pk<0)D.pk=1;
+ keepK.textContent=hasCaps?'Keep the included keycaps':'Included keycaps (this board has none)';
+ if(!built&&D.ps<0)D.ps=0;if(!hasCaps&&D.pk<0)D.pk=1;
  $("ps").value=D.ps;$("pk").value=D.pk;
  $("bnote").innerHTML=built
-  ?`<div class="notice built">${svg(icOk)}<div>${lp?'<b>Low-profile board.</b> It only takes low-profile switches and keycaps, so the switch and keycap picks on this page are locked to what comes in the box.<br>':''}<b>Comes fully built.</b> Switches and keycaps are in the box, so it types straight away. ${inc?`Pick the switches at checkout:<ul>${inc.map(x=>`<li>${esc(x)}</li>`).join('')}</ul>`:'The store listing is gone, so its switch options can’t be checked.'}${caps?`<div style="margin-top:6px">${esc(caps)}.</div>`:''}</div></div>`
+  ?`<div class="notice built">${svg(icOk)}<div>${lp?'<b>Low-profile board.</b> It only takes low-profile switches and keycaps, so the switch and keycap picks on this page are locked to what comes in the box.<br>':''}${mag?'<b>Magnetic (Hall effect) switches.</b> These aren’t standard MX switches, so the switch picks on this page don’t fit. Keycaps do.<br>':''}<b>Comes fully built.</b> Switches and keycaps are in the box, so it types straight away. ${inc?`Pick the switches at checkout:<ul>${inc.map(x=>`<li>${esc(x)}</li>`).join('')}</ul>`:'The store listing is gone, so its switch options can’t be checked.'}${caps?`<div style="margin-top:6px">${esc(caps)}.</div>`:''}</div></div>`
+  :caps?`<div class="notice kit">${svg(icWarn)}<div><b>No switches in the box.</b> ${esc(caps)} come with it, but it won’t type until you add switches, so pick them below.${bnote?' '+esc(bnote)+'.':''}</div></div>`
   :`<div class="notice kit">${svg(icWarn)}<div><b>Barebones: no switches or keycaps in the box.</b> It won’t type until you add both, so pick them below.${bnote?' '+esc(bnote)+'.':''}</div></div>`;
  const B0=price(bk,bsaved);
  let sw,swp,swn;
@@ -629,13 +683,13 @@ function plan(){
  <div class="total"><span class="soft">Total${miss.length?' so far':''}</span><b>${money(tot)}</b></div>
  ${miss.length?`<p class="note" style="margin-top:6px">Not counted: ${esc(miss.join(', '))} (no price found).</p>`:''}
  <p class="note" style="margin-top:8px">${liveState=='done'?'Live prices come straight from each store and can change. Tax and shipping are extra.':liveState=='loading'?'Checking live prices…':'Live prices couldn’t load here, so these are the prices saved on December 16, 2026. Tax and shipping are extra.'}</p>
- <div class="ship">${svg(ic.truck)}<span>${{60:'Check that keycaps fit a 60% layout. There are no arrow keys; they sit on a second layer.',65:'Check that keycaps fit a 65% layout, including the short right Shift.',75:'Check that keycaps fit a 75% layout, including the function row and the short right Shift.'}[D.sz]}</span></div>`;
+ <div class="ship">${svg(ic.truck)}<span>${{60:'Check that keycaps fit a 60% layout. There are no arrow keys; they sit on a second layer.',65:'Check that keycaps fit a 65% layout, including the short right Shift.',75:'Check that keycaps fit a 75% layout, including the function row and the short right Shift.',80:'Check that keycaps cover a TKL (87-key) layout.',100:'Check that the keycap set includes a numpad; some sell it as an add-on.'}[D.sz]}</span></div>`;
 }
 let pbSz=0;
 function fillPB(){if(pbSz==D.sz)return;pbSz=D.sz;$("pb").innerHTML=B.map((t,ti)=>{const o=PB.map((b,i)=>PBT[i]==ti&&PBZ[i]==D.sz?`<option value="${i}">${esc(b[0])}${b[2]||/barebones/.test(b[0])?'':' (barebones)'}</option>`:'').join('');return o?`<optgroup label="${esc(t[0])}">${o}</optgroup>`:''}).join('')}
 $("ps").innerHTML=`<option value="-1">Keep the included switches</option>`+T.map((t,ti)=>`<optgroup label="${t[0]}">${S.map((x,i)=>x[1]==ti?`<option value="${i}">${esc(x[0])}</option>`:'').join('')}</optgroup>`).join('');
 $("pk").innerHTML=`<option value="-1">Keep the included keycaps</option>`+KT.map((t,ti)=>`<optgroup label="${t}">${K.map((x,i)=>x[2]==ti?`<option value="${i}">${esc(x[0])}${x[8]?' (you’ve tested)':''}</option>`:'').join('')}</optgroup>`).join('');
-$("pb").onchange=e=>{D.pb=+e.target.value;paint()};
+$("pb").onchange=e=>{D.pb=+e.target.value;D.ps=-1;D.pk=-1;paint()};
 $("ps").onchange=e=>{D.ps=+e.target.value;paint()};
 $("pk").onchange=e=>{D.pk=+e.target.value;paint()};
 // live prices: fetch each store's product data once
@@ -653,8 +707,9 @@ $("swc").addEventListener('click',e=>{const b=e.target.closest('.vid button');if
 
 $("budgets").innerHTML=B.map(x=>`<button type="button">${esc(x[0])}</button>`).join('');
 $("budgets").addEventListener('click',e=>{const b=e.target.closest('button');if(b){D.b=[...b.parentNode.children].indexOf(b);[D.pb,D.ps,D.pk]=BPS[D.sz][D.b];paint()}});
-$("sizes").innerHTML=[60,65,75].map(z=>`<button type="button" data-z="${z}">${z}%</button>`).join('')+["80%","100%"].map(s=>`<button type="button" disabled aria-pressed="false">${s} soon</button>`).join('');
-$("sizes").addEventListener('click',e=>{const b=e.target.closest('button[data-z]');if(b){D.sz=+b.dataset.z;[D.pb,D.ps,D.pk]=BPS[D.sz][D.b];paint()}});
+const SZ=[60,65,75,80,100];
+$("sizes").innerHTML=SZ.map(z=>`<button type="button" data-z="${z}">${z}%</button>`).join('');
+$("sizes").addEventListener('click',e=>{const b=e.target.closest('button[data-z]');if(b){D.sz=+b.dataset.z;D.bz=SZ.indexOf(D.sz)+1;[D.pb,D.ps,D.pk]=BPS[D.sz][D.b];paint()}});
 const out=svg('<path d="M7 17 17 7M9 7h8v8"/>');
 const links=l=>`<ul class="go">${l.map(([t,u])=>`<li><a href="${esc(u)}" target="_blank" rel="noopener">${esc(t)}${out}</a></li>`).join('')}</ul>`;
 $("filt").innerHTML=["All",...T.map(t=>t[0])].map(t=>`<button type="button">${t}</button>`).join('');
@@ -670,15 +725,31 @@ ${VID[i].map(([v,ch,title,parts])=>`<div class="build"><div class="vid"><button 
 <dl class="parts">${parts.map(([a,b])=>`<dt>${esc(a)}</dt><dd>${esc(b)}</dd>`).join('')}</dl></div>`).join('')}
 ${rec?`<div class="rec"><p><b>Built-in recording</b> (parts not listed)</p><audio controls preload="none" src="${rec[0]}" aria-label="${esc(rec[1])}"></audio></div>`:''}
 ${links(l)}</article>`).join('');
-const BZ=[0,60,65,75];let bdKey='';
+const BZ=[0,60,65,75,80,100];let bdKey='';
 function drawBoards(){const z=BZ[D.bz]||0;[...$("bsz").children].forEach((b,i)=>b.setAttribute('aria-pressed',i==D.bz));
  const key=z+'|'+Object.keys(LV).length;if(key==bdKey)return;bdKey=key;
  $("bds").innerHTML=B.map((bt,ti)=>{const cs=CB.filter(c=>c[0]==ti&&(!z||c[6]==z));return cs.length?`<h3 class="tierh">${esc(bt[0])}</h3>`+cs.map(([t,n,p,u,pi,lk,sz])=>{const [ph,alt,note,l]=P[pi];return `<article class="card bc">
 <figure>${ph?`<img src="${ph}" loading="lazy" width="1100" height="1100" alt="${esc(alt)}">`:`<p class="none">No product photo.</p>`}</figure>
 <div class="tags"><span class="tag">${sz}%</span><span class="tag">${esc(bt[0])}</span></div><h3>${esc(n)}</h3><p class="soft" style="font-size:15px">${esc(p)}</p>${lk?`<p class="pr" data-lk="${lk}">${LV[lk]?prTag(price(lk)):''}</p>`:''}
 ${note?`<p class="note">${esc(note)}</p>`:''}${links(l)}</article>`}).join(''):''}).join('')}
-$("bsz").innerHTML=["All sizes","60%","65%","75%"].map(t=>`<button type="button">${t}</button>`).join('');
-$("bsz").addEventListener('click',e=>{const b=e.target.closest('button');if(b){D.bz=[...b.parentNode.children].indexOf(b);paint()}});
+$("bsz").innerHTML=["All sizes","60%","65%","75%","80%","100%"].map(t=>`<button type="button">${t}</button>`).join('');
+$("bsz").addEventListener('click',e=>{const b=e.target.closest('button');if(b){D.bz=[...b.parentNode.children].indexOf(b);if(D.bz&&BZ[D.bz]!=D.sz){D.sz=BZ[D.bz];[D.pb,D.ps,D.pk]=BPS[D.sz][D.b]}paint()}});
+const MD=[
+["Tape mod",0,"Easy","About $3","10 minutes","Yes","Deeper and poppier, with less high-pitched ping","Two or three layers of painter’s or masking tape on the back of the circuit board.",["Open the case and lift out the board.","Lay 2–3 layers of tape across the back of the circuit board.","Trim around the USB port, connectors and screw holes.","Put it back together and listen."],"Keep tape off the battery and anything that gets warm, and don’t cover connectors.",[["How to (Switch and Click)","https://switchandclick.com/how-to-tempest-tape-mod-your-keyboard/"],["Before and after videos",yt("keyboard tape mod before after")]]],
+["Case foam",0,"Easy","$5–15","20 minutes","Yes","Removes the hollow, echoey sound in plastic and empty cases","Foam cut to fill the empty space in the bottom of the case.",["Open the case and note where the standoffs and battery sit.","Cut foam (EVA, Poron or sound-dampening sheet) to fit around them.","Lay it in the bottom case and reassemble."],"Many boards here already ship with several layers of foam, so check before buying more.",[["Tuning guide (Tom’s Hardware)","https://www.tomshardware.com/features/mechanical-keyboard-tuning-guide"],["Before and after videos",yt("keyboard case foam mod before after")]]],
+["PE foam mod",1,"Medium","About $5","30–60 minutes","Yes","Brighter, poppy, “marbly” clack","A thin sheet of polyethylene foam between the circuit board and the switches.",["Pull all the switches.","Lay the PE foam sheet on the circuit board.","Poke holes for each switch socket and LED, or buy a pre-cut sheet.","Press the switches back in through the foam."],"It changes the sound a lot, and not everyone likes it. White PE foam can build up static.",[["How to (Switch and Click)","https://switchandclick.com/pe-foam-mod/"],["Before and after videos",yt("PE foam mod before after")]]],
+["Holee mod",1,"Medium","Under $1","30 minutes","Yes","Quiets rattle on Space, Shift and Enter","A thin strip of fabric bandage threaded through the stabilizer stem, so the wire sits snugly.",["Remove the stabilizers.","Cut a strip of fabric bandage about 2 mm wide.","Thread it through the slot in the stabilizer stem where the wire sits, then trim.","Refit the wire and stabilizers."],"Mostly needed for older or rattly stabilizers; many newer ones don’t need it.",[["Mods overview (Kinetic Labs)","https://kineticlabs.com/blog/overview-mechanical-keyboard-mods"],["How-to videos",yt("holee mod stabilizers")]]],
+["Band-aid mod",1,"Easy","Under $1","15 minutes","Yes","Softens the clack when long keys bottom out","Small patches of fabric bandage on the circuit board where the stabilizers land.",["Remove the stabilizers.","Stick a small patch where each stabilizer housing and wire hits the board.","Refit the stabilizers."],"Only for stabilizers that mount to the circuit board.",[["Mods overview (Kinetic Labs)","https://kineticlabs.com/blog/overview-mechanical-keyboard-mods"],["How-to videos",yt("band aid mod stabilizers")]]],
+["Lube the stabilizers",0,"Medium","$8–15","45 minutes","Partly","Smoother, quieter Space, Shift and Enter","Grease on the stabilizer wire ends and stems.",["Remove the stabilizers and take them apart.","Put a thin layer of dielectric grease or thick lube on the wire ends.","Lightly lube the stems and reassemble."],"Too much lube makes the long keys feel mushy.",[["Tuning guide (Tom’s Hardware)","https://www.tomshardware.com/features/mechanical-keyboard-tuning-guide"],["How-to videos",yt("how to lube stabilizers")]]],
+["Tape or putty inside keycaps",2,"Easy","About $3","20 minutes","Yes","Can deaden the ping and add a little depth; results vary","A small piece of tape, foam or poster putty pressed inside the top of each keycap.",["Pull a keycap.","Press a thin layer inside the top, keeping the stem area clear.","Check the key doesn’t rub, then do the rest the same way."],"A community experiment with little testing behind it. Uneven amounts make keys feel different, and putty can leave residue.",[["Keycap modding thread (KeebTalk)","https://www.keebtalk.com/t/keycap-modding/4901"],["Videos",yt("keycap mod deeper sound")]]],
+["Lube the switches",1,"Hard","$10–20 plus a switch opener","2–4 hours","No","Smoother feel and less scratch, most on cheap linears","Opening each switch and brushing lube on the stem and spring.",["Pull and open each switch with a switch opener.","Brush a thin coat on the stem rails and spring.","Close the switch and reinstall."],"Slow work. Many switches here, like Oil King and Milky Yellow Pro, come lubed from the factory.",[["Tuning guide (Tom’s Hardware)","https://www.tomshardware.com/features/mechanical-keyboard-tuning-guide"],["How-to videos",yt("how to lube switches")]]]];
+const MV=[["Worth it","#d6f0dc","#174d24"],["Try it","#fde7c8","#6a3d06"],["Experiment","#f6d9d2","#6b1f10"]];
+$("modc").innerHTML=MD.map(([n,v,diff,cost,time,rev,eff,what,steps,warn,l])=>`<article class="card mod">
+<div class="top"><h3>${esc(n)}</h3><span class="verdict" style="background:${MV[v][1]};color:${MV[v][2]}">${MV[v][0]}</span></div>
+<p class="eff">${esc(eff)}</p><p class="soft" style="font-size:15px">${esc(what)}</p>
+<div class="tags"><span class="tag">${esc(diff)}</span><span class="tag">${esc(cost)}</span><span class="tag">${esc(time)}</span><span class="tag">Reversible: ${esc(rev)}</span></div>
+<ol>${steps.map(x=>`<li>${esc(x)}</li>`).join('')}</ol>
+<p class="warn2">${esc(warn)}</p>${links(l)}</article>`).join('');
 $("mats").innerHTML=M.map(([k,n,c,feel,snd,wear,pr,ex])=>`<article class="card mat"><span class="cap" style="--c:${c}" aria-hidden="true"></span><h3>${esc(n)}</h3><p class="soft">${esc(feel)}.</p><dl><dt>Sound</dt><dd>${esc(snd)}</dd><dt>Wear</dt><dd>${esc(wear)}</dd><dt>Price</dt><dd>${esc(pr)}</dd><dt>Here</dt><dd>${esc(ex)}</dd></dl></article>`).join('');
 $("kfilt").innerHTML=["All",...KT].map(t=>`<button type="button">${t}</button>`).join('');
 $("kfilt").addEventListener('click',e=>{const b=e.target.closest('button');if(b){D.k=[...b.parentNode.children].indexOf(b)-1;paint()}});
@@ -691,9 +762,7 @@ $("kcs").innerHTML=K.map(([n,mk,t,m,pr,pn,ph,alt,mine,d,l],i)=>`<article class="
 $("routes").innerHTML=R.map(r=>`<button type="button">${esc(r[0])}</button>`).join('');
 $("routes").addEventListener('click',e=>{const b=e.target.closest('button');if(b){D.r=[...b.parentNode.children].indexOf(b);paint()}});
 
-const rail=$("rail"),go=d=>rail.scrollBy({left:d*rail.firstElementChild.offsetWidth+d*16,behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'});
-$("prev").onclick=()=>go(-1);$("next").onclick=()=>go(1);
-rail.addEventListener('keydown',e=>{if(e.key=='ArrowLeft'){e.preventDefault();go(-1)}if(e.key=='ArrowRight'){e.preventDefault();go(1)}});
+
 
 paint();
 }
