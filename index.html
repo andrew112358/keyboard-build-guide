@@ -126,6 +126,26 @@ section{padding:clamp(56px,8vw,104px) 0}
 .graph{height:44px;display:flex;align-items:flex-end;gap:3px}
 .graph i{flex:1;background:var(--cap);border-radius:3px 3px 0 0}
 
+/* keycaps */
+.mats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;margin-bottom:36px}
+@media(max-width:1000px){.mats{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:560px){.mats{grid-template-columns:1fr}}
+.mat{display:flex;flex-direction:column;gap:8px}
+.cap{width:56px;height:48px;border-radius:10px 10px 14px 14px;background:var(--c);box-shadow:inset 0 -9px 0 #0002,inset 0 3px 0 #fff6;margin-bottom:6px}
+.mat dl{display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 12px;margin:4px 0 0;font-size:14px}
+.mat dt{color:var(--soft)}.mat dd{margin:0}
+.kcs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
+@media(max-width:1100px){.kcs{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:820px){.kcs{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:520px){.kcs{grid-template-columns:1fr}}
+.kc{display:flex;flex-direction:column;gap:8px;padding:14px}
+.kc[hidden]{display:none}
+.kc figure{margin:0 0 6px;border-radius:14px;overflow:hidden;aspect-ratio:4/3;background:#fff}
+.kc figure img{width:100%;height:100%;object-fit:cover}
+.kc h3{font-size:1.15rem}
+.kc .price{font:800 1.35rem Urbanist,sans-serif}
+.tags{display:flex;flex-wrap:wrap;gap:6px}
+
 /* assembly band */
 .band{background:var(--plum);color:#f6eef3}
 .band .soft{color:#cdb9c6}
@@ -180,7 +200,7 @@ footer ul{margin:0;padding-left:18px}footer li{margin:4px 0}
 <nav aria-label="Main">
 <div class="wrap">
 <a class="brand" href="#top"><i aria-hidden="true">K</i>Keyboard, minus homework</a>
-<div class="links"><a href="#plan">Plan</a><a href="#boards">Boards</a><a href="#switches">Switches</a><a href="#build">Build</a><a href="#extras">Extras</a></div>
+<div class="links"><a href="#plan">Plan</a><a href="#boards">Boards</a><a href="#switches">Switches</a><a href="#keycaps">Keycaps</a><a href="#build">Build</a><a href="#extras">Extras</a></div>
 <a class="pill white" href="#plan">Start a build</a>
 </div>
 </nav>
@@ -255,6 +275,19 @@ footer ul{margin:0;padding-left:18px}footer li{margin:4px 0}
 </div>
 </section>
 
+<section id="keycaps" style="padding-top:0">
+<div class="wrap">
+<div class="head">
+<h2>Keycaps</h2>
+<p class="soft">Keycaps change how a board looks, feels and sounds more than anything else you can swap. Start with the material, then pick a set for your budget.</p>
+</div>
+<div class="mats" id="mats"></div>
+<div class="filters" id="kfilt" role="group" aria-label="Filter keycap sets by price"></div>
+<div class="kcs" id="kcs"></div>
+<p class="note" style="margin-top:14px">Prices and stock were checked on each store on December 16, 2026 and change often, especially for GMK. Material notes draw on <a href="https://www.rtings.com/keyboard/learn/abs-vs-pbt">RTINGS</a> and <a href="https://www.keychron.com/blogs/archived/abs-vs-pbt-keycaps-keycap-materials-you-should-know">Keychron</a>. Photos from each maker’s store page.</p>
+</div>
+</section>
+
 <section class="band" id="build">
 <div class="wrap">
 <div class="head">
@@ -320,6 +353,7 @@ footer ul{margin:0;padding-left:18px}footer li{margin:4px 0}
 <li>Switch sample board: Adam Reece, <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>, via <a href="https://commons.wikimedia.org/wiki/File:Akwox_Cherry_MX_9_switch_sample_board.jpg">Wikimedia Commons</a></li>
 <li>Keycaps with stem: Mercury, CC0, via <a href="https://commons.wikimedia.org/wiki/File:Double-shot_keycaps.jpg">Wikimedia Commons</a></li>
 <li>Board product photos: <a href="https://epomaker.com/products/epomaker-th65">Epomaker</a>, <a href="https://www.keychron.com/products/keychron-q2-qmk-custom-mechanical-keyboard">Keychron</a> and <a href="https://meletrix.com/products/zoom65-v3-custom-keyboard">Meletrix</a> store pages</li>
+<li>Keycap photos: HyperX, Keychron, Osume, KBDfans, Cerakey and Oblotzky Industries store pages, linked from each set</li>
 </ul>
 <h3 style="margin-top:20px">Sound credits</h3>
 <ul>
@@ -362,12 +396,31 @@ const P=[
 ["img/q2.jpg","Keychron Q2 in black with grey and red keycaps, next to a red switch","",[["Store page (Keychron)","https://www.keychron.com/products/keychron-q2-qmk-custom-mechanical-keyboard"],["Build and sound videos",yt("Keychron Q2 build sound test")]]],
 ["img/zoom65.jpg","Meletrix Zoom65 V3 in white with white keycaps on a white desk","",[["Real shots gallery (Meletrix)","https://meletrix.com/pages/zoom65-v3-real-shots"],["Build and sound videos",yt("Zoom65 V3 build sound test")]]]];
 
+// keycap materials: [key, name, swatch, feel, sound, wear, typical price, examples]
+const M=[
+["abs2","ABS (double-shot)","#f1ede4","Smooth, slightly glossy; takes bright colours and very crisp legends","Higher pitched, clacky","Gets shiny with heavy use; legends never wear off","$100+ for GMK","GMK sets"],
+["pbt","PBT (dye-sub)","#cfe0cf","Dry, lightly textured; resists shine","Deeper and quieter than ABS","Holds up well; dyed legends can't shine through backlight","$30–$90","Osume Matcha, Kanagawa"],
+["pbt2","Double-shot PBT","#9cc3ef","Textured like PBT, with legends molded in as a second plastic","Deep, solid","Most durable; legends can't wear off","$25–$100","Keychron, PBTfans, HyperX Pudding"],
+["cer","Ceramic","#e9e6df","Heavy, cool to the touch, glazed matte or gloss","Bright, glassy, very distinctive","Hard-wearing surface but can chip if dropped","$100+","Cerakey"]];
+const MN=Object.fromEntries(M.map(m=>[m[0],m[1]]));
+const KT=["Under $40","$40 to $100","$100 and up"];
+// keycap sets: [name, maker, tier, material, price, price note, photo, alt, tested by you, description, links]
+const K=[
+["HyperX Pudding Keycaps 2","HyperX",0,"pbt2","$27–$30","Black $27.16, white $28.15, pink $29.99 at HyperX","img/keycaps/pudding.jpg","Black HyperX Pudding keycaps with translucent white sides on a keyboard",0,"See-through sides let RGB glow around every key. A cheap, popular way to try double-shot PBT; full 104-key set.",[["Store page (HyperX)","https://hyperx.com/products/hyperx-pudding-keycaps-2-full-key-set"],["Typing videos",yt("HyperX Pudding keycaps sound test")]]],
+["Keychron Double-Shot PBT, Grey White and Blue","Keychron",0,"pbt2","$39.99","218-key full set, in stock at Keychron","img/keycaps/keychron.jpg","Keychron grey, white and blue double-shot PBT keycaps on a keyboard",0,"Cherry profile with 218 keys, so it fits most layouts including 65%. Legends don't let backlight through.",[["Store page (Keychron)","https://www.keychron.com/products/double-shot-pbt-cherry-full-set-keycap-set-grey-white-and-blue"],["Typing videos",yt("Keychron double shot PBT keycaps sound test")]]],
+["Osume Matcha","Osume",1,"pbt","$85","Showed as sold out at Osume when checked","img/keycaps/matcha.jpg","Osume Matcha keycaps in white, cream and green on a black 60% keyboard",1,"Cherry profile, dye-sub PBT in cream with two greens. Standard or hiragana legends.",[["Store page (Osume)","https://osume.com/products/matcha-keycaps"],["Typing videos",yt("Osume Matcha keycaps")]]],
+["Osume Kanagawa","Osume",1,"pbt","$85","Showed as sold out at Osume when checked","img/keycaps/kanagawa.jpg","Osume Kanagawa keycaps in cream, pale aqua and navy on a black 60% keyboard",1,"Cherry profile, dye-sub PBT in parchment, aqua and navy, after Hokusai’s Great Wave. Standard or hiragana legends.",[["Store page (Osume)","https://osume.com/products/kanagawa-keycaps"],["Typing videos",yt("Osume Kanagawa keycaps")]]],
+["PBTfans Thermal","PBTfans, sold by KBDfans",1,"pbt2","$99","Base kit, in stock at KBDfans; add-on kits $18–$29","img/keycaps/thermal.jpg","Render of the PBTfans Thermal base kit: dark grey keys with a heat-map gradient of accent keys",0,"Dark greys with a heat-map gradient of purple, red, orange and green accents.",[["Store page (KBDfans)","https://kbdfans.com/products/pbtfans-thermal"],["Typing videos",yt("PBTfans Thermal keycaps")]]],
+["Cerakey V3 Matte White","Cerakey",2,"cer","$112","Full set with legends or blank; check stock","img/keycaps/cerakey.jpg","Full-size keyboard with matte white Cerakey ceramic keycaps",1,"Ceramic keycaps in a matte glaze. Heavy and cool under your fingers, with a sound unlike any plastic set.",[["Store page (Cerakey)","https://www.cerakey.com/products/ceramic-keycap-full-set-v3-matte-white"],["Typing videos",yt("Cerakey V3 ceramic keycaps sound test")]]],
+["GMK CYL Honor, Light","GMK, sold by Oblotzky Industries",2,"abs2","€100 at launch","Sold out new; resale listings run about $70–$170","img/keycaps/honor-light.jpg","Render of the GMK Honor Light base kit: cream keys with dark English and Japanese legends",1,"Doubleshot ABS in Cherry profile: cream keys with crisp dark legends in English and Japanese.",[["Original store page (Oblotzky)","https://oblotzky.industries/products/gmk-cyl-honor"],["Price history (Milktooth)","https://milktooth.com/catalog/item/gmk-honor-da35c211"]]],
+["GMK CYL Masterpiece R2, Roman","GMK, sold by KBDfans",2,"abs2","$142","Roman base kit, in stock at KBDfans; smaller TKL kit $109","img/keycaps/masterpiece.jpg","Render of the GMK Masterpiece R2 Roman base kit: deep blue keys with white legends",0,"Doubleshot ABS in deep blue with white legends; a GMK set you can buy new right now.",[["Store page (KBDfans)","https://kbdfans.com/products/gmk-cyl-masterpiece-r2"],["Typing videos",yt("GMK Masterpiece keycaps")]]]];
+
 const R=[
 ["Swap switches and keycaps",["Unplug the keyboard.","Pull off the keycaps with a keycap puller.","Squeeze each switch’s clips with a switch puller and pull straight up.","Line up the new switch’s pins and press gently. If it resists, stop and check.","Put the keycaps back, plug in and test every key."],"Optional, for style.","photo"],
 ["Full build from a kit",["Test the circuit board first.","Tune and install the stabilizers.","Add the included foam.","Install the switches.","Test every key, close the case and add keycaps."],"Kits differ, so follow your kit’s instructions where they disagree.","layers"]];
 
-const D=Object.assign({b:0,r:0,f:-1},window.claude?.hot?.data||{});
-window.claude?.hot?.snapshot?.(()=>({b:D.b,r:D.r,f:D.f}));
+const D=Object.assign({b:0,r:0,f:-1,k:-1},window.claude?.hot?.data||{});
+window.claude?.hot?.snapshot?.(()=>({b:D.b,r:D.r,f:D.f,k:D.k}));
 
 function paint(){
  [...$("budgets").children].forEach((b,i)=>b.setAttribute('aria-pressed',i==D.b));
@@ -377,6 +430,8 @@ function paint(){
  [...$("swc").children].forEach((c,i)=>{c.hidden=D.f>=0&&S[i][1]!=D.f});
  [...$("filt").children].forEach((b,i)=>b.setAttribute('aria-pressed',i-1==D.f));
  [...$("routes").children].forEach((b,i)=>b.setAttribute('aria-pressed',i==D.r));
+ [...$("kcs").children].forEach((c,i)=>{c.hidden=D.k>=0&&K[i][2]!=D.k});
+ [...$("kfilt").children].forEach((b,i)=>b.setAttribute('aria-pressed',i-1==D.k));
  const [t,bn,p,u,s,cap,note]=B[D.b];
  $("result").innerHTML=`<p class="label">Your build</p><h3>${esc(t)}, 65%</h3>
  <ul class="items">
@@ -412,6 +467,15 @@ $("bds").innerHTML=B.map(([t,n,p,u],i)=>{const [ph,alt,note,l]=P[i];return `<art
 <figure>${ph?`<img src="${ph}" loading="lazy" width="1100" height="1100" alt="${esc(alt)}">`:`<p class="none">No product photo: the store listing is gone.</p>`}</figure>
 <span class="tag">${esc(t)}</span><h3>${esc(n)}</h3><p class="soft" style="font-size:15px">${esc(p)}</p>
 ${note?`<p class="note">${esc(note)}</p>`:''}${links(l)}</article>`}).join('');
+$("mats").innerHTML=M.map(([k,n,c,feel,snd,wear,pr,ex])=>`<article class="card mat"><span class="cap" style="--c:${c}" aria-hidden="true"></span><h3>${esc(n)}</h3><p class="soft">${esc(feel)}.</p><dl><dt>Sound</dt><dd>${esc(snd)}</dd><dt>Wear</dt><dd>${esc(wear)}</dd><dt>Price</dt><dd>${esc(pr)}</dd><dt>Here</dt><dd>${esc(ex)}</dd></dl></article>`).join('');
+$("kfilt").innerHTML=["All",...KT].map(t=>`<button type="button">${t}</button>`).join('');
+$("kfilt").addEventListener('click',e=>{const b=e.target.closest('button');if(b){D.k=[...b.parentNode.children].indexOf(b)-1;paint()}});
+$("kcs").innerHTML=K.map(([n,mk,t,m,pr,pn,ph,alt,mine,d,l])=>`<article class="card kc">
+<figure><img src="${ph}" loading="lazy" alt="${esc(alt)}"></figure>
+<div class="tags"><span class="tag">${KT[t]}</span><span class="tag">${esc(MN[m])}</span>${mine?'<span class="tag mine">You’ve tested this</span>':''}</div>
+<h3>${esc(n)}</h3><p class="note" style="margin-top:-4px">${esc(mk)}</p>
+<p class="price">${esc(pr)}</p><p class="note">${esc(pn)}</p>
+<p style="font-size:15px">${esc(d)}</p>${links(l)}</article>`).join('');
 $("routes").innerHTML=R.map(r=>`<button type="button">${esc(r[0])}</button>`).join('');
 $("routes").addEventListener('click',e=>{const b=e.target.closest('button');if(b){D.r=[...b.parentNode.children].indexOf(b);paint()}});
 
