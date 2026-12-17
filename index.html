@@ -256,7 +256,7 @@ footer ul{margin:0;padding-left:18px}footer li{margin:4px 0}
 <div class="facts">
 <div><b>0</b>solder joints</div>
 <div><b>4</b>budgets</div>
-<div><b>65%</b>size to start</div>
+<div><b>3</b>sizes: 60, 65 and 75%</div>
 </div>
 </div>
 <div class="shot">
@@ -295,8 +295,9 @@ footer ul{margin:0;padding-left:18px}footer li{margin:4px 0}
 <div class="wrap">
 <div class="head">
 <h2>The boards up close</h2>
-<p class="soft">Every board here is a hot-swap 65%, grouped by budget. Prices update live from each store; open the store page or watch builds and typing tests before you buy.</p>
+<p class="soft">Hot-swap 60%, 65% and 75% boards, grouped by budget. Filter by size; prices update live from each store, and every card links to builds and typing tests.</p>
 </div>
+<div class="filters" id="bsz" role="group" aria-label="Filter boards by size"></div>
 <div class="boards" id="bds"></div>
 <div class="card rec" style="margin-top:16px;display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:12px 24px;align-items:center">
 <div><h3>Hear a finished board</h3><p class="soft" style="margin-top:6px">Typing on a Keychron V1 Ultra with red linear switches: a ready-built board from the same maker as the Q2, about what a stock build sounds like.</p></div>
@@ -396,7 +397,7 @@ footer ul{margin:0;padding-left:18px}footer li{margin:4px 0}
 <li>Switch photos: Divinikey (Milky Yellow, Oil King) and Keychron (Cherry MX Red, Brown, Blue) store pages; Holy Panda: KazlMatas, <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>, via <a href="https://commons.wikimedia.org/wiki/File:An_Invyr_Holy_Panda_switch_inside_an_Idobao_ID80_keyboard.jpg">Wikimedia Commons</a></li>
 <li>Switch sample board: Adam Reece, <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>, via <a href="https://commons.wikimedia.org/wiki/File:Akwox_Cherry_MX_9_switch_sample_board.jpg">Wikimedia Commons</a></li>
 <li>Keycaps with stem: Mercury, CC0, via <a href="https://commons.wikimedia.org/wiki/File:Double-shot_keycaps.jpg">Wikimedia Commons</a></li>
-<li>Board product photos: <a href="https://rkgamingstore.com/products/rk68-68-wireless-gaming-keyboard">Royal Kludge</a>, <a href="https://epomaker.com/products/epomaker-th65">Epomaker</a>, <a href="https://www.keychron.com/products/keychron-q2-qmk-custom-mechanical-keyboard">Keychron</a>, <a href="https://cannonkeys.com/products/bakeneko65">CannonKeys</a>, <a href="https://modedesigns.com/products/encore">Mode Designs</a> and <a href="https://meletrix.com/products/zoom65-v3-custom-keyboard">Meletrix</a> store pages</li>
+<li>Board product photos: <a href="https://rkgamingstore.com/products/rk68-68-wireless-gaming-keyboard">Royal Kludge</a>, <a href="https://epomaker.com/products/epomaker-th65">Epomaker</a>, <a href="https://www.keychron.com/products/keychron-q2-qmk-custom-mechanical-keyboard">Keychron</a>, <a href="https://cannonkeys.com/products/bakeneko65">CannonKeys</a>, <a href="https://modedesigns.com/products/encore">Mode Designs</a>, <a href="https://mechanicalkeyboards.com/products/ducky-one-3-mini-cosmic">Ducky (MechanicalKeyboards.com)</a>, <a href="https://www.gravastar.com/products/mercury-k1-stealth-black">GravaStar</a>, <a href="https://nuphy.com/products/nuphy-air75-v3">NuPhy</a> and <a href="https://meletrix.com/products/zoom65-v3-custom-keyboard">Meletrix</a> store pages</li>
 <li>Keycap photos: HyperX, Keychron, Osume, KBDfans, Cerakey and Oblotzky Industries store pages, and a Newegg listing for the XVX set, linked from each set</li>
 </ul>
 <h3 style="margin-top:20px">Sound credits</h3>
@@ -435,6 +436,7 @@ const S=[
 ["Cherry MX Blue",2,0,"#2f7ae5","A bump with a sharp click on every press. Fun alone, loud for the people near you.",["audio/cherry-blue.wav","Recording: Cherry MX Blue switches"],["img/switches/mx-blue.jpg", "A tray of Cherry MX Blue switches: black housings with blue stems"],[["Sound test videos",yt("Cherry MX Blue sound test")]]]];
 
 // planner boards: [name, photo index into P, comes built, included switch options or null, included keycaps, saved price, live key, store url, note]
+const RK61="https://rkgamingstore.com/products/rk61-60-percent-keyboard",V4="https://www.keychron.com/products/keychron-v4-qmk-custom-mechanical-keyboard",D3M="https://mechanicalkeyboards.com/products/ducky-one-3-mini-cosmic",OKM="https://mechanicalkeyboards.com/products/ducky-ok-m-75-75-hotswap-wireless-rgb-keyboard",V1M="https://www.keychron.com/products/keychron-v1-max-qmk-via-wireless-custom-mechanical-keyboard",K2U="https://www.keychron.com/products/keychron-k2-ultra-8k-wireless-custom-mechanical-keyboard",GK1="https://www.gravastar.com/products/mercury-k1-stealth-black",AIR="https://nuphy.com/products/nuphy-air75-v3",Q1M="https://www.keychron.com/products/keychron-q1-max-qmk-via-wireless-custom-mechanical-keyboard",SON="https://modedesigns.com/products/sonnet";
 const PB=[
 ["Royal Kludge RK68",0,1,["RK Red (linear)","RK Brown (tactile)","RK Blue (clicky)"],"Shine-through ABS keycaps, Cherry profile",52.99,"rk68","https://rkgamingstore.com/products/rk68-68-wireless-gaming-keyboard","Wireless (Bluetooth) or wired; blue backlight only"],
 ["Epomaker TH65",1,1,["Creamy Jade (linear)","Crystal Silent Tactile (quiet tactile)","Clear (linear, pink board only)"],"PBT keycaps included",64.99,"th65","https://epomaker.com/products/epomaker-th65",""],
@@ -450,30 +452,59 @@ const PB=[
 ["CannonKeys Bakeneko65 kit",7,0,null,"",149.99,"bake","https://cannonkeys.com/products/bakeneko65","The kit includes the case, plate, hot-swap PCB, stabilizers and a carrying case"],
 ["Keychron Q2 Max, fully assembled",8,1,["Gateron Jupiter Red (linear)","Gateron Jupiter Brown (tactile)","Gateron Jupiter Banana (tactile)"],"Double-shot PBT keycaps (KSA profile) with Mac and Windows keys",229.99,"q2ma","https://www.keychron.com/products/keychron-q2-max-qmk-via-wireless-custom-mechanical-keyboard","Wireless (2.4 GHz or Bluetooth) or wired"],
 ["Keychron Q2 Max, barebones",8,0,null,"",209.99,"q2mb","https://www.keychron.com/products/keychron-q2-max-qmk-via-wireless-custom-mechanical-keyboard","Wireless (2.4 GHz or Bluetooth) or wired"],
-["Mode Encore kit (hot-swap)",9,0,null,"",299,"encore","https://modedesigns.com/products/encore","The kit is the case, plate and hot-swap PCB; switches, keycaps and stabilizers are extra"]];
+["Mode Encore kit (hot-swap)",9,0,null,"",299,"encore","https://modedesigns.com/products/encore","The kit is the case, plate and hot-swap PCB; switches, keycaps and stabilizers are extra"],
+["Royal Kludge RK61",10,1,["RK Red (linear)","RK Brown (tactile)","RK Blue (clicky)"],"Shine-through ABS keycaps, Cherry profile",49.99,"rk61",RK61,"Wireless (Bluetooth) or wired; blue backlight only"],
+["Keychron V4, fully assembled",11,1,["Keychron K Pro Red (linear)","Keychron K Pro Brown (tactile)","Keychron K Pro Blue (clicky)"],"Double-shot PBT keycaps with Mac and Windows keys",59.99,"v4a",V4,"Wired only"],
+["Keychron V4, barebones",11,0,null,"",39.99,"v4b",V4,"Wired only"],
+["Ducky One 3 Mini",12,1,["Cherry MX Red (linear)","Cherry MX Brown (tactile)","Cherry MX Blue (clicky)","Cherry MX Silent Red (quiet linear)","Cherry MX Speed Silver (light linear)"],"Double-shot PBT keycaps, Cherry profile",84,"d3m",D3M,"Wired only"],
+["Ducky OK-M 75",13,1,["KTT Baby Blue","KTT Red Wine"],"Double-shot PBT keycaps, Cherry profile",69,"okm",OKM,"Wireless (2.4 GHz or Bluetooth) or wired"],
+["Keychron V1 Max, fully assembled",14,1,["Gateron Jupiter Red (linear)","Gateron Jupiter Brown (tactile)","Gateron Jupiter Banana (tactile)"],"Double-shot PBT keycaps with Mac and Windows keys",114.99,"v1a",V1M,"Wireless (2.4 GHz or Bluetooth) or wired"],
+["Keychron V1 Max, barebones",14,0,null,"",94.99,"v1b",V1M,"Wireless (2.4 GHz or Bluetooth) or wired"],
+["Keychron K2 Ultra 8K",15,1,["Keychron Apex Red (linear)","Keychron Apex Brown (tactile)","Keychron Apex Banana (tactile)"],"OSA-profile keycaps with Mac and Windows keys",119.99,"k2u",K2U,"Wireless (2.4 GHz or Bluetooth) or wired"],
+["GravaStar Mercury K1",16,1,["GravaStar Stellar Bloom (light linear, made with Kailh)"],"Double-shot PBT and PC keycaps",123.95,"gk1",GK1,"Wireless (2.4 GHz or Bluetooth) or wired"],
+["NuPhy Air75 V3 (low-profile)",17,1,["Blush nano (low-profile)","Red nano (low-profile linear)","Brown nano (low-profile tactile)"],"Low-profile keycaps",139.95,null,AIR,"Low-profile: only low-profile switches and keycaps fit"],
+["Keychron Q1 Max, fully assembled",18,1,["Gateron Jupiter Red (linear)","Gateron Jupiter Brown (tactile)","Gateron Jupiter Banana (tactile)"],"Double-shot PBT keycaps (KSA profile) with Mac and Windows keys",229.99,"q1ma",Q1M,"Wireless (2.4 GHz or Bluetooth) or wired"],
+["Keychron Q1 Max, barebones",18,0,null,"",209.99,"q1mb",Q1M,"Wireless (2.4 GHz or Bluetooth) or wired"],
+["Mode Sonnet kit (hot-swap)",19,0,null,"",299,"sonnet",SON,"The kit is the case, plate and hot-swap PCB; switches, keycaps and stabilizers are extra"]];
 // price tier of each planner board, same order as PB
-const PBT=[0,1,2,2,3,1,1,1,1,2,2,2,3,3,3];
+const PBT=[0,1,2,2,3,1,1,1,1,2,2,2,3,3,3,0,1,0,1,1,2,1,2,2,2,3,3,3];
+// size of each planner board (60, 65 or 75), same order as PB; LP = low-profile boards
+const PBZ=[...Array(15).fill(65),60,60,60,60,...Array(9).fill(75)];
+const LP=new Set([24]);
 const KV2="https://www.keychron.com/products/keychron-v2-qmk-custom-mechanical-keyboard",KK6="https://www.keychron.com/products/keychron-k6-pro-qmk-via-wireless-custom-mechanical-keyboard",KQP="https://www.keychron.com/products/keychron-q2-pro-qmk-via-wireless-custom-mechanical-keyboard",KQM="https://www.keychron.com/products/keychron-q2-max-qmk-via-wireless-custom-mechanical-keyboard",BK="https://cannonkeys.com/products/bakeneko65",EN="https://modedesigns.com/products/encore";
 // board cards, grouped by tier: [tier, name, price text, store url, photo index into P, live key]
 const CB=[
-[0,"Royal Kludge RK68","Built, $52.99 (wireless)","https://rkgamingstore.com/products/rk68-68-wireless-gaming-keyboard",0,"rk68"],
-[1,"Epomaker TH65","Built, from $64.99","https://epomaker.com/products/epomaker-th65",1,"th65"],
-[1,"Keychron V2","Built from $59.99, barebones $44.99. Wired",KV2,4,"v2a"],
-[1,"Keychron K6 Pro","Built from $74.99, barebones $67.99. Wireless",KK6,5,"k6a"],
-[2,"Keychron Q2","Barebones $59.99, fully built $79.99","https://www.keychron.com/products/keychron-q2-qmk-custom-mechanical-keyboard",2,"q2b"],
-[2,"Keychron Q2 Pro","Barebones $149.99, built from $167.99. Wireless",KQP,6,"q2pb"],
-[2,"CannonKeys Bakeneko65","Kit, $149.99",BK,7,"bake"],
-[3,"Meletrix Zoom65 V3","Barebones kit, from $189","https://meletrix.com/products/zoom65-v3-custom-keyboard",3,"zoom"],
-[3,"Keychron Q2 Max","Barebones $209.99, built from $229.99. Wireless",KQM,8,"q2ma"],
-[3,"Mode Encore","Hot-swap kit, from $299",EN,9,"encore"]];
+[0,"Royal Kludge RK68","Built, $52.99 (wireless)","https://rkgamingstore.com/products/rk68-68-wireless-gaming-keyboard",0,"rk68",65],
+[1,"Epomaker TH65","Built, from $64.99","https://epomaker.com/products/epomaker-th65",1,"th65",65],
+[1,"Keychron V2","Built from $59.99, barebones $44.99. Wired",KV2,4,"v2a",65],
+[1,"Keychron K6 Pro","Built from $74.99, barebones $67.99. Wireless",KK6,5,"k6a",65],
+[2,"Keychron Q2","Barebones $59.99, fully built $79.99","https://www.keychron.com/products/keychron-q2-qmk-custom-mechanical-keyboard",2,"q2b",65],
+[2,"Keychron Q2 Pro","Barebones $149.99, built from $167.99. Wireless",KQP,6,"q2pb",65],
+[2,"CannonKeys Bakeneko65","Kit, $149.99",BK,7,"bake",65],
+[3,"Meletrix Zoom65 V3","Barebones kit, from $189","https://meletrix.com/products/zoom65-v3-custom-keyboard",3,"zoom",65],
+[3,"Keychron Q2 Max","Barebones $209.99, built from $229.99. Wireless",KQM,8,"q2ma",65],
+[3,"Mode Encore","Hot-swap kit, from $299",EN,9,"encore",65],
+[0,"Royal Kludge RK61","Built, $49.99. Wireless",RK61,10,"rk61",60],
+[1,"Keychron V4","Built $59.99, barebones $39.99. Wired",V4,11,"v4a",60],
+[1,"Ducky One 3 Mini","Built, from $84. Wired",D3M,12,"d3m",60],
+[1,"Ducky OK-M 75","Built, $69. Wireless",OKM,13,"okm",75],
+[1,"Keychron V1 Max","Barebones $94.99, built $114.99. Wireless",V1M,14,"v1b",75],
+[2,"Keychron K2 Ultra 8K","Built, $119.99. Wireless",K2U,15,"k2u",75],
+[2,"GravaStar Mercury K1","Built, from $123.95. Wireless",GK1,16,"gk1",75],
+[2,"NuPhy Air75 V3","Built, $139.95. Low-profile, wireless",AIR,17,null,75],
+[3,"Keychron Q1 Max","Barebones $209.99, built $229.99. Wireless",Q1M,18,"q1ma",75],
+[3,"Mode Sonnet","Hot-swap kit, from $299",SON,19,"sonnet",75]];
 // budget presets: [board, switches (-1 = included), keycaps (-1 = included)]
 const BP=[[0,-1,-1],[1,-1,-1],[3,1,1],[4,1,5]];
+const BPS={60:[[15,-1,-1],[18,-1,-1],[17,1,2],[18,1,7]],65:BP,75:[[19,-1,-1],[19,0,-1],[21,1,1],[26,1,5]]};
+// keys to fill at each size, for switch pack counts
+const KEYN={60:61,65:68,75:84};
 // switch prices, same order as S: [live key, saved price per pack, packs for a 65%, pack size, store]
 const SWP=[["milky",4.14,4,18,"Divinikey","https://divinikey.com/products/gateron-ks-3-milky-yellow-pro-linear-switches"],["oil",11.70,4,18,"Divinikey","https://divinikey.com/products/gateron-oil-king-linear-switches"],["red",19.99,2,35,"Keychron","https://www.keychron.com/products/cherry-switch-set"],[null,null,0,0,"","https://www.rtings.com/keyboard-switch/reviews/drop/invyr-holy-panda"],["brown",19.99,2,35,"Keychron","https://www.keychron.com/products/cherry-switch-set"],["blue",19.99,2,35,"Keychron","https://www.keychron.com/products/cherry-switch-set"]];
 // keycap prices, same order as K: [live key, saved price]
 const KP=[["pudding",27.16],["kccap",39.99],["matcha",85],[null,null],["thermal",99],["cerakey",112],[null,null],["masterpiece",142]];
 // live sources: Shopify product data, filtered to the variants that match
-const LS={v2a:[KV2,/^Fully Assembled \//],v2b:[KV2,/^Barebone \//],k6a:[KK6,/^Fully Assembled/],k6b:[KK6,/^Barebone/],q2pa:[KQP,/^Fully Assembled/],q2pb:[KQP,/^Barebone/],q2ma:[KQM,/^Fully Assembled/],q2mb:[KQM,/^Barebone/],bake:[BK,/./],encore:[EN,/Hotswap/],rk68:["https://rkgamingstore.com/products/rk68-68-wireless-gaming-keyboard",/./],th65:["https://epomaker.com/products/epomaker-th65",/./],q2a:["https://www.keychron.com/products/keychron-q2-qmk-custom-mechanical-keyboard",/^Fully Assembled \//],q2b:["https://www.keychron.com/products/keychron-q2-qmk-custom-mechanical-keyboard",/^Barebone \//],zoom:["https://meletrix.com/products/zoom65-v3-custom-keyboard",/No Tail Light/],milky:["https://divinikey.com/products/gateron-ks-3-milky-yellow-pro-linear-switches",/./],oil:["https://divinikey.com/products/gateron-oil-king-linear-switches",/./],red:["https://www.keychron.com/products/cherry-switch-set",/^Red \/ 35/],brown:["https://www.keychron.com/products/cherry-switch-set",/^Brown \/ 35/],blue:["https://www.keychron.com/products/cherry-switch-set",/^Blue \/ 35/],pudding:["https://hyperx.com/products/hyperx-pudding-keycaps-2-full-key-set",/./],kccap:["https://www.keychron.com/products/double-shot-pbt-cherry-full-set-keycap-set-grey-white-and-blue",/./],matcha:["https://osume.com/products/matcha-keycaps",/./],thermal:["https://kbdfans.com/products/pbtfans-thermal",/^Base$/],cerakey:["https://www.cerakey.com/products/ceramic-keycap-full-set-v3-matte-white",/./],masterpiece:["https://kbdfans.com/products/gmk-cyl-masterpiece-r2",/^Roman Base$/]};
+const LS={rk61:[RK61,/./],v4a:[V4,/^Fully Assembled \//],v4b:[V4,/^Barebone \//],d3m:[D3M,/./],okm:[OKM,/./],v1a:[V1M,/^Fully Assembled/],v1b:[V1M,/^Barebone/],k2u:[K2U,/./],gk1:[GK1,/./],q1ma:[Q1M,/^Fully Assembled/],q1mb:[Q1M,/^Barebone/],sonnet:[SON,/Hotswap/],v2a:[KV2,/^Fully Assembled \//],v2b:[KV2,/^Barebone \//],k6a:[KK6,/^Fully Assembled/],k6b:[KK6,/^Barebone/],q2pa:[KQP,/^Fully Assembled/],q2pb:[KQP,/^Barebone/],q2ma:[KQM,/^Fully Assembled/],q2mb:[KQM,/^Barebone/],bake:[BK,/./],encore:[EN,/Hotswap/],rk68:["https://rkgamingstore.com/products/rk68-68-wireless-gaming-keyboard",/./],th65:["https://epomaker.com/products/epomaker-th65",/./],q2a:["https://www.keychron.com/products/keychron-q2-qmk-custom-mechanical-keyboard",/^Fully Assembled \//],q2b:["https://www.keychron.com/products/keychron-q2-qmk-custom-mechanical-keyboard",/^Barebone \//],zoom:["https://meletrix.com/products/zoom65-v3-custom-keyboard",/No Tail Light/],milky:["https://divinikey.com/products/gateron-ks-3-milky-yellow-pro-linear-switches",/./],oil:["https://divinikey.com/products/gateron-oil-king-linear-switches",/./],red:["https://www.keychron.com/products/cherry-switch-set",/^Red \/ 35/],brown:["https://www.keychron.com/products/cherry-switch-set",/^Brown \/ 35/],blue:["https://www.keychron.com/products/cherry-switch-set",/^Blue \/ 35/],pudding:["https://hyperx.com/products/hyperx-pudding-keycaps-2-full-key-set",/./],kccap:["https://www.keychron.com/products/double-shot-pbt-cherry-full-set-keycap-set-grey-white-and-blue",/./],matcha:["https://osume.com/products/matcha-keycaps",/./],thermal:["https://kbdfans.com/products/pbtfans-thermal",/^Base$/],cerakey:["https://www.cerakey.com/products/ceramic-keycap-full-set-v3-matte-white",/./],masterpiece:["https://kbdfans.com/products/gmk-cyl-masterpiece-r2",/^Roman Base$/]};
 const LV={};let liveState='loading';
 
 // real sound tests on YouTube, same order as S: [video id, channel, title]
@@ -500,7 +531,17 @@ const P=[
 ["img/boards/keychron-q2-pro.jpg","Keychron Q2 Pro in black aluminium with a volume knob and dark blue keycaps","Aluminium, gasket-mounted 65% with a knob; the wireless version of the Q2.",[["Store page (Keychron)",KQP],["Build and sound videos",yt("Keychron Q2 Pro sound test")]]],
 ["img/boards/bakeneko65.jpg","CannonKeys Bakeneko65 in white with white, grey and coloured accent keycaps","A one-piece aluminium case with an o-ring gasket mount, known for a soft, bouncy feel. Kit only: bring switches and keycaps.",[["Store page (CannonKeys)",BK],["Build and sound videos",yt("Bakeneko65 build sound test")]]],
 ["img/boards/keychron-q2-max.jpg","Keychron Q2 Max in white aluminium with a knob and green and cream keycaps","Aluminium 65% with 2.4 GHz wireless and Gateron Jupiter switches.",[["Store page (Keychron)",KQM],["Build and sound videos",yt("Keychron Q2 Max sound test")]]],
-["img/boards/mode-encore.jpg","Render of the Mode Encore with a walnut-finish frame and dark keycaps","A premium 65% kit with a choice of plates (POM, aluminium, carbon fibre or copper), each changing the sound. Kit only.",[["Store page (Mode Designs)",EN],["Build and sound videos",yt("Mode Encore build sound test")]]]]
+["img/boards/mode-encore.jpg","Render of the Mode Encore with a walnut-finish frame and dark keycaps","A premium 65% kit with a choice of plates (POM, aluminium, carbon fibre or copper), each changing the sound. Kit only.",[["Store page (Mode Designs)",EN],["Build and sound videos",yt("Mode Encore build sound test")]]],
+["img/boards/rk61.png","Royal Kludge RK61 in white with white keycaps and a blue backlight","Hot-swap 60% with Bluetooth for up to 3 devices. RTINGS’ best cheap 60%.",[["Store page (Royal Kludge)",RK61],["Build and sound videos",yt("Royal Kludge RK61 sound test")]]],
+["img/boards/keychron-v4.jpg","Keychron V4 in frosted black with grey, blue and red keycaps, next to a red switch","Hot-swap 60% in a plastic case, from the same family as the V2.",[["Store page (Keychron)",V4],["Build and sound videos",yt("Keychron V4 sound test")]]],
+["img/boards/ducky-one3-mini.jpg","Ducky One 3 Mini Cosmic Blue with navy keycaps and a pink Enter key","A long-time favourite prebuilt 60% with real Cherry MX switches and thick double-shot PBT keycaps.",[["Store page (MechanicalKeyboards.com)",D3M],["Build and sound videos",yt("Ducky One 3 Mini sound test")]]],
+["img/boards/ducky-okm75.jpg","Ducky OK-M 75 in black with blue accent keys, a knob and RGB lighting","RTINGS’ best budget 75%: wireless, with a knob and five layers of sound dampening.",[["Store page (MechanicalKeyboards.com)",OKM],["Build and sound videos",yt("Ducky OK-M 75 sound test")]]],
+["img/boards/keychron-v1-max.jpg","Keychron V1 Max in black with navy keycaps, a red Esc and Enter, and a knob","Gasket-mounted 75% with a knob and 2.4 GHz wireless.",[["Store page (Keychron)",V1M],["Build and sound videos",yt("Keychron V1 Max sound test")]]],
+["img/boards/keychron-k2-ultra.jpg","Keychron K2 Ultra 8K in black with grey keycaps and a green Esc, next to a red switch","RTINGS’ best mid-range 75%.",[["Store page (Keychron)",K2U],["Build and sound videos",yt("Keychron K2 Ultra 8K sound test")]]],
+["img/boards/gravastar-k1.jpg","GravaStar Mercury K1 with clear keycaps lit blue, on a dark gaming desk","RTINGS’ pick for typing feel, with an aluminium frame and very light 40 g linear switches.",[["Store page (GravaStar)",GK1],["Build and sound videos",yt("GravaStar Mercury K1 sound test")]]],
+["img/boards/nuphy-air75-v3.jpg","NuPhy Air75 V3, a thin white low-profile keyboard with an orange knob","RTINGS’ best low-profile 75%. Low-profile only: the standard switches and keycaps on this page don’t fit.",[["Store page (NuPhy)",AIR],["Build and sound videos",yt("NuPhy Air75 V3 sound test")]]],
+["img/boards/keychron-q1-max.jpg","Keychron Q1 Max in black aluminium with white and navy keycaps and a knob","Aluminium, gasket-mounted 75% with 2.4 GHz wireless.",[["Store page (Keychron)",Q1M],["Build and sound videos",yt("Keychron Q1 Max sound test")]]],
+["img/boards/mode-sonnet.jpg","Render of the Mode Sonnet in black with a walnut strip and black keycaps","A premium 75% kit with a choice of plates, each changing the sound. Kit only.",[["Store page (Mode Designs)",SON],["Build and sound videos",yt("Mode Sonnet build sound test")]]]];
 
 // keycap materials: [key, name, swatch, feel, sound, wear, typical price, examples]
 const M=[
@@ -525,11 +566,13 @@ const R=[
 ["Swap switches and keycaps",["Unplug the keyboard.","Pull off the keycaps with a keycap puller.","Squeeze each switch’s clips with a switch puller and pull straight up.","Line up the new switch’s pins and press gently. If it resists, stop and check.","Put the keycaps back, plug in and test every key."],"Optional, for style.","photo"],
 ["Full build from a kit",["Test the circuit board first.","Tune and install the stabilizers.","Add the included foam.","Install the switches.","Test every key, close the case and add keycaps."],"Kits differ, so follow your kit’s instructions where they disagree.","layers"]];
 
-const D=Object.assign({b:0,r:0,f:-1,k:-1,pb:0,ps:-1,pk:-1},window.claude?.hot?.data||{});
-window.claude?.hot?.snapshot?.(()=>({b:D.b,r:D.r,f:D.f,k:D.k,pb:D.pb,ps:D.ps,pk:D.pk}));
+const D=Object.assign({b:0,r:0,f:-1,k:-1,pb:0,ps:-1,pk:-1,sz:65,bz:0},window.claude?.hot?.data||{});
+window.claude?.hot?.snapshot?.(()=>({b:D.b,r:D.r,f:D.f,k:D.k,pb:D.pb,ps:D.ps,pk:D.pk,sz:D.sz,bz:D.bz}));
 
 function paint(){
  [...$("budgets").children].forEach((b,i)=>b.setAttribute('aria-pressed',i==D.b));
+ [...$("sizes").querySelectorAll('[data-z]')].forEach(b=>b.setAttribute('aria-pressed',+b.dataset.z==D.sz));
+ drawBoards();
  const bd=PB[D.pb],[ph,alt,miss]=P[bd[1]];
  $("stage").innerHTML=ph?`<img src="${ph}" alt="${esc(alt)}">`:`<p class="none"><b>No photo for this board.</b><br>${esc(miss)}</p>`;
  $("stagecap").textContent=ph?'Product photo from the maker’s store page.':'';
@@ -553,23 +596,26 @@ const price=(k,saved)=>k&&LV[k]?{p:LV[k].p,live:1,ok:LV[k].ok}:{p:saved,live:0,o
 const prTag=x=>x.p==null?'<span class="saved">No price found</span>':`<b>${money(x.p)}</b>${x.live?'<span class="live">Live</span>':'<span class="saved">Saved Dec 16</span>'}${x.ok===false?'<span class="oos">Sold out right now</span>':''}`;
 const icOk='<path d="M20 6 9 17l-5-5"/>',icWarn='<path d="M12 3 2 21h20L12 3z"/><path d="M12 10v5M12 18v.01"/>';
 function plan(){
- const bd=PB[D.pb],[bn,,built,inc,caps,bsaved,bk,bu,bnote]=bd;
+ if(PBZ[D.pb]!=D.sz)[D.pb,D.ps,D.pk]=BPS[D.sz][D.b];
+ fillPB();
+ const bd=PB[D.pb],[bn,,built,inc,caps,bsaved,bk,bu,bnote]=bd,lp=LP.has(D.pb);
  $("pb").value=D.pb;
+ if(lp){D.ps=-1;D.pk=-1}
+ [...$("ps").options].forEach((o,i)=>o.disabled=i?lp:!built);[...$("pk").options].forEach((o,i)=>o.disabled=i?lp:!built);
  const keep=$("ps").options[0],keepK=$("pk").options[0];
- keep.disabled=keepK.disabled=!built;
  keep.textContent=built?'Keep the included switches':'Included switches (this board has none)';
  keepK.textContent=built?'Keep the included keycaps':'Included keycaps (this board has none)';
  if(!built&&D.ps<0)D.ps=0;if(!built&&D.pk<0)D.pk=1;
  $("ps").value=D.ps;$("pk").value=D.pk;
  $("bnote").innerHTML=built
-  ?`<div class="notice built">${svg(icOk)}<div><b>Comes fully built.</b> Switches and keycaps are in the box, so it types straight away. ${inc?`Pick the switches at checkout:<ul>${inc.map(x=>`<li>${esc(x)}</li>`).join('')}</ul>`:'The store listing is gone, so its switch options can’t be checked.'}${caps?`<div style="margin-top:6px">${esc(caps)}.</div>`:''}</div></div>`
+  ?`<div class="notice built">${svg(icOk)}<div>${lp?'<b>Low-profile board.</b> It only takes low-profile switches and keycaps, so the switch and keycap picks on this page are locked to what comes in the box.<br>':''}<b>Comes fully built.</b> Switches and keycaps are in the box, so it types straight away. ${inc?`Pick the switches at checkout:<ul>${inc.map(x=>`<li>${esc(x)}</li>`).join('')}</ul>`:'The store listing is gone, so its switch options can’t be checked.'}${caps?`<div style="margin-top:6px">${esc(caps)}.</div>`:''}</div></div>`
   :`<div class="notice kit">${svg(icWarn)}<div><b>Barebones: no switches or keycaps in the box.</b> It won’t type until you add both, so pick them below.${bnote?' '+esc(bnote)+'.':''}</div></div>`;
  const B0=price(bk,bsaved);
  let sw,swp,swn;
  if(D.ps<0){sw='Included switches';swp={p:0,live:0,ok:null,inc:1};swn=inc?'Chosen at checkout':'Came with the board'}
- else{const [k,sv,n,size,store,u]=SWP[D.ps],x=price(k,sv);sw=S[D.ps][0];
+ else{const [k,sv,,size,store,u]=SWP[D.ps],x=price(k,sv),n=size?Math.ceil(KEYN[D.sz]/size):0;sw=S[D.ps][0];
   swp=x.p==null?x:{...x,p:x.p*n};
-  swn=k?`${n} × ${size}-pack from ${store} (${n*size} switches; a 65% board needs about 68)`:'Hard to find new right now; check resale listings';
+  swn=k?`${n} × ${size}-pack from ${store} (${n*size} switches; a ${D.sz}% board needs about ${KEYN[D.sz]})`:'Hard to find new right now; check resale listings';
   if(built)swn+='. Replaces the included switches, which you keep as spares'}
  let kc,kcp,kcn;
  if(D.pk<0){kc='Included keycaps';kcp={p:0,live:0,ok:null,inc:1};kcn=caps||'Came with the board'}
@@ -577,15 +623,16 @@ function plan(){
  const lines=[[ic.board,'Board',bn,bu,B0,bnote&&built?bnote:''],[ic.sw,'Switches',sw,D.ps<0?'':SWP[D.ps][5],swp,swn],[ic.cap,'Keycaps',kc,D.pk<0?'':K[D.pk][10][0][1],kcp,kcn]];
  const miss=lines.filter(l=>l[4].p==null).map(l=>l[2]);
  const tot=lines.reduce((a,l)=>a+(l[4].p||0),0);
- $("result").innerHTML=`<p class="label">Your build</p><h3>${BP[D.b].join()==[D.pb,D.ps,D.pk].join()?esc(B[D.b][0])+' build':'Custom build'}, 65%</h3>
+ $("result").innerHTML=`<p class="label">Your build</p><h3>${BPS[D.sz][D.b].join()==[D.pb,D.ps,D.pk].join()?esc(B[D.b][0])+' build':'Custom build'}, ${D.sz}%</h3>
  <ul class="items">${lines.map(([i,lab,n,u,x,note])=>`<li><span class="dot">${svg(i)}</span><span><small>${lab}</small><b>${u?`<a href="${esc(u)}" target="_blank" rel="noopener">${esc(n)}</a>`:esc(n)}</b>
  <span class="pr">${x.inc?'<b>Included</b>':prTag(x)}</span>${note?`<small>${esc(note)}</small>`:''}</span></li>`).join('')}</ul>
  <div class="total"><span class="soft">Total${miss.length?' so far':''}</span><b>${money(tot)}</b></div>
  ${miss.length?`<p class="note" style="margin-top:6px">Not counted: ${esc(miss.join(', '))} (no price found).</p>`:''}
  <p class="note" style="margin-top:8px">${liveState=='done'?'Live prices come straight from each store and can change. Tax and shipping are extra.':liveState=='loading'?'Checking live prices…':'Live prices couldn’t load here, so these are the prices saved on December 16, 2026. Tax and shipping are extra.'}</p>
- <div class="ship">${svg(ic.truck)}<span>Check that keycaps fit a 65% layout, including the short right Shift.</span></div>`;
+ <div class="ship">${svg(ic.truck)}<span>${{60:'Check that keycaps fit a 60% layout. There are no arrow keys; they sit on a second layer.',65:'Check that keycaps fit a 65% layout, including the short right Shift.',75:'Check that keycaps fit a 75% layout, including the function row and the short right Shift.'}[D.sz]}</span></div>`;
 }
-$("pb").innerHTML=B.map((t,ti)=>`<optgroup label="${esc(t[0])}">${PB.map((b,i)=>PBT[i]==ti?`<option value="${i}">${esc(b[0])}${b[2]||/barebones/.test(b[0])?'':' (barebones)'}</option>`:'').join('')}</optgroup>`).join('');
+let pbSz=0;
+function fillPB(){if(pbSz==D.sz)return;pbSz=D.sz;$("pb").innerHTML=B.map((t,ti)=>{const o=PB.map((b,i)=>PBT[i]==ti&&PBZ[i]==D.sz?`<option value="${i}">${esc(b[0])}${b[2]||/barebones/.test(b[0])?'':' (barebones)'}</option>`:'').join('');return o?`<optgroup label="${esc(t[0])}">${o}</optgroup>`:''}).join('')}
 $("ps").innerHTML=`<option value="-1">Keep the included switches</option>`+T.map((t,ti)=>`<optgroup label="${t[0]}">${S.map((x,i)=>x[1]==ti?`<option value="${i}">${esc(x[0])}</option>`:'').join('')}</optgroup>`).join('');
 $("pk").innerHTML=`<option value="-1">Keep the included keycaps</option>`+KT.map((t,ti)=>`<optgroup label="${t}">${K.map((x,i)=>x[2]==ti?`<option value="${i}">${esc(x[0])}${x[8]?' (you’ve tested)':''}</option>`:'').join('')}</optgroup>`).join('');
 $("pb").onchange=e=>{D.pb=+e.target.value;paint()};
@@ -605,8 +652,9 @@ $("pk").onchange=e=>{D.pk=+e.target.value;paint()};
 $("swc").addEventListener('click',e=>{const b=e.target.closest('.vid button');if(!b)return;const f=document.createElement('iframe');f.src=`https://www.youtube-nocookie.com/embed/${b.dataset.v}?autoplay=1&rel=0`;f.title=b.getAttribute('aria-label').replace('Play ','');f.allow='autoplay; encrypted-media; picture-in-picture';f.allowFullscreen=true;b.replaceWith(f)});
 
 $("budgets").innerHTML=B.map(x=>`<button type="button">${esc(x[0])}</button>`).join('');
-$("budgets").addEventListener('click',e=>{const b=e.target.closest('button');if(b){D.b=[...b.parentNode.children].indexOf(b);[D.pb,D.ps,D.pk]=BP[D.b];paint()}});
-$("sizes").innerHTML=["60%","65%","75%","80%","100%"].map(s=>s=="65%"?`<button type="button" aria-pressed="true">65%</button>`:`<button type="button" disabled aria-pressed="false">${s} soon</button>`).join('');
+$("budgets").addEventListener('click',e=>{const b=e.target.closest('button');if(b){D.b=[...b.parentNode.children].indexOf(b);[D.pb,D.ps,D.pk]=BPS[D.sz][D.b];paint()}});
+$("sizes").innerHTML=[60,65,75].map(z=>`<button type="button" data-z="${z}">${z}%</button>`).join('')+["80%","100%"].map(s=>`<button type="button" disabled aria-pressed="false">${s} soon</button>`).join('');
+$("sizes").addEventListener('click',e=>{const b=e.target.closest('button[data-z]');if(b){D.sz=+b.dataset.z;[D.pb,D.ps,D.pk]=BPS[D.sz][D.b];paint()}});
 const out=svg('<path d="M7 17 17 7M9 7h8v8"/>');
 const links=l=>`<ul class="go">${l.map(([t,u])=>`<li><a href="${esc(u)}" target="_blank" rel="noopener">${esc(t)}${out}</a></li>`).join('')}</ul>`;
 $("filt").innerHTML=["All",...T.map(t=>t[0])].map(t=>`<button type="button">${t}</button>`).join('');
@@ -622,10 +670,15 @@ ${VID[i].map(([v,ch,title,parts])=>`<div class="build"><div class="vid"><button 
 <dl class="parts">${parts.map(([a,b])=>`<dt>${esc(a)}</dt><dd>${esc(b)}</dd>`).join('')}</dl></div>`).join('')}
 ${rec?`<div class="rec"><p><b>Built-in recording</b> (parts not listed)</p><audio controls preload="none" src="${rec[0]}" aria-label="${esc(rec[1])}"></audio></div>`:''}
 ${links(l)}</article>`).join('');
-$("bds").innerHTML=B.map((bt,ti)=>`<h3 class="tierh">${esc(bt[0])}</h3>`+CB.filter(c=>c[0]==ti).map(([t,n,p,u,pi,lk])=>{const [ph,alt,note,l]=P[pi];return `<article class="card bc">
+const BZ=[0,60,65,75];let bdKey='';
+function drawBoards(){const z=BZ[D.bz]||0;[...$("bsz").children].forEach((b,i)=>b.setAttribute('aria-pressed',i==D.bz));
+ const key=z+'|'+Object.keys(LV).length;if(key==bdKey)return;bdKey=key;
+ $("bds").innerHTML=B.map((bt,ti)=>{const cs=CB.filter(c=>c[0]==ti&&(!z||c[6]==z));return cs.length?`<h3 class="tierh">${esc(bt[0])}</h3>`+cs.map(([t,n,p,u,pi,lk,sz])=>{const [ph,alt,note,l]=P[pi];return `<article class="card bc">
 <figure>${ph?`<img src="${ph}" loading="lazy" width="1100" height="1100" alt="${esc(alt)}">`:`<p class="none">No product photo.</p>`}</figure>
-<span class="tag">${esc(bt[0])}</span><h3>${esc(n)}</h3><p class="soft" style="font-size:15px">${esc(p)}</p>${lk?`<p class="pr" data-lk="${lk}"></p>`:''}
-${note?`<p class="note">${esc(note)}</p>`:''}${links(l)}</article>`}).join('')).join('');
+<div class="tags"><span class="tag">${sz}%</span><span class="tag">${esc(bt[0])}</span></div><h3>${esc(n)}</h3><p class="soft" style="font-size:15px">${esc(p)}</p>${lk?`<p class="pr" data-lk="${lk}">${LV[lk]?prTag(price(lk)):''}</p>`:''}
+${note?`<p class="note">${esc(note)}</p>`:''}${links(l)}</article>`}).join(''):''}).join('')}
+$("bsz").innerHTML=["All sizes","60%","65%","75%"].map(t=>`<button type="button">${t}</button>`).join('');
+$("bsz").addEventListener('click',e=>{const b=e.target.closest('button');if(b){D.bz=[...b.parentNode.children].indexOf(b);paint()}});
 $("mats").innerHTML=M.map(([k,n,c,feel,snd,wear,pr,ex])=>`<article class="card mat"><span class="cap" style="--c:${c}" aria-hidden="true"></span><h3>${esc(n)}</h3><p class="soft">${esc(feel)}.</p><dl><dt>Sound</dt><dd>${esc(snd)}</dd><dt>Wear</dt><dd>${esc(wear)}</dd><dt>Price</dt><dd>${esc(pr)}</dd><dt>Here</dt><dd>${esc(ex)}</dd></dl></article>`).join('');
 $("kfilt").innerHTML=["All",...KT].map(t=>`<button type="button">${t}</button>`).join('');
 $("kfilt").addEventListener('click',e=>{const b=e.target.closest('button');if(b){D.k=[...b.parentNode.children].indexOf(b)-1;paint()}});
