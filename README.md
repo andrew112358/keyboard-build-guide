@@ -15,7 +15,7 @@ Deployed with GitHub Pages from the root of `main`; every push to `main` updates
 | Hero | Photo of the owner's two finished builds, and a note that a keyboard's sound comes from the whole build, not one part |
 | How switches sound and feel | Gateron Milky Yellow, Gateron Oil King, Holy Panda (from the original list) plus Cherry MX Red, Brown and Blue. Each card plays one or two real builds from YouTube on the page, with the parts each builder listed (board, plate, keycaps, stabilizers, mods), plus built-in recordings where free ones exist |
 | Keycaps | ABS, PBT, double-shot PBT and ceramic compared; eight sets in three price tiers with photos, prices and store links, including four the owner has tested |
-| Put it together | Switch swap and full kit build steps, with a layer diagram |
+| Put it together | Swap and full-kit build steps beside an exploded diagram of a keyboard's nine layers (keycaps to bottom case). Tap a layer to see what it does and how it affects sound; pointing at a step lights up the layers it touches |
 | Mods | Tape mod, case foam, PE foam, Holee and band-aid stabilizer mods, stabilizer and switch lube, and tape or putty inside keycaps: what each does to the sound, cost, time and steps |
 
 ## Files
@@ -42,7 +42,7 @@ python -m http.server 8765
 
 ## Credits
 
-- Holy Panda switch photo: KazlMatas, CC BY-SA 4.0; switch sample board: Adam Reece, CC BY-SA 4.0; keycaps: Mercury, CC0 (all via Wikimedia Commons)
+- Holy Panda switch photo: KazlMatas, CC BY-SA 4.0; switch sample board: Adam Reece, CC BY-SA 4.0 (all via Wikimedia Commons)
 - Cherry MX Red and Blue recordings: Xaqaii, CC BY-SA 4.0; Keychron V1 Ultra typing: C40115, CC BY 4.0 (via Wikimedia Commons)
 - Switch photos for Milky Yellow and Oil King come from Divinikey, and for Cherry MX Red, Brown and Blue from Keychron, covered by the same note below.
 - Keycap photos come from the HyperX, Keychron, Osume, KBDfans, Cerakey and Oblotzky Industries store pages and a Newegg listing (XVX set) and are covered by the same note below.

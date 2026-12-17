@@ -199,7 +199,7 @@ section{padding:clamp(56px,8vw,104px) 0}
 .band .seg{background:#ffffff14}
 .band .seg button{color:#cdb9c6}
 .band .seg button[aria-pressed=true]{background:#f6eef3;color:#2a1f2a;box-shadow:none}
-.asm{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:clamp(24px,4vw,56px);align-items:start}
+.asm{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:clamp(24px,4vw,56px);align-items:start}
 @media(max-width:860px){.asm{grid-template-columns:1fr}}
 .warn{display:flex;gap:14px;background:var(--salmon);color:#2a1414;border-radius:18px;padding:16px 18px;margin-bottom:20px}
 .warn svg{flex:none;width:26px;height:26px}
@@ -207,12 +207,31 @@ section{padding:clamp(56px,8vw,104px) 0}
 .steps li{counter-increment:s;display:grid;grid-template-columns:44px minmax(0,1fr);gap:14px;padding:14px 0;border-bottom:1px solid #ffffff1f}
 .steps li::before{content:counter(s);display:grid;place-items:center;width:40px;height:40px;border-radius:10px;background:#f6eef3;color:#2a1f2a;font:800 1.05rem Urbanist,sans-serif;box-shadow:inset 0 -4px 0 #0002}
 .steps b{display:block}
-.vis{border-radius:var(--r);overflow:hidden;background:#ffffff0d;min-height:320px}
-.vis figure{margin:0}.vis img{width:100%;aspect-ratio:4/3;object-fit:cover}
-.vis figcaption{padding:14px 18px;font-size:14px;color:#cdb9c6}
-.layers{padding:36px 24px 20px;display:grid;gap:12px;perspective:900px}
-.layer{display:flex;align-items:center;justify-content:space-between;gap:12px;height:54px;border-radius:12px;padding:0 18px;transform:rotateX(38deg);font-weight:600;color:#2a1f2a;box-shadow:0 10px 0 #0003}
-.layer small{font-weight:500;opacity:.75}
+.vis{border-radius:var(--r);overflow:hidden;background:#ffffff0d}
+/* exploded view */
+.xv{position:relative;background:radial-gradient(130% 85% at 100% 100%,#8b5cf6 0%,#4c2a8a 26%,#150f22 60%,#0b0910 100%)}
+.xv svg{display:block;width:100%;height:auto}
+.xv .ly{transition:opacity .3s ease,transform .35s cubic-bezier(.2,.8,.2,1)}
+.xv .ly.skip{opacity:.32}
+.xv.hl .ly{opacity:.22}.xv.hl .ly.lit{opacity:1}
+.xv .ly.on{transform:translateY(-10px)}
+.xv .lead{stroke:#b9a7e8;stroke-opacity:.5;stroke-width:1.6;transition:stroke .2s,stroke-opacity .2s}
+.xv .lead.on{stroke:#fff;stroke-opacity:.95}
+.xv .ly.on .edge{stroke:#d9ccff;stroke-width:2.5}
+.xl{position:absolute;left:2%;width:29%;top:var(--y);transform:translateY(-50%);text-align:left;background:none;border:0;border-radius:8px;padding:4px 8px;min-height:28px;color:#e9e2fb;font:600 clamp(12px,1.45vw,17px)/1.15 Urbanist,sans-serif;cursor:pointer;transition:background .2s,color .2s}
+.xl:hover{background:#ffffff14;color:#fff}
+.xl[aria-pressed=true]{background:#ffffff26;color:#fff;box-shadow:inset 3px 0 0 #c5b2ff}
+.xl:focus-visible{outline:3px solid #c5b2ff;outline-offset:2px}
+.xl.skip{color:#9d93b5}
+.xd{padding:18px 20px 20px;display:grid;gap:8px}
+.xd .k{font-size:13px;color:#cdb9c6;font-weight:600}
+.xd h3{font-size:1.3rem;color:#fff}
+.xd dl{display:grid;grid-template-columns:auto minmax(0,1fr);gap:6px 14px;margin:4px 0 0;font-size:15px}
+.xd dt{color:#cdb9c6}.xd dd{margin:0}
+.xd .hint{font-size:13px;color:#cdb9c6}
+.steps li.lit{background:#ffffff0f;border-radius:12px}
+.steps li{transition:background .2s}
+@media(prefers-reduced-motion:reduce){.xv .ly,.xv .lead,.xl,.steps li{transition:none}.xv .ly.on{transform:none}}
 
 /* faq */
 .faq{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:clamp(24px,4vw,64px)}
@@ -338,7 +357,7 @@ footer ul{margin:0;padding-left:18px}footer li{margin:4px 0}
 <div class="wrap">
 <div class="head">
 <h2>Put it together</h2>
-<p class="soft">Two routes. Swapping parts takes about twenty minutes; a barebones kit is an afternoon.</p>
+<p class="soft">Two routes. Swapping parts takes about twenty minutes; a barebones kit is an afternoon. The diagram shows every layer inside a keyboard: tap a name to see what it does, or point at a step to see which layers it touches.</p>
 </div>
 <div class="seg" id="routes" role="group" aria-label="Build route" style="max-width:560px"></div>
 <div class="asm">
@@ -376,7 +395,6 @@ footer ul{margin:0;padding-left:18px}footer li{margin:4px 0}
 <li>Main photo: the site owner’s own builds.</li>
 <li>Switch photos: Divinikey (Milky Yellow, Oil King) and Keychron (Cherry MX Red, Brown, Blue) store pages; Holy Panda: KazlMatas, <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>, via <a href="https://commons.wikimedia.org/wiki/File:An_Invyr_Holy_Panda_switch_inside_an_Idobao_ID80_keyboard.jpg">Wikimedia Commons</a></li>
 <li>Switch sample board: Adam Reece, <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>, via <a href="https://commons.wikimedia.org/wiki/File:Akwox_Cherry_MX_9_switch_sample_board.jpg">Wikimedia Commons</a></li>
-<li>Keycaps with stem: Mercury, CC0, via <a href="https://commons.wikimedia.org/wiki/File:Double-shot_keycaps.jpg">Wikimedia Commons</a></li>
 <li>Board product photos: <a href="https://rkgamingstore.com/products/rk68-68-wireless-gaming-keyboard">Royal Kludge</a>, <a href="https://epomaker.com/products/epomaker-th65">Epomaker</a>, <a href="https://www.keychron.com/products/keychron-q2-qmk-custom-mechanical-keyboard">Keychron</a>, <a href="https://cannonkeys.com/products/bakeneko65">CannonKeys</a>, <a href="https://kbdfans.com/">KBDfans</a>, <a href="https://wobkey.com/products/rainy75">Wobkey</a>, <a href="https://wooting.io/">Wooting</a>, <a href="https://modedesigns.com/products/encore">Mode Designs</a>, <a href="https://mechanicalkeyboards.com/products/ducky-one-3-mini-cosmic">Ducky (MechanicalKeyboards.com)</a>, <a href="https://www.gravastar.com/products/mercury-k1-stealth-black">GravaStar</a>, <a href="https://nuphy.com/products/nuphy-air75-v3">NuPhy</a> and <a href="https://meletrix.com/products/zoom65-v3-custom-keyboard">Meletrix</a> store pages</li>
 <li>Keycap photos: HyperX, Keychron, Osume, KBDfans, Cerakey and Oblotzky Industries store pages, and a Newegg listing for the XVX set, linked from each set</li>
 </ul>
@@ -616,11 +634,23 @@ const K=[
 ["GMK CYL Masterpiece R2, Roman","GMK, sold by KBDfans",2,"abs2","$142","Roman base kit, in stock at KBDfans; smaller TKL kit $109","img/keycaps/masterpiece.jpg","Render of the GMK Masterpiece R2 Roman base kit: deep blue keys with white legends",0,"Doubleshot ABS in deep blue with white legends; a GMK set you can buy new right now.",[["Store page (KBDfans)","https://kbdfans.com/products/gmk-cyl-masterpiece-r2"],["Typing videos",yt("GMK Masterpiece keycaps")]]]];
 
 const R=[
-["Swap switches and keycaps",["Unplug the keyboard.","Pull off the keycaps with a keycap puller.","Squeeze each switch’s clips with a switch puller and pull straight up.","Line up the new switch’s pins and press gently. If it resists, stop and check.","Put the keycaps back, plug in and test every key."],"Optional, for style.","photo"],
-["Full build from a kit",["Test the circuit board first.","Tune and install the stabilizers.","Add the included foam.","Install the switches.","Test every key, close the case and add keycaps."],"Kits differ, so follow your kit’s instructions where they disagree.","layers"]];
+["Swap switches and keycaps",["Unplug the keyboard.","Pull off the keycaps with a keycap puller.","Squeeze each switch’s clips with a switch puller and pull straight up.","Line up the new switch’s pins and press gently. If it resists, stop and check.","Put the keycaps back, plug in and test every key."],"Optional, for style.",[[],[0],[2],[2,3],[0]]],
+["Full build from a kit",["Test the circuit board first.","Tune and install the stabilizers.","Add the included foam.","Install the switches.","Test every key, close the case and add keycaps."],"Kits differ, so follow your kit’s instructions where they disagree.",[[6],[3],[4,5,7],[2],[1,8,0]]]];
+// exploded view layers, top to bottom: [name, what it does, effect on sound, when it goes in (kit route)]
+const LY=[
+["Keycaps","The caps your fingers touch. They pull straight up off the switch stems.","The biggest single change: PBT sounds deeper, ABS brighter, ceramic glassy.","Last: press them on after testing"],
+["Top case","The top half of the case. It frames the keys and hides the plate edge.","Metal cases ring brighter; plastic is softer. Many kits gasket-mount the plate between the halves.","Step 5: close the case"],
+["Switches","One per key. Linear, tactile or clicky, pressed into hot-swap sockets.","Sets the base sound and feel of every press.","Step 4: press them in"],
+["Plate and stabilizers","Holds the switches in a neat grid. Stabilizers keep Space, Shift and Enter level.","Aluminium and steel sound crisp; PC, POM and FR4 are softer and deeper. Rattly stabilizers are the most common annoyance.","Step 2: tune and fit the stabilizers"],
+["Plate foam","Fills the gap between the plate and the circuit board.","Cuts the hollow ring between layers.","Step 3: add the foam"],
+["Switch pad","A thin IXPE or PE sheet on the circuit board, under the switches.","Makes the bottom-out poppier and brighter (the PE foam mod).","Step 3: add the foam"],
+["Circuit board (PCB)","The circuit board with hot-swap sockets. It reads every key press.","Barely affects sound on its own, but it’s where the tape mod goes.","Step 1: test it before anything else"],
+["Case foam","Foam in the bottom of the case.","Removes the hollow, echoey sound of an empty case.","Step 3: add the foam"],
+["Bottom case","The bottom half of the case. Holds everything together.","Heavier, denser cases sound deeper and more solid.","Step 5: close the case"]];
+const SWAPL=new Set([0,2]);
 
-const D=Object.assign({b:0,r:0,f:-1,k:-1,pb:0,ps:-1,pk:-1,sz:65,bz:2},window.claude?.hot?.data||{});
-window.claude?.hot?.snapshot?.(()=>({b:D.b,r:D.r,f:D.f,k:D.k,pb:D.pb,ps:D.ps,pk:D.pk,sz:D.sz,bz:D.bz}));
+const D=Object.assign({b:0,r:0,f:-1,k:-1,pb:0,ps:-1,pk:-1,sz:65,bz:2,ly:0},window.claude?.hot?.data||{});
+window.claude?.hot?.snapshot?.(()=>({b:D.b,r:D.r,f:D.f,k:D.k,pb:D.pb,ps:D.ps,pk:D.pk,sz:D.sz,bz:D.bz,ly:D.ly}));
 
 function paint(){
  [...$("budgets").children].forEach((b,i)=>b.setAttribute('aria-pressed',i==D.b));
@@ -635,12 +665,10 @@ function paint(){
  [...$("kcs").children].forEach((c,i)=>{c.hidden=D.k>=0&&K[i][2]!=D.k});
  [...$("kfilt").children].forEach((b,i)=>b.setAttribute('aria-pressed',i-1==D.k));
  plan();
- const [rn,steps,rnote,vis]=R[D.r];
- $("steps").innerHTML=steps.map(x=>`<li><span>${esc(x)}</span></li>`).join('');
+ const [rn,steps,rnote,lyr]=R[D.r];
+ $("steps").innerHTML=steps.map((x,k)=>`<li data-ls="${lyr[k].join(',')}"><span>${esc(x)}</span></li>`).join('');
  $("stepnote").textContent=rnote;
- $("vis").innerHTML=vis=='photo'
-  ?`<figure><img src="img/keycap.jpg" width="900" height="600" alt="Three keycaps, one flipped to show the cross-shaped stem mount"><figcaption>Keycaps pull straight up off the switch stem. Use a puller, not your fingers, so you don’t tilt them.</figcaption></figure>`
-  :`<div class="layers">${[["Keycaps","last","#f6eef3"],["Switches","step 4","#9cc3ef"],["Plate and stabilizers","step 2","#c9b8c6"],["Foam","step 3","#f2c8b9"],["Circuit board","test first","#f2876a"],["Case","close up","#7f5f7b"]].map(([a,b,c])=>`<div class="layer" style="background:${c}">${a}<small>${b}</small></div>`).join('')}</div><figcaption>The layers of a keyboard, top to bottom, with the step where each goes in.</figcaption>`;
+ paintXV();
 }
 
 const money=n=>'$'+n.toFixed(2);
@@ -759,6 +787,62 @@ $("kcs").innerHTML=K.map(([n,mk,t,m,pr,pn,ph,alt,mine,d,l],i)=>`<article class="
 <h3>${esc(n)}</h3><p class="note" style="margin-top:-4px">${esc(mk)}</p>
 <p class="price">${esc(pr)}</p>${KP[i]?.[0]?`<p class="pr" data-lk="${KP[i][0]}"></p>`:''}<p class="note">${esc(pn)}</p>
 <p style="font-size:15px">${esc(d)}</p>${links(l)}</article>`).join('');
+// ---- exploded keyboard diagram
+(function(){
+ const U=[560,-120],V=[92,-110];
+ const P=(o,a,b)=>[o[0]+a*U[0]+b*V[0],o[1]+a*U[1]+b*V[1]];
+ const pts=a=>a.map(p=>p[0].toFixed(1)+','+p[1].toFixed(1)).join(' ');
+ const Q=(o,a0,b0,a1,b1)=>[P(o,a0,b0),P(o,a1,b0),P(o,a1,b1),P(o,a0,b1)];
+ const down=(p,t)=>[p[0],p[1]+t];
+ const poly=(a,fill,extra='')=>`<polygon points="${pts(a)}" fill="${fill}" ${extra}/>`;
+ function sheet(o,top,side,t,edge){const A=P(o,0,0),B=P(o,1,0),C=P(o,1,1);
+  return poly([A,B,down(B,t),down(A,t)],side)+poly([B,C,down(C,t),down(B,t)],side,'opacity=".8"')+poly(Q(o,0,0,1,1),top,`class="edge" stroke="${edge||'#ffffff30'}" stroke-width="1.2"`)}
+ function grid(o,rows,cols,fn){let h='';for(let r=rows-1;r>=0;r--)for(let c=0;c<cols;c++)h+=fn(r,c);return h}
+ const cell=(r,c,rows,cols,pa,pb,ga,gb)=>{const w=(1-2*pa)/cols,d=(1-2*pb)/rows;return [pa+c*w+ga,pb+r*d+gb,pa+(c+1)*w-ga,pb+(r+1)*d-gb]};
+ function box(o,[a0,b0,a1,b1],top,front,side,h){const T=Q(o,a0,b0,a1,b1).map(p=>down(p,-h)),F=[P(o,a0,b0),P(o,a1,b0)],S=[P(o,a1,b0),P(o,a1,b1)];
+  return poly([down(F[0],-h),down(F[1],-h),F[1],F[0]],front)+poly([down(S[0],-h),down(S[1],-h),S[1],S[0]],side)+poly(T,top)}
+ const R5=5,C14=14,ox=330,oy=i=>330+i*86;
+ const L=[];
+ // 0 keycaps
+ L.push(o=>{let h='';for(let r=R5-1;r>=0;r--){for(let c=0;c<C14;c++){if(r==0&&c>3&&c<10){if(c==4){const a=cell(0,4,R5,C14,.02,.04,.004,.012),z=cell(0,9,R5,C14,.02,.04,.004,.012);h+=box(o,[a[0],a[1],z[2],a[3]],'#9cc3ef','#6f9fd6','#5f8cc4',22)}continue}
+  const acc=(c==0||c==C14-1||(r==2&&c==12));h+=box(o,cell(r,c,R5,C14,.02,.04,.004,.012),acc?'#9cc3ef':'#f4f6fb',acc?'#6f9fd6':'#c9d3e3',acc?'#5f8cc4':'#b3bfd3',22)}}return h});
+ // 1 top case (frame)
+ L.push(o=>{const out=Q(o,0,0,1,1),inn=Q(o,.025,.07,.975,.93);const A=P(o,0,0),B=P(o,1,0),C=P(o,1,1),t=26;
+  return poly([A,B,down(B,t),down(A,t)],'#c9c5d6')+poly([B,C,down(C,t),down(B,t)],'#b3aec4')+`<path class="edge" fill-rule="evenodd" fill="#ece9f3" stroke="#ffffff40" stroke-width="1.2" d="M${pts(out).replace(/ /g,' L')} Z M${pts(inn).replace(/ /g,' L')} Z"/>`});
+ // 2 switches
+ L.push(o=>grid(o,R5,C14,(r,c)=>{const q=cell(r,c,R5,C14,.03,.06,.012,.03);const st=[q[0]+(q[2]-q[0])*.4,q[1]+(q[3]-q[1])*.38,q[2]-(q[2]-q[0])*.4,q[3]-(q[3]-q[1])*.38];
+  return box(o,q,'#b9d3f2','#7aa6db','#6993c9',20)+box(o,st,'#f2876a','#c96a52','#b65d47',24)}));
+ // 3 plate + stabilizers
+ L.push(o=>sheet(o,'#bfc2cf','#8e91a1',8,'#ffffff55')+grid(o,R5,C14,(r,c)=>poly(Q(o,...cell(r,c,R5,C14,.03,.06,.012,.03)),'#2a2535'))+box(o,[.36,.08,.40,.14],'#f2876a','#c96a52','#b65d47',10)+box(o,[.60,.08,.64,.14],'#f2876a','#c96a52','#b65d47',10));
+ // 4 plate foam
+ L.push(o=>sheet(o,'#f3f0f8','#cbc4da',10)+grid(o,R5,C14,(r,c)=>poly(Q(o,...cell(r,c,R5,C14,.03,.06,.018,.04)),'#cfc6e0')));
+ // 5 switch pad
+ L.push(o=>sheet(o,'#d8d1e8','#aaa1c2',4)+grid(o,R5,C14,(r,c)=>{const q=cell(r,c,R5,C14,.03,.06,0,0),ma=(q[0]+q[2])/2,mb=(q[1]+q[3])/2;return poly(Q(o,ma-.008,mb-.03,ma+.008,mb+.03),'#9c92b8')}));
+ // 6 PCB
+ L.push(o=>sheet(o,'#1f5a48','#143d31',6,'#5fae8f')+grid(o,R5,C14,(r,c)=>{const q=cell(r,c,R5,C14,.03,.06,0,0),ma=(q[0]+q[2])/2,mb=(q[1]+q[3])/2;return poly(Q(o,ma-.012,mb-.05,ma-.002,mb-.01),'#e8c46a')+poly(Q(o,ma+.004,mb+.0,ma+.014,mb+.04),'#e8c46a')}));
+ // 7 case foam
+ L.push(o=>sheet(o,'#3e394c','#2b2736',12,'#6b6385'));
+ // 8 bottom case (tray)
+ L.push(o=>{const inn=Q(o,.03,.08,.97,.92);return sheet(o,'#3a3448','#221e2c',30,'#7a719a')+poly(inn,'#1d1926')+poly([inn[0],inn[1],down(inn[1],-10),down(inn[0],-10)],'#2c2738')});
+ let svg='<svg viewBox="0 0 1000 1090" role="img" aria-label="Exploded view of a keyboard, top to bottom: '+LY.map(l=>l[0]).join(', ')+'">';
+ svg+='<defs><filter id="xsh" x="-10%" y="-10%" width="120%" height="140%"><feDropShadow dx="0" dy="14" stdDeviation="12" flood-color="#000" flood-opacity=".45"/></filter></defs>';
+ let leads='';
+ for(let i=L.length-1;i>=0;i--){const o=[ox,oy(i)];svg+=`<g class="ly" data-l="${i}" filter="url(#xsh)">${L[i](o)}</g>`;const m=P(o,0,.5);leads=`<line class="lead" data-l="${i}" x1="300" y1="${(oy(i)-55).toFixed(1)}" x2="${m[0].toFixed(1)}" y2="${m[1].toFixed(1)}"/>`+leads}
+ svg+=leads+'</svg>';
+ $("vis").innerHTML=`<div class="xv" id="xv">${svg}${LY.map((l,i)=>`<button type="button" class="xl" data-l="${i}" style="--y:${((oy(i)-55)/1090*100).toFixed(2)}%" aria-controls="xd">${esc(l[0].replace(' (PCB)','').replace('Plate and stabilizers','Plate'))}</button>`).join('')}</div><div class="xd" id="xd" aria-live="polite"></div>`;
+ $("xv").addEventListener('click',e=>{const b=e.target.closest('.xl');if(b){D.ly=+b.dataset.l;paint()}});
+ $("steps").addEventListener('pointerover',e=>{const li=e.target.closest('li[data-ls]');hlXV(li?li.dataset.ls:'')});
+ $("steps").addEventListener('pointerleave',()=>hlXV(''));
+})();
+function hlXV(ls){const set=new Set(ls?ls.split(',').map(Number):[]);$("xv").classList.toggle('hl',set.size>0);
+ $("xv").querySelectorAll('.ly').forEach(g=>g.classList.toggle('lit',set.has(+g.dataset.l)));
+ [...$("steps").children].forEach(li=>li.classList.toggle('lit',!!ls&&li.dataset.ls==ls))}
+function paintXV(){const swap=D.r==0;
+ $("xv").querySelectorAll('.ly').forEach(g=>{const i=+g.dataset.l;g.classList.toggle('on',i==D.ly);g.classList.toggle('skip',swap&&!SWAPL.has(i))});
+ $("xv").querySelectorAll('.lead').forEach(l=>l.classList.toggle('on',+l.dataset.l==D.ly));
+ $("xv").querySelectorAll('.xl').forEach(b=>{const i=+b.dataset.l;b.setAttribute('aria-pressed',i==D.ly);b.classList.toggle('skip',swap&&!SWAPL.has(i))});
+ const [n,what,snd,when]=LY[D.ly];
+ $("xd").innerHTML=`<p class="k">Layer ${D.ly+1} of ${LY.length}, from the top</p><h3>${esc(n)}</h3><p>${esc(what)}</p><dl><dt>Sound</dt><dd>${esc(snd)}</dd><dt>${swap?'Swap route':'Kit build'}</dt><dd>${swap?(SWAPL.has(D.ly)?'You change this layer.':'You don’t need to open this. Swapping only touches keycaps and switches.'):esc(when)}</dd></dl>`}
 $("routes").innerHTML=R.map(r=>`<button type="button">${esc(r[0])}</button>`).join('');
 $("routes").addEventListener('click',e=>{const b=e.target.closest('button');if(b){D.r=[...b.parentNode.children].indexOf(b);paint()}});
 
