@@ -1,5 +1,11 @@
 # Build a keyboard without the homework
 
+## Diligence statement
+
+In creating this website, I utilized Claude Code to assist with the drafting, researching, and coding. I affirm that all AI-generated and co-created content went through review and evaluation after each step from personal expertise in the mechanical keyboard space. The final output reflects upon my understanding of the 4D framework when using AI efficiently, effectively, ethically, and safely. While AI assistance was essential in the process, I maintain full responsibility for the content and recommendations made along with the accuracy of the information given. This disclosure is made in light of showing transparency and to acknowledge the role of AI in the creation process.
+
+## About
+
 A one-page mechanical keyboard build guide. Pick a budget to get a 65% parts list with a photo of the board it uses, see the recommended boards, compare switches by sound, and follow the assembly steps.
 
 Live site: https://andrew112358.github.io/keyboard-build-guide/
