@@ -78,6 +78,24 @@ section{padding:clamp(56px,8vw,104px) 0}
 .stage .none{padding:24px;text-align:center;color:var(--soft);max-width:34em}
 .stage:has(.none){aspect-ratio:auto;min-height:180px;background:var(--bg);border:1.5px dashed var(--line)}
 .sum h3{font-size:1.6rem}
+.field{display:grid;gap:6px;margin-top:18px}
+.field label{font-size:14px;font-weight:600;color:var(--soft)}
+.sel{position:relative}
+.sel select{width:100%;min-height:50px;appearance:none;-webkit-appearance:none;border-radius:14px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink);padding:0 44px 0 14px;font:600 16px Figtree,sans-serif;cursor:pointer}
+.sel select:hover{border-color:var(--soft)}
+.sel select:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+.sel::after{content:"";position:absolute;right:18px;top:50%;width:9px;height:9px;border:solid var(--soft);border-width:0 2px 2px 0;transform:translateY(-70%) rotate(45deg);pointer-events:none}
+.notice{display:flex;gap:12px;border-radius:16px;padding:14px 16px;margin-top:10px;font-size:15px;line-height:1.5}
+.notice svg{flex:none;width:24px;height:24px;margin-top:1px}
+.notice.kit{background:var(--salmon);color:#2a1414}
+.notice.built{background:light-dark(#dce9fb,#1c2a44);color:light-dark(#10264d,#dce9fb)}
+.notice ul{margin:6px 0 0;padding-left:18px}
+.pr{display:flex;flex-wrap:wrap;gap:4px 8px;align-items:center;margin-top:2px}
+.pr b{font:800 1.05rem Urbanist,sans-serif;font-variant-numeric:tabular-nums}
+.live{display:inline-flex;align-items:center;gap:5px;font-size:12px;font-weight:700;padding:1px 8px;border-radius:999px;background:light-dark(#e2f4e8,#173222);color:light-dark(#14532d,#a7e3bd)}
+.live::before{content:"";width:6px;height:6px;border-radius:50%;background:currentColor}
+.saved{font-size:12px;font-weight:600;padding:1px 8px;border-radius:999px;background:var(--card);color:var(--soft)}
+.oos{font-size:12px;font-weight:700;padding:1px 8px;border-radius:999px;background:light-dark(#fde2dc,#3a201b);color:light-dark(#8a2a14,#f6b8a8)}
 .items{list-style:none;padding:0;margin:18px 0;display:grid;gap:10px}
 .items li{display:grid;grid-template-columns:40px minmax(0,1fr);gap:12px;align-items:center;background:var(--bg);border-radius:16px;padding:12px}
 .items .dot{width:40px;height:40px;border-radius:12px;display:grid;place-items:center;background:var(--card)}
@@ -232,14 +250,18 @@ footer ul{margin:0;padding-left:18px}footer li{margin:4px 0}
 <div class="wrap">
 <div class="head">
 <h2>Plan your build</h2>
-<p class="soft">Choose a budget and the parts list updates, with a photo of the board that build uses.</p>
+<p class="soft">Start from a budget, then swap any part using the boards, switches and keycaps further down the page. Prices load live from each store where they can.</p>
 </div>
 <div class="builder">
 <div class="card">
-<p class="label" id="bl">Budget</p>
+<p class="label" id="bl">Start from a budget</p>
 <div class="seg" id="budgets" role="group" aria-labelledby="bl"></div>
 <figure class="stage" id="stage"></figure>
 <p class="note" id="stagecap" style="margin:8px 0 0"></p>
+<div class="field"><label for="pb">Board</label><div class="sel"><select id="pb"></select></div></div>
+<div id="bnote" aria-live="polite"></div>
+<div class="field"><label for="ps">Switches</label><div class="sel"><select id="ps"></select></div></div>
+<div class="field"><label for="pk">Keycaps</label><div class="sel"><select id="pk"></select></div></div>
 <p class="label" id="sl" style="margin-top:20px">Size</p>
 <div class="seg" id="sizes" role="group" aria-labelledby="sl" style="margin:0"></div>
 </div>
@@ -372,10 +394,10 @@ const ic={board:'<path d="M3 7h18v10H3z"/><path d="M6 10h1M9 10h1M12 10h1M15 10h
 const svg=p=>`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">${p}</svg>`;
 
 const B=[
-["Under $50","Epomaker x Aula F65","From $41.99 on sale","https://epomaker.com/collections/all/hot-swap","Use the included switches","Use the included keycaps","A swap would likely push you past $50."],
-["Under $100","Epomaker TH65","From $55.24","https://epomaker.com/collections/keyboards/keyboard","Optional: Gateron Milky Yellow (price to check)","Optional: budget Amazon set (to be picked)","Total still to be checked."],
-["$100 to $200","Keychron Q2 barebones","Price to check: listings range from about $60 to $165","https://www.kbdlab.io/components/keychron-q2-qmk-65-keyboard","Needed: Gateron Oil King (price to check)","Needed: budget Amazon set (to be picked)","Total still to be checked."],
-["Over $200","Meletrix Zoom65 V3","From $159 on sale","https://meletrix.com/collections/zoom65v3","Holy Panda or Oil King (price to check)","Cerakey (about $112 to $255) or GMK (often $124 to $175)","Check what the kit includes."]];
+["Under $50","Epomaker x Aula F65","Built. Was $41.99 on sale; listing now gone","https://epomaker.com/collections/all/hot-swap","Use the included switches","Use the included keycaps","A swap would likely push you past $50."],
+["Under $100","Epomaker TH65","Built, from $64.99","https://epomaker.com/collections/keyboards/keyboard","Optional: Gateron Milky Yellow (price to check)","Optional: budget Amazon set (to be picked)","Total still to be checked."],
+["$100 to $200","Keychron Q2 barebones","Barebones $59.99, fully built $79.99","https://www.kbdlab.io/components/keychron-q2-qmk-65-keyboard","Needed: Gateron Oil King (price to check)","Needed: budget Amazon set (to be picked)","Total still to be checked."],
+["Over $200","Meletrix Zoom65 V3","Barebones kit, from $189","https://meletrix.com/collections/zoom65v3","Holy Panda or Oil King (price to check)","Cerakey (about $112 to $255) or GMK (often $124 to $175)","Check what the kit includes."]];
 
 // switch types: 0 linear, 1 tactile, 2 clicky
 const T=[["Linear","Smooth all the way down.",[2,3,4,5,6,7,8,9,10,11,12,13]],["Tactile","A bump you can feel.",[3,6,9,12,8,6,7,9,11,12,13,14]],["Clicky","A bump with a click.",[3,7,11,14,4,5,7,9,11,12,13,14]]];
@@ -388,6 +410,23 @@ const S=[
 ["Holy Panda",1,1,"#f1ece2","A big, rounded bump right at the top of the press, with a deep sound. The premium pick for the over-$200 build.",null,null,[["Review with sound clip (RTINGS)","https://www.rtings.com/keyboard-switch/reviews/drop/invyr-holy-panda"],["Sound test videos",yt("Holy Panda switch sound test")]]],
 ["Cherry MX Brown",1,0,"#7a4a2a","A light, gentle bump and quiet enough for an office. Cheaper than Holy Panda if you want to try tactile first.",null,["img/switch.jpg","A Cherry MX Brown switch taken apart: housing halves, brown stem and spring"],[["Sound test videos",yt("Cherry MX Brown sound test")]]],
 ["Cherry MX Blue",2,0,"#2f7ae5","A bump with a sharp click on every press. Fun alone, loud for the people near you.",["audio/cherry-blue.wav","Recording: Cherry MX Blue switches"],null,[["Sound test videos",yt("Cherry MX Blue sound test")]]]];
+
+// planner boards: [name, photo index into P, comes built, included switch options or null, included keycaps, saved price, live key, store url, note]
+const PB=[
+["Epomaker x Aula F65",0,1,null,"Keycaps included",41.99,null,"https://epomaker.com/collections/all/hot-swap","Sale price seen Dec 16; the store listing is gone"],
+["Epomaker TH65",1,1,["Creamy Jade (linear)","Crystal Silent Tactile (quiet tactile)","Clear (linear, pink board only)"],"PBT keycaps included",64.99,"th65","https://epomaker.com/products/epomaker-th65",""],
+["Keychron Q2, fully assembled",2,1,["Gateron G Pro Red (linear)","Gateron G Pro Brown (tactile)","Gateron G Pro Blue (clicky)"],"Double-shot PBT keycaps (OSA profile) with Mac and Windows keys",79.99,"q2a","https://www.keychron.com/products/keychron-q2-qmk-custom-mechanical-keyboard",""],
+["Keychron Q2, barebones",2,0,null,"",59.99,"q2b","https://www.keychron.com/products/keychron-q2-qmk-custom-mechanical-keyboard",""],
+["Meletrix Zoom65 V3 kit",3,0,null,"",189,"zoom","https://meletrix.com/products/zoom65-v3-custom-keyboard","Meletrix will assemble it if you buy switches and keycaps with it"]];
+// budget presets: [board, switches (-1 = included), keycaps (-1 = included)]
+const BP=[[0,-1,-1],[1,-1,-1],[3,1,1],[4,1,5]];
+// switch prices, same order as S: [live key, saved price per pack, packs for a 65%, pack size, store]
+const SWP=[["milky",4.14,4,18,"Divinikey","https://divinikey.com/products/gateron-ks-3-milky-yellow-pro-linear-switches"],["oil",11.70,4,18,"Divinikey","https://divinikey.com/products/gateron-oil-king-linear-switches"],["red",19.99,2,35,"Keychron","https://www.keychron.com/products/cherry-switch-set"],[null,null,0,0,"","https://www.rtings.com/keyboard-switch/reviews/drop/invyr-holy-panda"],["brown",19.99,2,35,"Keychron","https://www.keychron.com/products/cherry-switch-set"],["blue",19.99,2,35,"Keychron","https://www.keychron.com/products/cherry-switch-set"]];
+// keycap prices, same order as K: [live key, saved price]
+const KP=[["pudding",27.16],["kccap",39.99],["matcha",85],[null,null],["thermal",99],["cerakey",112],[null,null],["masterpiece",142]];
+// live sources: Shopify product data, filtered to the variants that match
+const LS={th65:["https://epomaker.com/products/epomaker-th65",/./],q2a:["https://www.keychron.com/products/keychron-q2-qmk-custom-mechanical-keyboard",/^Fully Assembled \//],q2b:["https://www.keychron.com/products/keychron-q2-qmk-custom-mechanical-keyboard",/^Barebone \//],zoom:["https://meletrix.com/products/zoom65-v3-custom-keyboard",/No Tail Light/],milky:["https://divinikey.com/products/gateron-ks-3-milky-yellow-pro-linear-switches",/./],oil:["https://divinikey.com/products/gateron-oil-king-linear-switches",/./],red:["https://www.keychron.com/products/cherry-switch-set",/^Red \/ 35/],brown:["https://www.keychron.com/products/cherry-switch-set",/^Brown \/ 35/],blue:["https://www.keychron.com/products/cherry-switch-set",/^Blue \/ 35/],pudding:["https://hyperx.com/products/hyperx-pudding-keycaps-2-full-key-set",/./],kccap:["https://www.keychron.com/products/double-shot-pbt-cherry-full-set-keycap-set-grey-white-and-blue",/./],matcha:["https://osume.com/products/matcha-keycaps",/./],thermal:["https://kbdfans.com/products/pbtfans-thermal",/^Base$/],cerakey:["https://www.cerakey.com/products/ceramic-keycap-full-set-v3-matte-white",/./],masterpiece:["https://kbdfans.com/products/gmk-cyl-masterpiece-r2",/^Roman Base$/]};
+const LV={};let liveState='loading';
 
 // boards, in budget order: [photo or null, alt, extra links]
 const P=[
@@ -419,12 +458,12 @@ const R=[
 ["Swap switches and keycaps",["Unplug the keyboard.","Pull off the keycaps with a keycap puller.","Squeeze each switch’s clips with a switch puller and pull straight up.","Line up the new switch’s pins and press gently. If it resists, stop and check.","Put the keycaps back, plug in and test every key."],"Optional, for style.","photo"],
 ["Full build from a kit",["Test the circuit board first.","Tune and install the stabilizers.","Add the included foam.","Install the switches.","Test every key, close the case and add keycaps."],"Kits differ, so follow your kit’s instructions where they disagree.","layers"]];
 
-const D=Object.assign({b:0,r:0,f:-1,k:-1},window.claude?.hot?.data||{});
-window.claude?.hot?.snapshot?.(()=>({b:D.b,r:D.r,f:D.f,k:D.k}));
+const D=Object.assign({b:0,r:0,f:-1,k:-1,pb:0,ps:-1,pk:-1},window.claude?.hot?.data||{});
+window.claude?.hot?.snapshot?.(()=>({b:D.b,r:D.r,f:D.f,k:D.k,pb:D.pb,ps:D.ps,pk:D.pk}));
 
 function paint(){
  [...$("budgets").children].forEach((b,i)=>b.setAttribute('aria-pressed',i==D.b));
- const [ph,alt,miss]=P[D.b];
+ const bd=PB[D.pb],[ph,alt,miss]=P[bd[1]];
  $("stage").innerHTML=ph?`<img src="${ph}" alt="${esc(alt)}">`:`<p class="none"><b>No photo for this board.</b><br>${esc(miss)}</p>`;
  $("stagecap").textContent=ph?'Product photo from the maker’s store page.':'';
  [...$("swc").children].forEach((c,i)=>{c.hidden=D.f>=0&&S[i][1]!=D.f});
@@ -432,15 +471,7 @@ function paint(){
  [...$("routes").children].forEach((b,i)=>b.setAttribute('aria-pressed',i==D.r));
  [...$("kcs").children].forEach((c,i)=>{c.hidden=D.k>=0&&K[i][2]!=D.k});
  [...$("kfilt").children].forEach((b,i)=>b.setAttribute('aria-pressed',i-1==D.k));
- const [t,bn,p,u,s,cap,note]=B[D.b];
- $("result").innerHTML=`<p class="label">Your build</p><h3>${esc(t)}, 65%</h3>
- <ul class="items">
- <li><span class="dot">${svg(ic.board)}</span><span><small>Board</small><b><a href="${esc(u)}" target="_blank" rel="noopener">${esc(bn)}</a></b><small>${esc(p)}</small></span></li>
- <li><span class="dot">${svg(ic.sw)}</span><span><small>Switches</small><b>${esc(s)}</b></span></li>
- <li><span class="dot">${svg(ic.cap)}</span><span><small>Keycaps</small><b>${esc(cap)}</b></span></li>
- </ul>
- <div class="total"><span class="soft">Total</span><b>${esc(note)}</b></div>
- <div class="ship">${svg(ic.truck)}<span>Check that keycaps fit a 65% layout, including the short right Shift.</span></div>`;
+ plan();
  const [rn,steps,rnote,vis]=R[D.r];
  $("steps").innerHTML=steps.map(x=>`<li><span>${esc(x)}</span></li>`).join('');
  $("stepnote").textContent=rnote;
@@ -449,8 +480,62 @@ function paint(){
   :`<div class="layers">${[["Keycaps","last","#f6eef3"],["Switches","step 4","#9cc3ef"],["Plate and stabilizers","step 2","#c9b8c6"],["Foam","step 3","#f2c8b9"],["Circuit board","test first","#f2876a"],["Case","close up","#7f5f7b"]].map(([a,b,c])=>`<div class="layer" style="background:${c}">${a}<small>${b}</small></div>`).join('')}</div><figcaption>The layers of a keyboard, top to bottom, with the step where each goes in.</figcaption>`;
 }
 
+const money=n=>'$'+n.toFixed(2);
+// price for a live key with saved fallback: {p, live, ok}
+const price=(k,saved)=>k&&LV[k]?{p:LV[k].p,live:1,ok:LV[k].ok}:{p:saved,live:0,ok:null};
+const prTag=x=>x.p==null?'<span class="saved">No price found</span>':`<b>${money(x.p)}</b>${x.live?'<span class="live">Live</span>':'<span class="saved">Saved Dec 16</span>'}${x.ok===false?'<span class="oos">Sold out right now</span>':''}`;
+const icOk='<path d="M20 6 9 17l-5-5"/>',icWarn='<path d="M12 3 2 21h20L12 3z"/><path d="M12 10v5M12 18v.01"/>';
+function plan(){
+ const bd=PB[D.pb],[bn,,built,inc,caps,bsaved,bk,bu,bnote]=bd;
+ $("pb").value=D.pb;
+ const keep=$("ps").options[0],keepK=$("pk").options[0];
+ keep.disabled=keepK.disabled=!built;
+ keep.textContent=built?'Keep the included switches':'Included switches (this board has none)';
+ keepK.textContent=built?'Keep the included keycaps':'Included keycaps (this board has none)';
+ if(!built&&D.ps<0)D.ps=0;if(!built&&D.pk<0)D.pk=1;
+ $("ps").value=D.ps;$("pk").value=D.pk;
+ $("bnote").innerHTML=built
+  ?`<div class="notice built">${svg(icOk)}<div><b>Comes fully built.</b> Switches and keycaps are in the box, so it types straight away. ${inc?`Pick the switches at checkout:<ul>${inc.map(x=>`<li>${esc(x)}</li>`).join('')}</ul>`:'The store listing is gone, so its switch options can’t be checked.'}${caps?`<div style="margin-top:6px">${esc(caps)}.</div>`:''}</div></div>`
+  :`<div class="notice kit">${svg(icWarn)}<div><b>Barebones: no switches or keycaps in the box.</b> It won’t type until you add both, so pick them below.${bnote?' '+esc(bnote)+'.':''}</div></div>`;
+ const B0=price(bk,bsaved);
+ let sw,swp,swn;
+ if(D.ps<0){sw='Included switches';swp={p:0,live:0,ok:null,inc:1};swn=inc?'Chosen at checkout':'Came with the board'}
+ else{const [k,sv,n,size,store,u]=SWP[D.ps],x=price(k,sv);sw=S[D.ps][0];
+  swp=x.p==null?x:{...x,p:x.p*n};
+  swn=k?`${n} × ${size}-pack from ${store} (${n*size} switches; a 65% board needs about 68)`:'Hard to find new right now; check resale listings';
+  if(built)swn+='. Replaces the included switches, which you keep as spares'}
+ let kc,kcp,kcn;
+ if(D.pk<0){kc='Included keycaps';kcp={p:0,live:0,ok:null,inc:1};kcn=caps||'Came with the board'}
+ else{const [k,sv]=KP[D.pk];kc=K[D.pk][0];kcp=price(k,sv);kcn=`${K[D.pk][1]} · ${MN[K[D.pk][3]]}`+(k?'':'. '+K[D.pk][5])}
+ const lines=[[ic.board,'Board',bn,bu,B0,bnote&&built?bnote:''],[ic.sw,'Switches',sw,D.ps<0?'':SWP[D.ps][5],swp,swn],[ic.cap,'Keycaps',kc,D.pk<0?'':K[D.pk][10][0][1],kcp,kcn]];
+ const miss=lines.filter(l=>l[4].p==null).map(l=>l[2]);
+ const tot=lines.reduce((a,l)=>a+(l[4].p||0),0);
+ $("result").innerHTML=`<p class="label">Your build</p><h3>${BP[D.b].join()==[D.pb,D.ps,D.pk].join()?esc(B[D.b][0])+' build':'Custom build'}, 65%</h3>
+ <ul class="items">${lines.map(([i,lab,n,u,x,note])=>`<li><span class="dot">${svg(i)}</span><span><small>${lab}</small><b>${u?`<a href="${esc(u)}" target="_blank" rel="noopener">${esc(n)}</a>`:esc(n)}</b>
+ <span class="pr">${x.inc?'<b>Included</b>':prTag(x)}</span>${note?`<small>${esc(note)}</small>`:''}</span></li>`).join('')}</ul>
+ <div class="total"><span class="soft">Total${miss.length?' so far':''}</span><b>${money(tot)}</b></div>
+ ${miss.length?`<p class="note" style="margin-top:6px">Not counted: ${esc(miss.join(', '))} (no price found).</p>`:''}
+ <p class="note" style="margin-top:8px">${liveState=='done'?'Live prices come straight from each store and can change. Tax and shipping are extra.':liveState=='loading'?'Checking live prices…':'Live prices couldn’t load here, so these are the prices saved on December 16, 2026. Tax and shipping are extra.'}</p>
+ <div class="ship">${svg(ic.truck)}<span>Check that keycaps fit a 65% layout, including the short right Shift.</span></div>`;
+}
+$("pb").innerHTML=PB.map((b,i)=>`<option value="${i}">${esc(b[0])}${b[2]?'':' (barebones)'}</option>`).join('');
+$("ps").innerHTML=`<option value="-1">Keep the included switches</option>`+T.map((t,ti)=>`<optgroup label="${t[0]}">${S.map((x,i)=>x[1]==ti?`<option value="${i}">${esc(x[0])}</option>`:'').join('')}</optgroup>`).join('');
+$("pk").innerHTML=`<option value="-1">Keep the included keycaps</option>`+KT.map((t,ti)=>`<optgroup label="${t}">${K.map((x,i)=>x[2]==ti?`<option value="${i}">${esc(x[0])}${x[8]?' (you’ve tested)':''}</option>`:'').join('')}</optgroup>`).join('');
+$("pb").onchange=e=>{D.pb=+e.target.value;paint()};
+$("ps").onchange=e=>{D.ps=+e.target.value;paint()};
+$("pk").onchange=e=>{D.pk=+e.target.value;paint()};
+// live prices: fetch each store's product data once
+(async()=>{
+ const urls=[...new Set(Object.values(LS).map(x=>x[0]))];
+ const got={};
+ await Promise.all(urls.map(async u=>{try{const c=new AbortController();setTimeout(()=>c.abort(),8000);const r=await fetch(u+'.js',{signal:c.signal});if(r.ok)got[u]=(await r.json()).variants}catch(e){}}));
+ for(const [k,[u,re]] of Object.entries(LS)){const vs=(got[u]||[]).filter(v=>re.test(v.title));if(!vs.length)continue;const av=vs.filter(v=>v.available);const pick=av.length?av:vs;LV[k]={p:Math.min(...pick.map(v=>v.price))/100,ok:av.length>0}}
+ liveState=Object.keys(LV).length?'done':'failed';
+ document.querySelectorAll('[data-lk]').forEach(el=>{const k=el.dataset.lk;if(LV[k])el.innerHTML=prTag(price(k))});
+ paint();
+})();
 $("budgets").innerHTML=B.map(x=>`<button type="button">${esc(x[0])}</button>`).join('');
-$("budgets").addEventListener('click',e=>{const b=e.target.closest('button');if(b){D.b=[...b.parentNode.children].indexOf(b);paint()}});
+$("budgets").addEventListener('click',e=>{const b=e.target.closest('button');if(b){D.b=[...b.parentNode.children].indexOf(b);[D.pb,D.ps,D.pk]=BP[D.b];paint()}});
 $("sizes").innerHTML=["60%","65%","75%","80%","100%"].map(s=>s=="65%"?`<button type="button" aria-pressed="true">65%</button>`:`<button type="button" disabled aria-pressed="false">${s} soon</button>`).join('');
 const out=svg('<path d="M7 17 17 7M9 7h8v8"/>');
 const links=l=>`<ul class="go">${l.map(([t,u])=>`<li><a href="${esc(u)}" target="_blank" rel="noopener">${esc(t)}${out}</a></li>`).join('')}</ul>`;
@@ -465,16 +550,16 @@ ${rec?`<div class="rec"><p><b>Built-in recording</b></p><audio controls preload=
 ${links(l)}</article>`).join('');
 $("bds").innerHTML=B.map(([t,n,p,u],i)=>{const [ph,alt,note,l]=P[i];return `<article class="card bc">
 <figure>${ph?`<img src="${ph}" loading="lazy" width="1100" height="1100" alt="${esc(alt)}">`:`<p class="none">No product photo: the store listing is gone.</p>`}</figure>
-<span class="tag">${esc(t)}</span><h3>${esc(n)}</h3><p class="soft" style="font-size:15px">${esc(p)}</p>
+<span class="tag">${esc(t)}</span><h3>${esc(n)}</h3><p class="soft" style="font-size:15px">${esc(p)}</p>${[null,"th65","q2b","zoom"][i]?`<p class="pr" data-lk="${[null,"th65","q2b","zoom"][i]}"></p>`:''}
 ${note?`<p class="note">${esc(note)}</p>`:''}${links(l)}</article>`}).join('');
 $("mats").innerHTML=M.map(([k,n,c,feel,snd,wear,pr,ex])=>`<article class="card mat"><span class="cap" style="--c:${c}" aria-hidden="true"></span><h3>${esc(n)}</h3><p class="soft">${esc(feel)}.</p><dl><dt>Sound</dt><dd>${esc(snd)}</dd><dt>Wear</dt><dd>${esc(wear)}</dd><dt>Price</dt><dd>${esc(pr)}</dd><dt>Here</dt><dd>${esc(ex)}</dd></dl></article>`).join('');
 $("kfilt").innerHTML=["All",...KT].map(t=>`<button type="button">${t}</button>`).join('');
 $("kfilt").addEventListener('click',e=>{const b=e.target.closest('button');if(b){D.k=[...b.parentNode.children].indexOf(b)-1;paint()}});
-$("kcs").innerHTML=K.map(([n,mk,t,m,pr,pn,ph,alt,mine,d,l])=>`<article class="card kc">
+$("kcs").innerHTML=K.map(([n,mk,t,m,pr,pn,ph,alt,mine,d,l],i)=>`<article class="card kc">
 <figure><img src="${ph}" loading="lazy" alt="${esc(alt)}"></figure>
 <div class="tags"><span class="tag">${KT[t]}</span><span class="tag">${esc(MN[m])}</span>${mine?'<span class="tag mine">You’ve tested this</span>':''}</div>
 <h3>${esc(n)}</h3><p class="note" style="margin-top:-4px">${esc(mk)}</p>
-<p class="price">${esc(pr)}</p><p class="note">${esc(pn)}</p>
+<p class="price">${esc(pr)}</p>${KP[i]?.[0]?`<p class="pr" data-lk="${KP[i][0]}"></p>`:''}<p class="note">${esc(pn)}</p>
 <p style="font-size:15px">${esc(d)}</p>${links(l)}</article>`).join('');
 $("routes").innerHTML=R.map(r=>`<button type="button">${esc(r[0])}</button>`).join('');
 $("routes").addEventListener('click',e=>{const b=e.target.closest('button');if(b){D.r=[...b.parentNode.children].indexOf(b);paint()}});

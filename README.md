@@ -10,7 +10,7 @@ Deployed with GitHub Pages from the root of `main`; every push to `main` updates
 
 | Section | What it does |
 | --- | --- |
-| Plan your build | Budget picker (Under $50 to Over $200), product photo of that budget's board, parts list with store link |
+| Plan your build | Budget presets, then dropdowns to pick any board, switch and keycap set from the page. Shows whether a board is barebones or comes built (and its switch options), and totals the build with live store prices |
 | The boards up close | Epomaker x Aula F65, Epomaker TH65, Keychron Q2, Meletrix Zoom65 V3, with store and build-video links |
 | How switches sound and feel | Gateron Milky Yellow, Gateron Oil King, Holy Panda (from the original list) plus Cherry MX Red, Brown and Blue; built-in recordings where free ones exist |
 | Keycaps | ABS, PBT, double-shot PBT and ceramic compared; eight sets in three price tiers with photos, prices and store links, including four the owner has tested |
@@ -34,7 +34,7 @@ python -m http.server 8765
 ## Open items
 
 - The Epomaker x Aula F65 store listing is gone (checked 2026-12-16); it has no photo in the planner or its card. Kept as the Under $50 pick for now.
-- Board prices were seen in search results on 2026-12-16 and need checking. Keycap prices were checked on each store the same day.
+- Live prices: the page reads each store's public Shopify product data (`/products/<handle>.js`) in the visitor's browser. If a store blocks it, or on claude.ai where outside requests are blocked, the page falls back to prices saved on 2026-12-16. No live price for the F65 (listing gone), Holy Panda (not sold new), XVX Great Wave (Amazon) or GMK Honor (resale only).
 - The XVX Great Wave keycap price on Amazon is not checked yet; its card says "See Amazon".
 - No free tactile switch recording was found; tactile cards link to reviews and sound tests.
 
