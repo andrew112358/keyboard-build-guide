@@ -139,7 +139,7 @@ section{padding:clamp(56px,8vw,104px) 0}
 .stem{flex:none;width:64px;height:64px;border-radius:14px;background:light-dark(#2b2a33,#0d0c12);display:grid;place-items:center;position:relative;box-shadow:inset 0 -5px 0 #0006}
 .stem::before,.stem::after{content:"";position:absolute;background:var(--c);border-radius:3px;box-shadow:inset 0 -3px 0 #0003,0 0 0 1.5px #ffffff38}
 .stem::before{width:30px;height:9px}.stem::after{width:9px;height:30px}
-.sc .photo{margin:0;border-radius:14px;overflow:hidden;aspect-ratio:16/9}
+.sc .photo{margin:0;border-radius:14px;overflow:hidden;aspect-ratio:4/3;background:#fff}
 .sc .photo img{width:100%;height:100%;object-fit:cover}
 .sc audio{width:100%;height:44px}
 .rec{background:var(--bg);border-radius:14px;padding:10px 12px;font-size:14px}
@@ -391,7 +391,7 @@ footer ul{margin:0;padding-left:18px}footer li{margin:4px 0}
 <ul>
 <li>Main photo: the site owner’s own builds.</li>
 <li>Meetup photos (gallery): Patrick Breen, <a href="https://creativecommons.org/licenses/by/2.0/">CC BY 2.0</a>, via <a href="https://commons.wikimedia.org/wiki/File:2018_Bay_Area_Mechanical_Keyboard_Meetup_(45033367445).jpg">Wikimedia Commons</a></li>
-<li>Disassembled tactile switch: Multicherry, <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>, via <a href="https://commons.wikimedia.org/wiki/File:Cherry_MX_Brown_switch_(disassembled).jpg">Wikimedia Commons</a></li>
+<li>Switch photos: Divinikey (Milky Yellow, Oil King) and Keychron (Cherry MX Red, Brown, Blue) store pages; Holy Panda: KazlMatas, <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>, via <a href="https://commons.wikimedia.org/wiki/File:An_Invyr_Holy_Panda_switch_inside_an_Idobao_ID80_keyboard.jpg">Wikimedia Commons</a></li>
 <li>Switch sample board: Adam Reece, <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>, via <a href="https://commons.wikimedia.org/wiki/File:Akwox_Cherry_MX_9_switch_sample_board.jpg">Wikimedia Commons</a></li>
 <li>Keycaps with stem: Mercury, CC0, via <a href="https://commons.wikimedia.org/wiki/File:Double-shot_keycaps.jpg">Wikimedia Commons</a></li>
 <li>Board product photos: <a href="https://epomaker.com/products/epomaker-th65">Epomaker</a>, <a href="https://www.keychron.com/products/keychron-q2-qmk-custom-mechanical-keyboard">Keychron</a> and <a href="https://meletrix.com/products/zoom65-v3-custom-keyboard">Meletrix</a> store pages</li>
@@ -425,12 +425,12 @@ const T=[["Linear","Smooth all the way down.",[2,3,4,5,6,7,8,9,10,11,12,13]],["T
 const yt=q=>'https://www.youtube.com/results?search_query='+encodeURIComponent(q);
 // [name, type, from your list?, stem colour, description, recording, photo, links]
 const S=[
-["Gateron Milky Yellow",0,1,"#f3d35b","Budget linear and a common first upgrade. Reviewers call the sound creamy and fairly deep for the price.",null,null,[["Review and notes (Lume Keebs)","https://lumekeebs.com/blogs/blog/gateron-milky-yellow-linear-switch-review"],["Sound test videos",yt("Gateron Milky Yellow sound test")]]],
-["Gateron Oil King",0,1,"#2b2a2a","A heavier, very smooth linear with a deep bottom-out. Usually needed in the $100 to $200 build.",null,null,[["Review with sound clip (RTINGS)","https://www.rtings.com/keyboard-switch/reviews/gateron/oil-king"],["Sound test videos",yt("Gateron Oil King sound test")]]],
-["Cherry MX Red",0,0,"#d93a3a","The classic light linear. Many stock boards ship with red-stem switches like it.",["audio/cherry-red.wav","Recording: Cherry MX Red switches"],null,[["Sound test videos",yt("Cherry MX Red sound test")]]],
-["Holy Panda",1,1,"#f1ece2","A big, rounded bump right at the top of the press, with a deep sound. The premium pick for the over-$200 build.",null,null,[["Review with sound clip (RTINGS)","https://www.rtings.com/keyboard-switch/reviews/drop/invyr-holy-panda"],["Sound test videos",yt("Holy Panda switch sound test")]]],
-["Cherry MX Brown",1,0,"#7a4a2a","A light, gentle bump and quiet enough for an office. Cheaper than Holy Panda if you want to try tactile first.",null,["img/switch.jpg","A Cherry MX Brown switch taken apart: housing halves, brown stem and spring"],[["Sound test videos",yt("Cherry MX Brown sound test")]]],
-["Cherry MX Blue",2,0,"#2f7ae5","A bump with a sharp click on every press. Fun alone, loud for the people near you.",["audio/cherry-blue.wav","Recording: Cherry MX Blue switches"],null,[["Sound test videos",yt("Cherry MX Blue sound test")]]]];
+["Gateron Milky Yellow",0,1,"#f3d35b","Budget linear and a common first upgrade. Reviewers call the sound creamy and fairly deep for the price.",null,["img/switches/milky-yellow.jpg", "A Gateron Milky Yellow Pro switch: milky white housing with a yellow stem"],[["Review and notes (Lume Keebs)","https://lumekeebs.com/blogs/blog/gateron-milky-yellow-linear-switch-review"],["Sound test videos",yt("Gateron Milky Yellow sound test")]]],
+["Gateron Oil King",0,1,"#2b2a2a","A heavier, very smooth linear with a deep bottom-out. Usually needed in the $100 to $200 build.",null,["img/switches/oil-king.jpg", "A Gateron Oil King switch: all-black housing and stem"],[["Review with sound clip (RTINGS)","https://www.rtings.com/keyboard-switch/reviews/gateron/oil-king"],["Sound test videos",yt("Gateron Oil King sound test")]]],
+["Cherry MX Red",0,0,"#d93a3a","The classic light linear. Many stock boards ship with red-stem switches like it.",["audio/cherry-red.wav","Recording: Cherry MX Red switches"],["img/switches/mx-red.jpg", "A tray of Cherry MX Red switches: black housings with red stems"],[["Sound test videos",yt("Cherry MX Red sound test")]]],
+["Holy Panda",1,1,"#f1ece2","A big, rounded bump right at the top of the press, with a deep sound. The premium pick for the over-$200 build.",null,["img/switches/holy-panda.jpg", "An Invyr Holy Panda switch, with its peach stem, in a keyboard with a few keycaps removed"],[["Review with sound clip (RTINGS)","https://www.rtings.com/keyboard-switch/reviews/drop/invyr-holy-panda"],["Sound test videos",yt("Holy Panda switch sound test")]]],
+["Cherry MX Brown",1,0,"#7a4a2a","A light, gentle bump and quiet enough for an office. Cheaper than Holy Panda if you want to try tactile first.",null,["img/switches/mx-brown.jpg", "A tray of Cherry MX Brown switches: black housings with brown stems"],[["Sound test videos",yt("Cherry MX Brown sound test")]]],
+["Cherry MX Blue",2,0,"#2f7ae5","A bump with a sharp click on every press. Fun alone, loud for the people near you.",["audio/cherry-blue.wav","Recording: Cherry MX Blue switches"],["img/switches/mx-blue.jpg", "A tray of Cherry MX Blue switches: black housings with blue stems"],[["Sound test videos",yt("Cherry MX Blue sound test")]]]];
 
 // planner boards: [name, photo index into P, comes built, included switch options or null, included keycaps, saved price, live key, store url, note]
 const PB=[

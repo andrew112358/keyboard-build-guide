@@ -42,12 +42,6 @@
   "url": "https://commons.wikimedia.org/wiki/File:Double-shot_keycaps.jpg"
  },
  {
-  "f": "switch",
-  "author": "Multicherry",
-  "lic": "CC BY-SA 4.0",
-  "url": "https://commons.wikimedia.org/wiki/File:Cherry_MX_Brown_switch_(disassembled).jpg"
- },
- {
   "f": "tester",
   "author": "Adam Reece",
   "lic": "CC BY-SA 4.0",
@@ -58,5 +52,11 @@
   "author": "Patrick Breen",
   "lic": "CC BY 2.0",
   "url": "https://commons.wikimedia.org/wiki/File:2018_Bay_Area_Mechanical_Keyboard_Meetup_(45034554215).jpg"
+ },
+ {
+  "f": "switches/holy-panda",
+  "author": "KazlMatas",
+  "lic": "CC BY-SA 4.0",
+  "url": "https://commons.wikimedia.org/wiki/File:An_Invyr_Holy_Panda_switch_inside_an_Idobao_ID80_keyboard.jpg"
  }
 ]

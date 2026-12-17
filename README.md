@@ -42,7 +42,8 @@ python -m http.server 8765
 ## Credits
 
 - Meetup photos: Patrick Breen, CC BY 2.0, via Wikimedia Commons
-- Disassembled tactile switch: Multicherry, CC BY-SA 4.0; switch sample board: Adam Reece, CC BY-SA 4.0; keycaps: Mercury, CC0 (all via Wikimedia Commons)
+- Holy Panda switch photo: KazlMatas, CC BY-SA 4.0; switch sample board: Adam Reece, CC BY-SA 4.0; keycaps: Mercury, CC0 (all via Wikimedia Commons)
 - Cherry MX Red and Blue recordings: Xaqaii, CC BY-SA 4.0; Keychron V1 Ultra typing: C40115, CC BY 4.0 (via Wikimedia Commons)
+- Switch photos for Milky Yellow and Oil King come from Divinikey, and for Cherry MX Red, Brown and Blue from Keychron, covered by the same note below.
 - Keycap photos come from the HyperX, Keychron, Osume, KBDfans, Cerakey and Oblotzky Industries store pages and a Newegg listing (XVX set) and are covered by the same note below.
 - Board product photos belong to Epomaker, Keychron and Meletrix and are used without explicit permission, credited and linked to each store page. They will be removed on request.
