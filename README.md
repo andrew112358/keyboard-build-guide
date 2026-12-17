@@ -12,8 +12,8 @@ Deployed with GitHub Pages from the root of `main`; every push to `main` updates
 | --- | --- |
 | Plan your build | Budget presets, then dropdowns to pick any board, switch and keycap set from the page. Shows whether a board is barebones or comes built (and its switch options), and totals the build with live store prices |
 | The boards up close | Epomaker x Aula F65, Epomaker TH65, Keychron Q2, Meletrix Zoom65 V3, with store and build-video links |
-| Hero | Photo of the owner's two finished builds |
-| How switches sound and feel | Gateron Milky Yellow, Gateron Oil King, Holy Panda (from the original list) plus Cherry MX Red, Brown and Blue. Each card has a key-by-key sound tester (synthesized in the browser, so the space bar sounds different from a letter key), a YouTube sound test that plays on the card, and built-in recordings where free ones exist |
+| Hero | Photo of the owner's two finished builds, and a note that a keyboard's sound comes from the whole build, not one part |
+| How switches sound and feel | Gateron Milky Yellow, Gateron Oil King, Holy Panda (from the original list) plus Cherry MX Red, Brown and Blue. Each card plays one or two real builds from YouTube on the page, with the parts each builder listed (board, plate, keycaps, stabilizers, mods), plus built-in recordings where free ones exist |
 | Keycaps | ABS, PBT, double-shot PBT and ceramic compared; eight sets in three price tiers with photos, prices and store links, including four the owner has tested |
 | Put it together | Switch swap and full kit build steps, with a layer diagram |
 | Extras | Stabilizers, lubing switches and filming: which are worth it |

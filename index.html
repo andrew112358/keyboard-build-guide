@@ -51,6 +51,10 @@ nav .wrap{display:flex;align-items:center;gap:16px;height:68px}
 .hero .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:clamp(24px,4vw,56px);align-items:center;position:relative}
 .hero p.lede{font-size:1.15rem;max-width:30em;margin:18px 0 28px;color:#e6eefc}
 .cta{display:flex;flex-wrap:wrap;gap:12px}
+.soundnote{display:flex;gap:12px;align-items:flex-start;max-width:520px;margin-top:28px;padding:14px 16px;border-radius:18px;background:#ffffff1a;border:1px solid #ffffff30;color:#e6eefc;font-size:15px;line-height:1.5}
+.soundnote b{color:#fff}
+.soundnote svg{flex:none;width:24px;height:24px;color:#fff;margin-top:1px}
+.soundnote+.facts{margin-top:14px}
 .facts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:36px;max-width:520px}
 .facts div{background:#ffffff1a;border:1px solid #ffffff30;border-radius:16px;padding:12px 14px;font-size:14px;color:#e6eefc}
 .facts b{display:block;font:800 1.4rem Urbanist,sans-serif;color:#fff}
@@ -144,22 +148,19 @@ section{padding:clamp(56px,8vw,104px) 0}
 .graph{height:44px;display:flex;align-items:flex-end;gap:3px}
 .graph i{flex:1;background:var(--cap);border-radius:3px 3px 0 0}
 
-/* switch sound tester and videos */
-.tester{margin-top:4px;border-radius:16px;background:var(--bg);padding:12px}
-.tester:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
-.tester p{font-size:13px;color:var(--soft);margin:0 0 8px}
-.tester p b{color:var(--ink)}
-.tkeys{display:flex;flex-wrap:wrap;gap:6px}
-.tkeys button{min-height:44px;min-width:44px;padding:0 10px;border-radius:10px 10px 12px 12px;border:1px solid var(--line);background:var(--card);color:var(--ink);box-shadow:inset 0 -4px 0 var(--line);font:700 13px Figtree,sans-serif;touch-action:manipulation;transition:transform 60ms,box-shadow 60ms}
-.tkeys button.on{transform:translateY(2px);box-shadow:inset 0 -1px 0 var(--line);background:light-dark(#eef4fd,#232a3a)}
-.tkeys .sp{flex:1 1 100%}
+/* switch build videos */
 .vid{border-radius:16px;overflow:hidden;background:#0d0c12;aspect-ratio:16/9;position:relative}
 .vid button{all:unset;cursor:pointer;position:absolute;inset:0;display:grid;place-items:center;align-content:center;gap:10px;color:#fff;text-align:center;padding:12px;font-size:14px;background:radial-gradient(circle at 50% 45%,#2a2f4a,#0d0c12)}
 .vid button:focus-visible{outline:3px solid var(--blue);outline-offset:-3px}
 .vid button span{display:grid;place-items:center;width:56px;height:56px;border-radius:50%;background:#ff3d3d}
 .vid button svg{width:24px;height:24px;margin-left:3px}
 .vid iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
-.vidcap{font-size:13px;color:var(--soft);margin:6px 0 0}
+.vidcap{font-size:13px;color:var(--soft);margin:8px 0 0}
+.vidcap b{color:var(--ink)}
+.bh{font:700 1rem Urbanist,sans-serif;margin:6px 0 -2px}
+.build{display:grid;gap:0;background:var(--bg);border-radius:18px;padding:10px}
+.parts{display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 12px;margin:8px 2px 2px;font-size:14px}
+.parts dt{color:var(--soft)}.parts dd{margin:0}
 
 /* keycaps */
 .mats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;margin-bottom:36px}
@@ -249,6 +250,7 @@ footer ul{margin:0;padding-left:18px}footer li{margin:4px 0}
 <a class="pill white" href="#plan">Plan my build <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
 <a class="pill ghost" href="#build">How to put it together</a>
 </div>
+<div class="soundnote"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 10v4M8 7v10M12 4v16M16 8v8M20 11v2"/></svg><p><b>No two keyboards sound the same.</b> The sound comes from the whole build: case, plate, foam, stabilizers, switches and keycaps together. The same switch can sound deep in one board and clacky in another, so listen to full builds, not just switches.</p></div>
 <div class="facts">
 <div><b>0</b>solder joints</div>
 <div><b>4</b>budgets</div>
@@ -306,7 +308,7 @@ footer ul{margin:0;padding-left:18px}footer li{margin:4px 0}
 <div class="wrap">
 <div class="head">
 <h2>How switches sound and feel</h2>
-<p class="soft">The three switches from your parts list, plus three classics so every type is covered. Tap the keys on each card to compare switches key by key, then play the real sound test right on the card.</p>
+<p class="soft">The three switches from your parts list, plus three classics so every type is covered. Each card plays real builds right on the page, with the parts each builder used, so you can hear how the same switch changes from board to board.</p>
 </div>
 <div class="filters" id="filt" role="group" aria-label="Filter switches by type"></div>
 <div class="switches" id="swc"></div>
@@ -448,19 +450,18 @@ const LS={th65:["https://epomaker.com/products/epomaker-th65",/./],q2a:["https:/
 const LV={};let liveState='loading';
 
 // real sound tests on YouTube, same order as S: [video id, channel, title]
-const VID=[["4Ib9PVhSt_s","LumeKeebs","Gateron KS-3 Milky Yellow Pro sound test"],["iOOalEorTmg","Beaver_XD","Gateron Oil King typing"],["SthNap4rz2s","Rhinofeed","Cherry MX Board 5.0 with MX Red"],["_U5yVy1QdVc","Lucid Types","Invyr Holy Panda typing test"],["BSgTht9_C9c","QwwER","Cherry MX Brown sound test"],["x_VRaHneWto","MS Tech","Cherry MX Blue sound test"]];
-// sound profiles, same order as S: body pitch (Hz), brightness (Hz), decay (s), tactile bump, click, scratch, volume
-const SND=[
-{p:300,b:2300,d:.055,t:0,c:0,s:.35,v:1},
-{p:200,b:1500,d:.075,t:0,c:0,s:.1,v:1.1},
-{p:430,b:3600,d:.04,t:0,c:0,s:.2,v:.95},
-{p:250,b:1900,d:.065,t:1,c:0,s:.15,v:1.1},
-{p:380,b:3200,d:.045,t:.4,c:0,s:.4,v:.9},
-{p:400,b:3400,d:.04,t:0,c:1,s:.2,v:.9}];
-// key shapes: pitch multiplier, decay multiplier, loudness, stabilizer rattle
-const KEYS={alpha:{p:1,d:1,g:1,r:0},mod:{p:.84,d:1.25,g:1.05,r:.35},enter:{p:.8,d:1.35,g:1.1,r:.5},space:{p:.55,d:1.9,g:1.25,r:.9}};
-const TK=[["A","alpha","a"],["J","alpha","j"],["Tab","mod","Tab"],["Shift","mod","Shift"],["Backspace","mod","Backspace"],["Enter","enter","Enter"],["Space","space"," "]];
-
+// real builds on YouTube, same order as S: [video id, channel, title, parts listed by the uploader]
+const VID=[
+[["QYMkpajb-LY","Jur1cek","Gateron Milky Yellow Pro in an Aula F75",[["Board","Aula F75, stock prebuilt"],["Switches","Milky Yellow Pro, factory lubed"],["Keycaps","Stock Cherry-profile double-shot PBT"],["Mods","None"]]],
+ ["8nPmh_QmuJk","Milktooth Morsels","Gateron Milky Yellow Pro sound test",[["Case","wilba.tech Thermal"],["Plate","Aluminium"],["Keycaps","MT3 Serika"],["Stabilizers","Durock"],["Switches","Stock Milky Yellow Pro"]]]],
+[["WF3WHzxA2fU","Jur1cek","Gateron Oil King in a Lucky65 V2",[["Board","Weikav Lucky65 V2"],["Switches","Oil King, factory lubed"],["Keycaps","Cherry-profile dye-sub PBT (Coffee Shop)"],["Mods","None"]]],
+ ["HfHhW1xv3Zw","Shelch","Gateron Oil King sound test",[["Board","KBD67 Lite R3"],["Plate","Polycarbonate"],["Stabilizers","KBDfans screw-in, lubed"],["Keycaps","LeleLab clear ABS (Clear Smoke)"],["Switches","Oil King, factory lubed"]]]],
+[["2w56k3VlDG4","Voxil","Ducky One 3 Mini with Cherry MX Red",[["Board","Ducky One 3 Mini (Daybreak), stock prebuilt"],["Switches","Cherry MX Red"],["Keycaps","Stock Ducky keycaps"]]]],
+[["aeqnEJpPZVY","Taeha Types","Fjell with lubed Holy Pandas",[["Board","Fjell"],["Plate","Brass"],["Keycaps","GMK Oblivion"],["Switches","Holy Panda, lubed with Tribosys 3204"],["Stabilizers","Cherry screw-in, lubed and clipped"]]],
+ ["oUSKwLbFkm4","Hipyo Tech","Drop Carina build with Holy Pandas (full build)",[["Board","Drop Carina kit, built in the video"],["Switches","Holy Panda, lubed in the video"],["Keycaps","DSA Astrolokeys"]]]],
+[["BSgTht9_C9c","QwwER","Cherry MX Brown sound test",[["Board","CHAOS 65%"],["Plate","Polycarbonate"],["Switches","Cherry MX Brown, lubed (Krytox 205g0), filmed, 65 g springs"],["Keycaps","GMK Pink on Navy"],["Foam","None"]]],
+ ["O0YqJpfuyA8","ReyesLuo","Filco Majestouch 2 with MX Browns",[["Board","Filco Majestouch 2, stock prebuilt"],["Plate","Steel"],["Keycaps","Stock thin ABS"],["Foam","None"]]]],
+[["7L2F7YC8e_A","Rocket Jump Ninja","Cherry MX Blue vs Razer Green typing test",[["Board","Fnatic Gear Rush, stock prebuilt (Cherry MX Blue)"],["Compared with","Razer BlackWidow Chroma (Razer Green)"],["Keycaps","Stock on both boards"]]]]];
 // boards, in budget order: [photo or null, alt, extra links]
 const P=[
 [null,"","Epomaker’s product page for the F65 now shows “not found”, so it may be sold out for good. The F65 Pro is its successor; check both before buying.",[["Build and sound videos",yt("Epomaker Aula F65 sound test")]]],
@@ -567,34 +568,6 @@ $("pk").onchange=e=>{D.pk=+e.target.value;paint()};
  document.querySelectorAll('[data-lk]').forEach(el=>{const k=el.dataset.lk;if(LV[k])el.innerHTML=prTag(price(k))});
  paint();
 })();
-// ---- switch sound tester (Web Audio)
-let AC,NZ,OUT;
-function ctx(){if(!AC){AC=new (window.AudioContext||window.webkitAudioContext)();NZ=AC.createBuffer(1,AC.sampleRate,AC.sampleRate);const d=NZ.getChannelData(0);for(let i=0;i<d.length;i++)d[i]=Math.random()*2-1;const comp=AC.createDynamicsCompressor();OUT=AC.createGain();OUT.gain.value=.7;OUT.connect(comp);comp.connect(AC.destination)}if(AC.state=='suspended')AC.resume();return AC}
-function env(t,g,dur){const n=AC.createGain();n.gain.setValueAtTime(0,t);n.gain.linearRampToValueAtTime(g,t+.002);n.gain.exponentialRampToValueAtTime(.0001,t+dur);n.connect(OUT);return n}
-function nz(t,f,q,g,dur){const s=AC.createBufferSource();s.buffer=NZ;const bq=AC.createBiquadFilter();bq.type='bandpass';bq.frequency.value=f;bq.Q.value=q;s.connect(bq);bq.connect(env(t,g,dur));s.start(t,Math.random()*.5);s.stop(t+dur+.02)}
-function tn(t,f,g,dur){const o=AC.createOscillator();o.type='sine';o.frequency.setValueAtTime(f,t);o.frequency.exponentialRampToValueAtTime(f*.7,t+dur);o.connect(env(t,g,dur));o.start(t);o.stop(t+dur+.02)}
-function sound(si,kt,down,ch){
- ctx();const s=SND[si],k=KEYS[kt],t=AC.currentTime+.005;
- const var_=kt=='alpha'?1+((ch||'a').charCodeAt(0)%7-3)*.025:1,p=s.p*k.p*var_,v=s.v*k.g;
- if(down){
-  let tb=t;
-  if(s.t){nz(t,s.b*1.3,2,.14*s.t,.016);tn(t,p*2.2,.06*s.t,.02);tb=t+.022}
-  if(s.c){nz(t+.008,4600,3,.55,.012);nz(t+.012,6200,4,.3,.01)}
-  if(s.s)nz(t,6500,.8,.05*s.s,.035);
-  tn(tb,p,.55*v,s.d*k.d);nz(tb,s.b*k.p,1.1,.38*v,.03*k.d);
-  if(k.r){nz(tb+.012,4800,9,.07*k.r,.045);nz(tb+.03,3400,11,.05*k.r,.035)}
- }else{
-  tn(t,p*1.45,.16*v,.03);nz(t,s.b*1.3,1.5,.12*v,.02);
-  if(s.c)nz(t,4400,3,.22,.008);
-  if(k.r)nz(t+.008,4200,9,.04*k.r,.03);
- }
-}
-const keyType=e=>e.code=='Space'?'space':(e.key=='Enter'?'enter':(/^(Shift|Tab|Backspace|CapsLock|Control|Alt|Meta)/.test(e.key)?'mod':'alpha'));
-const flash=(tester,kt,ch,on)=>{const b=[...tester.querySelectorAll('button')].find(x=>x.dataset.c.toLowerCase()==String(ch).toLowerCase())||tester.querySelector(`button[data-k="${kt}"]`);b?.classList.toggle('on',on)};
-$("swc").addEventListener('pointerdown',e=>{const b=e.target.closest('.tkeys button');if(!b)return;e.preventDefault();const tr=b.closest('.tester');tr.focus({preventScroll:true});b.classList.add('on');sound(+tr.dataset.sw,b.dataset.k,1,b.dataset.c);
- const up=()=>{b.classList.remove('on');sound(+tr.dataset.sw,b.dataset.k,0,b.dataset.c);removeEventListener('pointerup',up);removeEventListener('pointercancel',up)};addEventListener('pointerup',up);addEventListener('pointercancel',up)});
-$("swc").addEventListener('keydown',e=>{const tr=e.target.closest('.tester');if(!tr||e.ctrlKey||e.metaKey||e.altKey&&e.key!='Alt')return;if(e.key=='Tab'&&!e.repeat){/* let Tab move focus */return}e.preventDefault();if(e.repeat)return;const kt=keyType(e);flash(tr,kt,e.key,1);sound(+tr.dataset.sw,kt,1,e.key)});
-$("swc").addEventListener('keyup',e=>{const tr=e.target.closest('.tester');if(!tr||e.key=='Tab')return;const kt=keyType(e);flash(tr,kt,e.key,0);sound(+tr.dataset.sw,kt,0,e.key)});
 // sound test videos load only on play
 $("swc").addEventListener('click',e=>{const b=e.target.closest('.vid button');if(!b)return;const f=document.createElement('iframe');f.src=`https://www.youtube-nocookie.com/embed/${b.dataset.v}?autoplay=1&rel=0`;f.title=b.getAttribute('aria-label').replace('Play ','');f.allow='autoplay; encrypted-media; picture-in-picture';f.allowFullscreen=true;b.replaceWith(f)});
 
@@ -610,13 +583,11 @@ $("swc").innerHTML=S.map(([n,t,mine,c,body,rec,ph,l],i)=>`<article class="card s
 ${ph?`<figure class="photo"><img src="${ph[0]}" loading="lazy" alt="${esc(ph[1])}"></figure>`:''}
 <p><b>${T[t][1]}</b> ${esc(body)}</p>
 <div class="graph" aria-hidden="true">${T[t][2].map(h=>`<i style="height:${h*7}%"></i>`).join('')}</div>
-<div class="tester" tabindex="0" data-sw="${i}" role="group" aria-label="Sound tester for ${esc(n)}. Press the keys below, or focus here and type.">
-<p><b>Try it key by key.</b> Click a key, or click here and type. A space bar sounds deeper than a letter key.</p>
-<div class="tkeys">${TK.map(([l,k,c])=>`<button type="button" data-k="${k}" data-c="${esc(c)}"${k=='space'?' class="sp"':''}>${l}</button>`).join('')}</div>
-<p style="margin:8px 0 0">Made in your browser from how this switch is usually described: a quick comparison, not a recording.</p></div>
-${rec?`<div class="rec"><p><b>Built-in recording</b></p><audio controls preload="none" src="${rec[0]}" aria-label="${esc(rec[1])}"></audio></div>`:''}
-<div><div class="vid"><button type="button" data-v="${VID[i][0]}" aria-label="Play sound test video: ${esc(VID[i][2])}"><span>${svg('<path d="M8 5v14l11-7z" fill="currentColor" stroke="none"/>')}</span>Play a real sound test here</button></div>
-<p class="vidcap">${esc(VID[i][2])} · ${esc(VID[i][1])} on YouTube</p></div>
+<h4 class="bh">Hear it in real builds</h4>
+${VID[i].map(([v,ch,title,parts])=>`<div class="build"><div class="vid"><button type="button" data-v="${v}" aria-label="Play video: ${esc(title)}"><span>${svg('<path d="M8 5v14l11-7z" fill="currentColor" stroke="none"/>')}</span>Play here</button></div>
+<p class="vidcap"><b>${esc(title)}</b> · ${esc(ch)} on YouTube</p>
+<dl class="parts">${parts.map(([a,b])=>`<dt>${esc(a)}</dt><dd>${esc(b)}</dd>`).join('')}</dl></div>`).join('')}
+${rec?`<div class="rec"><p><b>Built-in recording</b> (parts not listed)</p><audio controls preload="none" src="${rec[0]}" aria-label="${esc(rec[1])}"></audio></div>`:''}
 ${links(l)}</article>`).join('');
 $("bds").innerHTML=B.map(([t,n,p,u],i)=>{const [ph,alt,note,l]=P[i];return `<article class="card bc">
 <figure>${ph?`<img src="${ph}" loading="lazy" width="1100" height="1100" alt="${esc(alt)}">`:`<p class="none">No product photo: the store listing is gone.</p>`}</figure>
